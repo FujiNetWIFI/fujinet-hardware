@@ -1,0 +1,991 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "1b1008e3-246e-5898-ac43-b62c4a8e7dd1")
+	(paper "A3")
+	(title_block
+		(title "FujiNet Challenger 1P Rev0")
+		(date "2026-11-29")
+		(rev "0")
+		(company "FujiNet")
+		(comment 1 "Generated from tools/design.py + tools/sch_layout.py - edit those, not this file")
+		(comment 2 "CERN-OHL-W-2.0; RP2350 regulator corner: Raspberry Pi RP2350A minimal design (MIT)")
+		(comment 3 "Rev0 2026-11-29: RP2354B + ESP32-S3 on the C1P J1; pins: pico/osic1p c1p_card.h")
+		(comment 4 "J1: OSI C1P SAMS service manual, 610 board schematic (tools/audit/j1_pinout.py)")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30.48 33.02)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "7dd9c43c-ac6a-5551-bcd5-9592ec96ebcc")
+		(property "Sheetname" "power"
+			(at 30.48 32.32 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 30.48 53.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "FujiNet-C1P-Rev0"
+				(path "/1b1008e3-246e-5898-ac43-b62c4a8e7dd1"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 76.2)
+		(size 40.64 40.64)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "d4c3a12b-3ae1-562b-b8ba-2bdda8e55b6e")
+		(property "Sheetname" "c1p-bus"
+			(at 30.48 75.5 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "c1p-bus.kicad_sch"
+			(at 30.48 117.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "RP_A[0..15]" output
+			(at 71.12 81.28 0)
+			(uuid "08729dab-6f9b-5d06-8248-38b2006d69e9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RP_PHI2" output
+			(at 71.12 86.36 0)
+			(uuid "2abf2e89-1a55-5614-acae-fe4d4e20444d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RP_RW" output
+			(at 71.12 88.9 0)
+			(uuid "c1560cf7-9285-5cac-8d68-3ae69ed03b5e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RP_BD[0..7]" bidirectional
+			(at 71.12 93.98 0)
+			(uuid "8c89434b-9298-5293-8c62-ce4096ae476c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "DRIVE" input
+			(at 71.12 99.06 0)
+			(uuid "b8269187-0e27-5e3c-88a5-79ad3347d3ea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RP_NMI_N" input
+			(at 71.12 104.14 0)
+			(uuid "2256fe67-b192-5461-8eec-cd51a70f1e9f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RP_IRQ_N" input
+			(at 71.12 106.68 0)
+			(uuid "2c4b79ae-aa4d-56d3-90b1-8666597a7c31")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "FujiNet-C1P-Rev0"
+				(path "/1b1008e3-246e-5898-ac43-b62c4a8e7dd1"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 106.68 76.2)
+		(size 63.5 81.28)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "994eb81e-2868-5f6c-93a5-1f1119e9f3a5")
+		(property "Sheetname" "rp-core"
+			(at 106.68 75.5 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rp-core.kicad_sch"
+			(at 106.68 158.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "RP_A[0..15]" input
+			(at 106.68 81.28 180)
+			(uuid "2259f247-54d5-51ad-be35-4d26623bc1c1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RP_PHI2" input
+			(at 106.68 86.36 180)
+			(uuid "4546f0dd-8ed6-5e68-af30-5c20ef0b0514")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RP_RW" input
+			(at 106.68 88.9 180)
+			(uuid "19535c4e-535e-5275-839a-79b9fb86be26")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RP_BD[0..7]" bidirectional
+			(at 106.68 93.98 180)
+			(uuid "b8a84fbf-8664-5abc-ae67-a9c07898c1e2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "DRIVE" output
+			(at 106.68 99.06 180)
+			(uuid "fda899f6-17b6-53fd-b4e3-377bf7e14738")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RP_NMI_N" output
+			(at 106.68 104.14 180)
+			(uuid "53f19732-b134-5e17-9e62-28d59a7e1027")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RP_IRQ_N" output
+			(at 106.68 106.68 180)
+			(uuid "4b3d7ae2-7ac5-5366-bdb3-670fa947d9c5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "USB_DP" bidirectional
+			(at 170.18 81.28 0)
+			(uuid "b8c51c48-38fa-5e28-81c7-be20a16edb0b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "USB_DM" bidirectional
+			(at 170.18 83.82 0)
+			(uuid "b07684ab-4d6d-5513-be9b-825803cd7652")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RUN_CTL" input
+			(at 170.18 86.36 0)
+			(uuid "3a295deb-76dd-5d19-86b2-c56032031d04")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BOOTSEL_CTL" input
+			(at 170.18 88.9 0)
+			(uuid "92f10933-95a7-54d1-a134-6752daa0fdcf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "S3_EN" bidirectional
+			(at 170.18 127 0)
+			(uuid "a83f8c7f-e636-5b6b-bc8a-b703ace4c477")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "FujiNet-C1P-Rev0"
+				(path "/1b1008e3-246e-5898-ac43-b62c4a8e7dd1"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 208.28 33.02)
+		(size 30.48 99.06)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "ef61e42f-be3e-54fb-a340-9f023d9341ca")
+		(property "Sheetname" "fujinet"
+			(at 208.28 32.32 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "fujinet.kicad_sch"
+			(at 208.28 132.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "USB_DP" bidirectional
+			(at 208.28 81.28 180)
+			(uuid "ea1a583c-42e3-5e49-8b66-fced4813c1a4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "USB_DM" bidirectional
+			(at 208.28 83.82 180)
+			(uuid "7614bfb6-268f-5f99-9b90-4be732e45cdd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RUN_CTL" output
+			(at 208.28 86.36 180)
+			(uuid "fedabb9b-4187-5dec-8e17-998306a7e1b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BOOTSEL_CTL" output
+			(at 208.28 88.9 180)
+			(uuid "f9f8b82b-1740-52a2-aa0f-0a89e09f6bc9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_EN" bidirectional
+			(at 208.28 116.84 180)
+			(uuid "6cde1ca8-c278-57c3-bc95-d4b4f297bab0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_IO0" bidirectional
+			(at 208.28 119.38 180)
+			(uuid "d39dd2fa-9764-564a-91d9-b54a8936d686")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_TXD" output
+			(at 208.28 121.92 180)
+			(uuid "8333be3e-f740-5ed1-8154-d5890e849541")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_RXD" input
+			(at 208.28 124.46 180)
+			(uuid "d31a4b95-b53e-58ac-9895-3e9f0e8bdff1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "FujiNet-C1P-Rev0"
+				(path "/1b1008e3-246e-5898-ac43-b62c4a8e7dd1"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 208.28 152.4)
+		(size 30.48 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "80da7f06-79ee-5295-88b7-d60dc29c93af")
+		(property "Sheetname" "usb"
+			(at 208.28 151.7 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb.kicad_sch"
+			(at 208.28 188.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "S3_RXD" output
+			(at 208.28 157.48 180)
+			(uuid "ea93b77b-070b-50b3-aebf-4785682b3b22")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_TXD" input
+			(at 208.28 160.02 180)
+			(uuid "355889f8-625e-5c6a-a6b6-68be2b42acef")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_IO0" bidirectional
+			(at 208.28 162.56 180)
+			(uuid "07d9592a-1680-5d3e-a3d7-9e9ed4331848")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_EN" bidirectional
+			(at 208.28 165.1 180)
+			(uuid "392aa032-45f3-5a09-9b9d-6360019f52fe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "FujiNet-C1P-Rev0"
+				(path "/1b1008e3-246e-5898-ac43-b62c4a8e7dd1"
+					(page "5")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 71.12 86.36)
+			(xy 106.68 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3acd8366-5381-5b09-860c-5c13f7a49d62")
+	)
+	(wire
+		(pts
+			(xy 71.12 88.9)
+			(xy 106.68 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91d71dc6-e47c-5805-b3c0-65b5d275183c")
+	)
+	(wire
+		(pts
+			(xy 71.12 99.06)
+			(xy 106.68 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30ac228d-ed92-5479-8de3-331cc3121ada")
+	)
+	(wire
+		(pts
+			(xy 71.12 104.14)
+			(xy 106.68 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dcba2c67-68a3-5420-97b8-4232e2fdfb44")
+	)
+	(wire
+		(pts
+			(xy 71.12 106.68)
+			(xy 106.68 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f685276f-d0ce-55f3-90fc-3afe9f76259d")
+	)
+	(wire
+		(pts
+			(xy 170.18 81.28)
+			(xy 208.28 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "427f3328-ddd9-578f-87ed-2b6ea00d79de")
+	)
+	(wire
+		(pts
+			(xy 170.18 83.82)
+			(xy 208.28 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7dfbe5d9-3ea5-5d5c-bcf9-3e31f40d678e")
+	)
+	(wire
+		(pts
+			(xy 170.18 86.36)
+			(xy 208.28 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f3c5339-7557-5687-adaf-e3b1c7c3594d")
+	)
+	(wire
+		(pts
+			(xy 170.18 88.9)
+			(xy 208.28 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "476f5b39-ace5-5bd8-bbc2-c1512166d923")
+	)
+	(wire
+		(pts
+			(xy 208.28 116.84)
+			(xy 198.12 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "699bce84-009d-5141-a329-5f9e1c4140c9")
+	)
+	(wire
+		(pts
+			(xy 198.12 116.84)
+			(xy 198.12 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42dce41c-ad9d-5adb-a594-4d9a32900c9a")
+	)
+	(wire
+		(pts
+			(xy 198.12 165.1)
+			(xy 208.28 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6405299-98f2-5da9-a0f2-4beb82af0e72")
+	)
+	(wire
+		(pts
+			(xy 208.28 119.38)
+			(xy 200.66 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01de1c58-11ac-582e-9ff3-c76087b13df3")
+	)
+	(wire
+		(pts
+			(xy 200.66 119.38)
+			(xy 200.66 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10e51566-4e8e-56fc-b5e2-bdc61b522d27")
+	)
+	(wire
+		(pts
+			(xy 200.66 162.56)
+			(xy 208.28 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12009bbc-e693-5f34-903c-c7b66e10b7d2")
+	)
+	(wire
+		(pts
+			(xy 208.28 121.92)
+			(xy 203.2 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8651ab0b-7761-5a8a-950f-9363392818cb")
+	)
+	(wire
+		(pts
+			(xy 203.2 121.92)
+			(xy 203.2 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "609acb37-1100-5bd0-9b0f-7964f9832d0f")
+	)
+	(wire
+		(pts
+			(xy 203.2 160.02)
+			(xy 208.28 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b0ae0ac-c0d8-530c-b63d-96b35dc13db8")
+	)
+	(wire
+		(pts
+			(xy 208.28 124.46)
+			(xy 205.74 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e865c7c3-d883-55c5-a97a-124cacbadfe7")
+	)
+	(wire
+		(pts
+			(xy 205.74 124.46)
+			(xy 205.74 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca3761e6-8317-5cfb-8f18-9d7a8d14c380")
+	)
+	(wire
+		(pts
+			(xy 205.74 157.48)
+			(xy 208.28 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ca6c99b-42c2-5e7f-af1f-284d524d19f9")
+	)
+	(wire
+		(pts
+			(xy 170.18 127)
+			(xy 198.12 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93da90ff-ee8e-53fc-b23d-077dad208994")
+	)
+	(bus
+		(pts
+			(xy 71.12 81.28)
+			(xy 106.68 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba3e44ed-c492-596f-be40-0d038e9bae07")
+	)
+	(bus
+		(pts
+			(xy 71.12 93.98)
+			(xy 106.68 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "635e14c4-eae2-594d-b67d-683da5406e81")
+	)
+	(junction
+		(at 198.12 127)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8106a096-11f9-51ea-bb18-134393e6c985")
+	)
+	(label "RP_A[0..15]"
+		(at 73.66 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "494e9e24-648b-5373-aaac-fd6d630cc0ab")
+	)
+	(label "RP_PHI2"
+		(at 73.66 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a2ca8e8e-3598-5bdd-bc14-8bae2689fc23")
+	)
+	(label "RP_RW"
+		(at 73.66 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8319edf4-60df-5346-ac72-d9595af888d3")
+	)
+	(label "RP_BD[0..7]"
+		(at 73.66 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d4782879-37a7-5169-9126-df61dea3cebd")
+	)
+	(label "DRIVE"
+		(at 73.66 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a1d305b1-be02-5c47-8d8b-a226511ace49")
+	)
+	(label "RP_NMI_N"
+		(at 73.66 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "26cb7574-8c7b-5fec-aaf7-11340472ee7d")
+	)
+	(label "RP_IRQ_N"
+		(at 73.66 106.68 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ae01ba53-443c-5f16-b89f-3f55af0ac8be")
+	)
+	(label "USB_DP"
+		(at 171.45 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ccb5e2e8-3509-521a-af56-a500ec9bd5bb")
+	)
+	(label "USB_DM"
+		(at 171.45 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "afc6e3f2-de1a-50db-bcc5-81d6fc19762a")
+	)
+	(label "RUN_CTL"
+		(at 171.45 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9223b809-611a-5b09-89fa-333c220d0336")
+	)
+	(label "BOOTSEL_CTL"
+		(at 171.45 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "87b3b840-ab4b-5087-aad2-9e634cdbb83e")
+	)
+	(label "S3_EN"
+		(at 198.12 163.83 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4091c77f-cad7-5361-b2d2-87629dc4ecc2")
+	)
+	(label "S3_IO0"
+		(at 200.66 161.29 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d0863f92-4c85-54e6-9e2c-fa0209881aa3")
+	)
+	(label "S3_TXD"
+		(at 203.2 158.75 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9d269f03-91de-5a1c-baa8-f7c9c6013071")
+	)
+	(label "S3_RXD"
+		(at 205.74 156.21 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1922a235-9260-598a-9d15-ab65d8e585db")
+	)
+	(text "Rails, joined by their power symbols on every sheet (GND, VBUS, +5V, +3V3, +3V3_RP, DVDD):\nUSB-C VBUS -> 1.1 A fuse -> +5V (WS2812) -> TLV62569 buck -> +3V3 (ESP32-S3, CP2102N, microSD)\n+5V -> AP2112K LDO -> +3V3_RP (RP2354B, the bus buffers) -> the RP's core regulator -> DVDD"
+		(exclude_from_sim no)
+		(at 30.48 58.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "e3da0f9b-4ead-5d09-86f0-04101dd951af")
+	)
+	(text "FujiNet for the Ohio Scientific Challenger 1P, Rev0: an RP2354B card on the 600 board's J1, where OSI's\nModel 610 plugs in, + ESP32-S3.\n\nThe card serves the C1P's cycles in software (fujinet-firmware pico/osic1p): the 610's 24K of RAM at\n2000h-7FFFh, its floppy PIA at C000h and ACIA at C010h, and the FujiBus pipe at C200h.  Every line meets an\nLVC buffer at J1: Phi2 and R/W Schmitt-triggered, BD0-BD7 and DD driven only in Phi2 of the card's own reads\n(OE* = NAND(DRIVE, Phi2, R/W)).  J2, wired pin for pin to J1, takes a real 610 or 620 behind the card.\n\n  c1p-bus    the DIP-40 sockets J1 and J2, 100k pull-ups, the buffers (2 x 74LVC245A address, a 74LVC245A\n             for data through 75R, 74LVC2G17 Phi2 / R/W, 74LVC3G07 IRQ* / NMI* / DD), the NAND gate, the\n             logic-analyser header; the RP side of every buffer out to rp-core\n  rp-core    the RP2354B: its GPIOs (the buses from c1p-bus), the DIP switches, LED, debug-UART pads; its\n             supplies and decoupling, core regulator, crystal, SWD, RUN / BOOTSEL / RESET, its USB out\n             to the S3\n  fujinet    the ESP32-S3 (the FujiNet, the RP's USB host), microSD, WS2812 status light\n  usb        USB-C (the card's only power), the USBLC6 ESD array, the CP2102N bridge and esptool's\n             auto-program pair\n  power      VBUS -> 1.1 A fuse -> +5V, the RP's LDO (+3V3_RP), the S3's buck (+3V3)\n\nFirmware contract (tools/check_nets.py checks this netlist against it): pico/osic1p c1p_card.h (A0-A15\nGPIO0-15, BD0-BD7 GPIO16-23, R/W 24, Phi2 25, DRIVE 26, IRQ* 28, NMI* 29, DIPs 33-34, debug UART 44 / 45,\nLED 47).  The S3: fujiversal-osic1p.h (SD 38-41, UART0 43 / 44, WS2812 48, USB host 19 / 20) + RUN / BOOTSEL\non IO4 / IO5 and SD card detect on IO42 (README: firmware changes)."
+		(exclude_from_sim no)
+		(at 256.54 66.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "1c2b571e-1367-5e32-a2ed-fed093123011")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

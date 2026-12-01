@@ -28,8 +28,15 @@ fujinet-firmware.
 
 The console path switches off whenever either of the other two is present.
 
-**Status (2026-10-09):** schematic regenerated and audited; board placed, routed and packaged for
-JLCPCB and PCBWay. Not yet built. See *Before ordering* and *Bring-up*.
+**Status (2026-11-30):** built by JLCPCB from `exports/` and verified fully operational in a real
+Atari 5200. No board changes were needed.
+
+Software notes from that bring-up (neither is a board fault):
+
+- Every 5200 program must write `CONSOL` ($C01F) = $04 at start-up. Without it the pots never
+  charge and the stick reads as held down. Emulators hide it.
+- Super Cart programs must switch banks from RAM. Before fujinet-firmware #2563 the switch took
+  ~1 us, so the next cart read was stale.
 
 | Check | Result |
 |---|---|
@@ -201,8 +208,12 @@ must then be powered from USB or the raw DC first, since VR1 is what that switch
 - a 45-degree step out to the 84 mm upper body that carries the FujiNet half.
 
 It needs a custom shell. The stock 5200 shell holds a 61 x 89.5 mm board between ribs.
-`case/board-anchors.scad` gives a shell design the outline, the three screws, the button
-pinholes, the LEDs, the USB-C / microSD / antenna openings and a label recess.
+`case/FujiNet-5200-Shell.scad` is that shell: a stock cartridge's 114 x 20.6 mm envelope, with the
+board plane, edge depth and dust-door prong pockets measured from SiO2's printed 5200 shell. It is
+1.7 mm taller than stock, and the USB-C and microSD open through its top wall.
+`case/case-spec.md` has every number and what to verify on a console. `case/board-anchors.scad`
+gives it the outline, the three screws, the button pinholes, the LEDs, the USB-C / microSD /
+antenna openings and the label recess.
 
 **Stack-up.** 6 layers, 1.6 mm:
 
@@ -343,4 +354,5 @@ References are geographic and frozen in `tools/refs.lock`. Net names are frozen 
 | `exports/jlcpcb/`, `exports/pcbway/` | the fab packages |
 | `docs/` | schematic PDF, layout SVGs, renders, tab overlay, design review, floorplan study, sourcing |
 | `case/board-anchors.scad` | the board's outline and openings, for a shell |
+| `case/FujiNet-5200-Shell.scad`, `case/case-spec.md` | the printed shell (label half, back half, RESET plunger) and its dimension dossier |
 | `tools/` | generators, routing pipeline, checks, audits |

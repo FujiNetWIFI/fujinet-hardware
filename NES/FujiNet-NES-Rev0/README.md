@@ -358,7 +358,7 @@ Rev0 is **schematic- and layout-complete, not yet built**.
 ## Provenance and license
 
 **CERN-OHL-W-2.0.** Circuit blocks adapted from `Astrocade/rev0` and
-`INTV/FujiNet-INTV-Rev0` in this repository (themselves from the PiNTY
+`INTV/attic/FujiNet-INTV-Rev0` in this repository (themselves from the PiNTY
 CARD, CERN-OHL-W-2.0) and the ESP32-S3-DevKitC-1 reference design, then
 audited and changed as `docs/design-review-rev0.md` records. Edge pinout:
 nesdev wiki *Cartridge connector*. Edge and outline geometry: nesdev *NES

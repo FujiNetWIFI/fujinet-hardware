@@ -208,9 +208,11 @@ must then be powered from USB or the raw DC first, since VR1 is what that switch
 - a 45-degree step out to the 84 mm upper body that carries the FujiNet half.
 
 It needs a custom shell. The stock 5200 shell holds a 61 x 89.5 mm board between ribs.
-`case/FujiNet-5200-Shell.scad` is that shell: a stock cartridge's 114 x 20.6 mm envelope, with the
-board plane, edge depth and dust-door prong pockets measured from SiO2's printed 5200 shell. It is
-1.7 mm taller than stock, and the USB-C and microSD open through its top wall.
+`case/FujiNet-5200-Shell.scad` is that shell: a stock cartridge's 114 x 19.8 mm envelope with the board
+centred, the contact edge 3.0 mm inside the open bottom, and SiO2's dust-door prong pockets. The first
+print (SiO2's 20.6 mm, edge 5.17 mm in) dragged on the faces in a real 5200 and stopped short of
+seating, so it was thinned and its screws made flush. The USB-C and microSD open through its top wall.
+A 30 mm fit gauge and the print-ready STLs sit beside it.
 `case/case-spec.md` has every number and what to verify on a console. `case/board-anchors.scad`
 gives it the outline, the three screws, the button pinholes, the LEDs, the USB-C / microSD /
 antenna openings and the label recess.
@@ -354,5 +356,5 @@ References are geographic and frozen in `tools/refs.lock`. Net names are frozen 
 | `exports/jlcpcb/`, `exports/pcbway/` | the fab packages |
 | `docs/` | schematic PDF, layout SVGs, renders, tab overlay, design review, floorplan study, sourcing |
 | `case/board-anchors.scad` | the board's outline and openings, for a shell |
-| `case/FujiNet-5200-Shell.scad`, `case/case-spec.md` | the printed shell (label half, back half, RESET plunger) and its dimension dossier |
+| `case/FujiNet-5200-Shell.scad`, `case/case-spec.md`, `case/*.stl` | the printed shell (label half, back half, RESET plunger, fit gauge), its STLs and its dimension dossier |
 | `tools/` | generators, routing pipeline, checks, audits |

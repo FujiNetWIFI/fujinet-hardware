@@ -1,0 +1,703 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "7c2eec30-0c51-5730-8431-8d91d55b945e")
+	(paper "A3")
+	(title_block
+		(title "FujiNet Emerson Arcadia 2001 Rev0")
+		(date "2026-10-28")
+		(rev "0")
+		(company "FujiNet")
+		(comment 1 "Generated from tools/design.py + tools/sch_layout.py - edit those, not this file")
+		(comment 2 "CERN-OHL-W-2.0; RP2350 regulator corner after Raspberry Pi RP2350A minimal design (MIT)")
+		(comment 3 "Rev0 2026-10-28: RP2354A + ESP32-S3; firmware pico/arcadia arcadia_cart.h; edge PROVISIONAL")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30.48 33.02)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "631c0261-5a5c-5340-b763-9b24a1298eac")
+		(property "Sheetname" "power"
+			(at 30.48 32.32 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 30.48 53.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "FujiNet-Arcadia-Rev0"
+				(path "/7c2eec30-0c51-5730-8431-8d91d55b945e"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 172.72)
+		(size 63.5 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "bb46a3b3-81b5-534b-bdba-5d1b001f8eb7")
+		(property "Sheetname" "cart-bus"
+			(at 30.48 172.02 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "cart-bus.kicad_sch"
+			(at 30.48 193.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "FujiNet-Arcadia-Rev0"
+				(path "/7c2eec30-0c51-5730-8431-8d91d55b945e"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30.48 76.2)
+		(size 63.5 81.28)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "2f42597f-2636-5218-a6a4-0e8c4717399d")
+		(property "Sheetname" "rp-core"
+			(at 30.48 75.5 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rp-core.kicad_sch"
+			(at 30.48 158.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "USB_DP" bidirectional
+			(at 93.98 81.28 0)
+			(uuid "55dc800d-e0e0-57ad-aafe-5fe40361307d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "USB_DM" bidirectional
+			(at 93.98 83.82 0)
+			(uuid "d0d548bb-32c9-57ee-a4c4-ed8ba49bf221")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RUN_CTL" input
+			(at 93.98 86.36 0)
+			(uuid "f5d07bcd-ab64-546e-b017-cd6853bd296a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BOOTSEL_CTL" input
+			(at 93.98 88.9 0)
+			(uuid "bd5b57f2-e6ed-5f9e-9b72-c9e6dc608c16")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "S3_EN" bidirectional
+			(at 93.98 127 0)
+			(uuid "5927d59c-7b83-5d97-96df-e365061171b7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "FujiNet-Arcadia-Rev0"
+				(path "/7c2eec30-0c51-5730-8431-8d91d55b945e"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 132.08 33.02)
+		(size 30.48 99.06)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "079ac72d-076e-5aeb-8e07-3ea945bf0fc3")
+		(property "Sheetname" "fujinet"
+			(at 132.08 32.32 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "fujinet.kicad_sch"
+			(at 132.08 132.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "USB_DP" bidirectional
+			(at 132.08 81.28 180)
+			(uuid "b16cde19-74f5-5c59-ba81-83ef9c3197ef")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "USB_DM" bidirectional
+			(at 132.08 83.82 180)
+			(uuid "7736d180-5483-5f90-bcc5-247c8bda72a9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RUN_CTL" output
+			(at 132.08 86.36 180)
+			(uuid "b2fdc4a0-1a96-5aa7-bdda-1c229dd848ce")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BOOTSEL_CTL" output
+			(at 132.08 88.9 180)
+			(uuid "3950d50e-8b7d-549c-a8ef-56461867c92c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_EN" bidirectional
+			(at 132.08 116.84 180)
+			(uuid "a63b96e0-0727-538c-935f-931ceec09d1f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_IO0" bidirectional
+			(at 132.08 119.38 180)
+			(uuid "95486f92-a782-5ce0-9bbb-892695614673")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_TXD" output
+			(at 132.08 121.92 180)
+			(uuid "363ea6fc-960d-517b-b0c4-94fb36c27de9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_RXD" input
+			(at 132.08 124.46 180)
+			(uuid "a694da2a-16b7-5688-9434-d7dedbf15c2f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "FujiNet-Arcadia-Rev0"
+				(path "/7c2eec30-0c51-5730-8431-8d91d55b945e"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 132.08 152.4)
+		(size 30.48 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "7311dede-5cb8-5e1a-8ded-28e905edc0a7")
+		(property "Sheetname" "usb"
+			(at 132.08 151.7 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb.kicad_sch"
+			(at 132.08 188.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "S3_RXD" output
+			(at 132.08 157.48 180)
+			(uuid "ba0f9c1d-093c-5115-b809-acb431c7eba1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_TXD" input
+			(at 132.08 160.02 180)
+			(uuid "42690834-0a43-50cf-8153-68c4db828fa7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_IO0" bidirectional
+			(at 132.08 162.56 180)
+			(uuid "1f955909-478f-5d37-b2b9-3eea73afcdf2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_EN" bidirectional
+			(at 132.08 165.1 180)
+			(uuid "7ddb18c8-39e1-5edf-a0d9-c95e583d4224")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "FujiNet-Arcadia-Rev0"
+				(path "/7c2eec30-0c51-5730-8431-8d91d55b945e"
+					(page "5")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 93.98 81.28)
+			(xy 132.08 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34d07b73-f32a-59ce-b308-4ed574d97f28")
+	)
+	(wire
+		(pts
+			(xy 93.98 83.82)
+			(xy 132.08 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f5204b49-afe4-5ffe-bda1-c027fd5fe4af")
+	)
+	(wire
+		(pts
+			(xy 93.98 86.36)
+			(xy 132.08 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f769189-4229-52ad-820f-1c2814bda8d6")
+	)
+	(wire
+		(pts
+			(xy 93.98 88.9)
+			(xy 132.08 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d5bac36b-baa7-5a93-a9de-6abd7d17aaac")
+	)
+	(wire
+		(pts
+			(xy 132.08 116.84)
+			(xy 121.92 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "795fce3b-d6a8-54d6-ba2c-650dac6d1161")
+	)
+	(wire
+		(pts
+			(xy 121.92 116.84)
+			(xy 121.92 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "015fd961-57da-5733-b31a-a058503fbdcb")
+	)
+	(wire
+		(pts
+			(xy 121.92 165.1)
+			(xy 132.08 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f430fae9-ee12-5ba6-adac-ad5234239a9f")
+	)
+	(wire
+		(pts
+			(xy 132.08 119.38)
+			(xy 124.46 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72737002-5870-53d2-95b8-cdb2ec6f83a3")
+	)
+	(wire
+		(pts
+			(xy 124.46 119.38)
+			(xy 124.46 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53885970-715a-559b-b2f2-864046b2c232")
+	)
+	(wire
+		(pts
+			(xy 124.46 162.56)
+			(xy 132.08 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "900616c4-3f8c-5f76-bcb6-f44517891748")
+	)
+	(wire
+		(pts
+			(xy 132.08 121.92)
+			(xy 127 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8029b380-e356-551f-baac-b44d49803aef")
+	)
+	(wire
+		(pts
+			(xy 127 121.92)
+			(xy 127 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81c7521a-6bb4-5afc-8f9b-a5cccf38405f")
+	)
+	(wire
+		(pts
+			(xy 127 160.02)
+			(xy 132.08 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16b7bd12-b4de-599c-9c52-c84963df9ef0")
+	)
+	(wire
+		(pts
+			(xy 132.08 124.46)
+			(xy 129.54 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e10f987-bcca-5f4d-8b13-e558ab3067a5")
+	)
+	(wire
+		(pts
+			(xy 129.54 124.46)
+			(xy 129.54 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa08bd28-4cd1-595e-96b8-a8f9e1b86201")
+	)
+	(wire
+		(pts
+			(xy 129.54 157.48)
+			(xy 132.08 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c054f12-5f81-5294-8b63-e2f0483be38d")
+	)
+	(wire
+		(pts
+			(xy 93.98 127)
+			(xy 121.92 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80b6ce46-7593-5c10-82c0-bd083f41c685")
+	)
+	(junction
+		(at 121.92 127)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "491608a0-92f3-5fc5-af3e-753c6dfc838f")
+	)
+	(label "USB_DP"
+		(at 95.25 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a2c45a1a-e6d4-52f4-8a2e-d90330175763")
+	)
+	(label "USB_DM"
+		(at 95.25 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0b949416-e21a-55b0-bb43-d7d7d9d7791c")
+	)
+	(label "RUN_CTL"
+		(at 95.25 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2da0d4e4-af27-5427-8371-b4fea30985a6")
+	)
+	(label "BOOTSEL_CTL"
+		(at 95.25 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c92cb3bb-8025-50ec-bc79-c5e7c6016cc2")
+	)
+	(label "S3_EN"
+		(at 121.92 163.83 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5e677fd7-1a74-530a-a8f1-dc00bf49fdd1")
+	)
+	(label "S3_IO0"
+		(at 124.46 161.29 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5db16a55-f883-50ec-9ee0-be859db10e8f")
+	)
+	(label "S3_TXD"
+		(at 127 158.75 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4361427a-46d6-538c-ab9f-3efdf62b80bd")
+	)
+	(label "S3_RXD"
+		(at 129.54 156.21 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "141ab2b6-5436-5d4d-a3dd-d0cbb7b1a396")
+	)
+	(text "the console cartridge slot (the 30-finger edge) is on cart-bus"
+		(exclude_from_sim no)
+		(at 30.48 203.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "3111d88f-6ae7-5142-a727-fc6fca1b3e66")
+	)
+	(text "FujiNet for the Emerson Arcadia 2001, Rev0: an RP2354A cartridge on the 2650's bus + ESP32-S3.\n\nThe cart serves the console's reads in software (fujinet-firmware pico/arcadia): A12 low (pin 30) is\nthe ROM's chip select, the RP drives D0-D7 while it lasts and lets go otherwise; the mailbox is made\nof reads only (the edge has no write strobe, clock or reset).\n\n  cart-bus   the 30-finger edge, 330R into the RP2354A's GPIO0-21, the console-5V sense divider, the\n             activity LED, the self-test and debug-TX pads\n  rp-core    the RP2354A's supplies and decoupling, core regulator, crystal, SWD, RUN / BOOTSEL /\n             RESET, its USB out to the S3\n  fujinet    the ESP32-S3 (the FujiNet, the RP's USB host), microSD, WS2812 status light\n  usb        USB-C, the USBLC6 ESD array, the CP2102N bridge and esptool's auto-program pair\n  power      +5V = the TPS2116 mux (USB VBUS first, console 5 V second), the RP's LDO (+3V3_RP), the\n             S3's buck (+3V3)\n\nRails (GND, CONS_5V, VBUS, +5V, +3V3, +3V3_RP, DVDD) join by their power symbols.\n\nFirmware contract (tools/check_nets.py checks this netlist against it): fujinet-firmware pico/arcadia\narcadia_cart.h (A0-A13 GPIO0-13, A12_PIN 12, D0-D7 GPIO14-21; GP22 self-test, GP25 LED, GP26 console\n5 V sense, GP27 debug TX).  The S3: fujiversal-arcadia.h (SD 38-41, UART0 43 / 44, WS2812 48, USB host\n19 / 20) + RUN / BOOTSEL on IO4 / IO5 and SD card detect on IO42 (README: firmware changes).\nThe edge is PROVISIONAL until measured on a real cart (tools/edge_geom.py)."
+		(exclude_from_sim no)
+		(at 187.96 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "9af85f7e-68a4-5b07-ac6f-a6d1a0a6d1e0")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

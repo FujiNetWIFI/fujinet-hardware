@@ -109,6 +109,10 @@ def do_placement(place):
     place('C_DB', 101.6, 67.0, 0)
     place('U_OE', 111.0, 59.0, 0)
     place('C_OE', 111.0, 56.0, 0)
+    # the data transceiver's OE* gate (2026-12-03 fix, design review Part 4): east of the NAND, its inputs
+    # facing it (BUF_OE_N, DRIVE); placed into hw #74's routed board in the clear GND pour there
+    place('U_DOE', 116.6, 61.6, 0)
+    place('C_DOE', 116.6, 58.8, 180)
     place('R_DRIVE', 111.0, 64.0, 90)
     place('U_OD', 111.4, 71.0, 0)
     place('C_OD', 111.4, 67.8, 0)

@@ -166,7 +166,7 @@ def order_docs():
              rp=k['U_RP'], ldo=k['U_LDO'], s3=k['U_S3'], buck=k['U_BUCK'], uart=k['U_UART'],
              esd=k['U_ESD'], auto=k['U_AUTOPROG'], rst=k['D_RST'], sd=k['J_SD'], ws=k['D_WS'],
              hdr=k['J_C1'], hdr2=k['J_C2'], la=k['J_LA'], dip=k['SW_DIP'], fuse=k['F_VBUS'],
-             b245=rs('U_AH', 'U_AL', 'U_DB'), g17=k['U_ST'], od=k['U_OD'], oe=k['U_OE'],
+             b245=rs('U_AH', 'U_AL', 'U_DB'), g17=k['U_ST'], od=k['U_OD'], oe=k['U_OE'], doe=k['U_DOE'],
              ntp=len([p for p in D.PARTS if p.prefix == 'TP']),
              usb=k['J_USB'], y=k['Y_RP'], led=k['D_LED'], l=k['L_RP'],
              corner=rs('C_VREGIN', 'C_DVBULK', 'C_AVDD', 'R_AVDD', 'R_USBP', 'R_USBM', 'C_OTP'))
@@ -178,7 +178,7 @@ def order_docs():
 2. **Stock** (`python3 tools/audit/sourcing.py` re-reads it; `docs/sourcing.md`, %(stock)s). The RP2350
    core inductor %(l)s, AOTA-B201610S3R3-101-T (C42411119), swings between in stock and none; its
    alternate is TDK VLS201610HBX-3R3M-1 (C695624; Raspberry Pi specifies the polarity-marked AOTA).
-   The DIP sockets %(hdr)s / %(hdr2)s, BOOMELE IC-40P (C2332), had ~11 000 at JLCPCB on 2026-11-29;
+   The DIP sockets %(hdr)s / %(hdr2)s, BOOMELE IC-40P (C2332), had ~11 000 at JLCPCB on 2026-12-03;
    Z-ICS0S40P-W000 (C132506) is a 15.24 mm DIP-40 socket too (check its footprint before swapping).
 3. **No case yet.** The board has four M3 holes; a case is a follow-up.
 
@@ -198,11 +198,13 @@ def order_docs():
 
 """ % v
     look = """   - %(rp)s (RP2354B, QFN-80), %(b245)s (74LVC245A, TSSOP-20), %(g17)s (74LVC2G17, SOT-23-6),
-     %(od)s (74LVC3G07, SSOP-8 / DCT), %(oe)s (74LVC1G10, SOT-23-6), %(s3)s (ESP32-S3-WROOM-1: the antenna at the
+     %(od)s (74LVC3G07, SSOP-8 / DCT), %(oe)s (74LVC1G10, SOT-23-6), %(doe)s (74LVC1G11, SOT-23-6, east of
+     %(oe)s), %(s3)s (ESP32-S3-WROOM-1: the antenna at the
      east edge), %(ldo)s (AP2112K, SOT-23-5), %(buck)s (TLV62569, SOT-23-5), %(uart)s (CP2102N, QFN-28),
      %(esd)s (USBLC6, SOT-23-6), %(auto)s (UMH3N), %(rst)s (BAT54C), %(usb)s (USB-C, north edge), %(sd)s
      (microSD: the card slot in the south edge), %(dip)s (DIP switch: ON toward the RP), %(y)s (crystal): pin 1 /
-     orientation against the silkscreen.
+     orientation against the silkscreen. %(od)s and %(doe)s are the two medium-confidence rotations
+     (`tools/audit/jlc/jlc_rotations.json`): look at them first.
    - %(hdr)s, %(hdr2)s, the DIP-40 sockets (through-hole): the notch at the north end, pin 1 (the square
      pad) at the north end of the west row.
    - %(led)s (red LED), %(ws)s (WS2812B-2020): polarity / pin 1.

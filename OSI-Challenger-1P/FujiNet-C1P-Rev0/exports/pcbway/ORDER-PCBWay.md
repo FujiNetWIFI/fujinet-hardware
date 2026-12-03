@@ -14,10 +14,10 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
 1. **J1 / J2.** `tools/audit/j1_pinout.py` passes: every pin against the Challenger 1P's J1 as the SAMS
    600 / 610 schematics show it, and the footprint against the part's EasyEDA footprint. The cable is the
    610's own (README "The cable").
-2. **Stock** (`python3 tools/audit/sourcing.py` re-reads it; `docs/sourcing.md`, 2026-11-29). The RP2350
+2. **Stock** (`python3 tools/audit/sourcing.py` re-reads it; `docs/sourcing.md`, 2026-12-03). The RP2350
    core inductor L1, AOTA-B201610S3R3-101-T (C42411119), swings between in stock and none; its
    alternate is TDK VLS201610HBX-3R3M-1 (C695624; Raspberry Pi specifies the polarity-marked AOTA).
-   The DIP sockets J1 / J2, BOOMELE IC-40P (C2332), had ~11 000 at JLCPCB on 2026-11-29;
+   The DIP sockets J1 / J2, BOOMELE IC-40P (C2332), had ~11 000 at JLCPCB on 2026-12-03;
    Z-ICS0S40P-W000 (C132506) is a 15.24 mm DIP-40 socket too (check its footprint before swapping).
 3. **No case yet.** The board has four M3 holes; a case is a follow-up.
 
@@ -45,11 +45,13 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
    north end of the west row. Check the orientation of the ICs and the polarity of the LEDs
    against Assembly-top.pdf:
    - U1 (RP2354B, QFN-80), U2, U3, U4 (74LVC245A, TSSOP-20), U6 (74LVC2G17, SOT-23-6),
-     U7 (74LVC3G07, SSOP-8 / DCT), U5 (74LVC1G10, SOT-23-6), U8 (ESP32-S3-WROOM-1: the antenna at the
+     U7 (74LVC3G07, SSOP-8 / DCT), U5 (74LVC1G10, SOT-23-6), U14 (74LVC1G11, SOT-23-6, east of
+     U5), U8 (ESP32-S3-WROOM-1: the antenna at the
      east edge), U13 (AP2112K, SOT-23-5), U12 (TLV62569, SOT-23-5), U10 (CP2102N, QFN-28),
      U9 (USBLC6, SOT-23-6), U11 (UMH3N), D2 (BAT54C), J5 (USB-C, north edge), J4
      (microSD: the card slot in the south edge), SW1 (DIP switch: ON toward the RP), Y1 (crystal): pin 1 /
-     orientation against the silkscreen.
+     orientation against the silkscreen. U7 and U14 are the two medium-confidence rotations
+     (`tools/audit/jlc/jlc_rotations.json`): look at them first.
    - J1, J2, the DIP-40 sockets (through-hole): the notch at the north end, pin 1 (the square
      pad) at the north end of the west row.
    - D1 (red LED), D3 (WS2812B-2020): polarity / pin 1.

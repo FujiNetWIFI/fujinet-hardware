@@ -117,9 +117,10 @@ def main():
     G17 = by_value('74LVC2G17')
     G07 = by_value('74LVC3G07')
     G10 = by_value('74LVC1G10')
+    G11 = by_value('74LVC1G11')
     DIP = by_value('RAM FLOPPY')
-    chk('three 74LVC245A, one 74LVC2G17, one 74LVC3G07, one 74LVC1G10, one DIP switch',
-        (len(B245), len(G17), len(G07), len(G10), len(DIP)) == (3, 1, 1, 1, 1))
+    chk('three 74LVC245A, one 74LVC2G17, one 74LVC3G07, one 74LVC1G10, one 74LVC1G11, one DIP switch',
+        (len(B245), len(G17), len(G07), len(G10), len(G11), len(DIP)) == (3, 1, 1, 1, 1, 1))
 
     def rp(gpio):
         for (ref, f), n in func_net.items():
@@ -229,19 +230,27 @@ def main():
         chk('%s pulled up by 100k' % sig, pd(n) == '4x100k')
     if dbuf:
         chk('data transceiver DIR = GP%d (C1P_PIN_DRIVE)' % drive, func_net.get((dbuf, 'A->B')) == rp(drive))
-        oe = func_net.get((dbuf, 'CE'))
+        # DD's enable: the NAND of DRIVE and the buffered strobes; the data /OE: DRIVE AND that NAND, so with
+        # DRIVE low the transceiver listens in every cycle (tools/audit/bus_logic.py runs the cycles)
         g = G10[0]
         ins = {node_net.get((g, k)) for k in ('1', '3', '6')}
-        chk('data /OE = 74LVC1G10 output = NAND(DRIVE, R/W, Phi2) (the buffered strobes)',
-            node_net.get((g, '4')) == oe and ins == {rp(drive), rp(grw), rp(gphi)})
+        nand_out = node_net.get((g, '4'))
+        chk('74LVC1G10 = NAND(DRIVE, R/W, Phi2) (the buffered strobes)', ins == {rp(drive), rp(grw), rp(gphi)})
         chk('74LVC1G10 on +3V3_RP', node_net.get((g, '5')) == '+3V3_RP' and node_net.get((g, '2')) == 'GND')
+        and_gate = G11[0]
+        and_ins = sorted(node_net.get((and_gate, pin_num)) or '' for pin_num in ('1', '3', '6'))
+        chk('data /OE = 74LVC1G11 output = AND(DRIVE, the NAND, +3V3_RP)',
+            func_net.get((dbuf, 'CE')) == node_net.get((and_gate, '4')) and
+            and_ins == sorted([rp(drive), nand_out, '+3V3_RP']))
+        chk('74LVC1G11 on +3V3_RP',
+            node_net.get((and_gate, '5')) == '+3V3_RP' and node_net.get((and_gate, '2')) == 'GND')
         dr = through_r(rp(drive), 'GND')
         chk('DRIVE pulled down (%s) under RP2350-E9\'s 8.2 kOhm' % dr, dr is not None and ohms(dr) <= 8.2e3)
         # DD: the same NAND output -> 74LVC3G07 (open drain) -> J1.3
         n = hp(sig_pin('DD'))
         hops = across(n, None)
         chk('J1.3 DD <- 74LVC3G07 open drain <- the NAND output', len(hops) == 1 and hops[0][0] in G07 and
-            hops[0][2] == oe)
+            hops[0][2] == nand_out)
         chk('DD has no pull resistor (the 600 board\'s 220R / 390R holds it)', pd(n) is None and pdn(n) is None)
     # IRQ*, NMI*: GPIO -> 74LVC3G07 (open drain) -> J1, the driver's input pulled up
     for sig, g in (('IRQ*', girq), ('NMI*', gnmi)):

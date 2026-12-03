@@ -69,7 +69,7 @@ the console only ever *reads* the cart. The RP pin map is exactly
 | GP14-GP21 | CD0-CD7 | D0 10, D1 11, D2 12, D3 14, D4 15, D5 16, D6 17, D7 18 |
 | GP26 | VSENSE: edge +5V (CONS_5V) through 10k/15k (3.0 V; 6 kOhm, below RP2350-E9's 8.2 kOhm) | 25 |
 | GP22 / GP27 | SELFTEST / DBG_TX test pads | - |
-| GP25 | green activity LED (330R) | - |
+| GP25 | red activity LED (680R) | - |
 
 `tools/audit/edge_orientation.py` checks the generated board: land 1 is
 **east** in KiCad top view, on B.Cu. That matches Tilton's "looking at the
@@ -211,6 +211,7 @@ firmware from `$FUJINET_FIRMWARE`. Its default is the worktree
 | `make_deep_review.py` | Datasheet-cited findings, for kicad-happy's evidence gate |
 | `e9_vsense.py`, `dvdd_far_pin.py`, `vbus_leakage.py` | The numbers behind design-review Part 3 findings 1-3 |
 | `stock_check.py` | JLC / LCSC stock for every assembled line (network) |
+| `shell_walls.py` | Wall thickness of the shell's STLs against JLC3DP's 1.2 mm minimum |
 | `jlc/measure_rotations.py` | JLC CPL rotation / origin per (footprint, LCSC) against the EasyEDA footprints -> `jlc/jlc_rotations.json`, which `export.py` applies |
 | `run_pcb_audit.sh` | All kicad-happy analyzers, the deep-review gate and the fab release gate (writes `analysis/`, gitignored) |
 
@@ -236,18 +237,20 @@ for DSN/SES and zone fills.
 
 Rev0 redo, generated 2026-10-02 from a clean `tools/build_all.sh` run. The schematic was redrawn wired on 2026-10-09, with the same netlist and the same routed board (design review Part 3). The 6-layer layout is **100 % routed** and the fabrication outputs are exported. The board has **not been built or tested** on hardware.
 
+A pre-pilot audit on 2026-12-03 (design review Part 4) re-ran every gate under KiCad 10.0.8 and kicad-happy, and reviewed each sheet against the datasheets and the hardware-verified FujiNet-5200 Rev0. It changed two things. The activity LED is now red (parts list only; the copper and the gerbers are unchanged). The shell now takes flush countersunk screws.
+
 | Check | Result |
 |---|---|
 | ERC (`--severity-all`) | 0 violations |
 | `gen_sch.py` | Every sheet wired and mirroring the board (tau 1.00); netlist parity 74 / 74 nets with `design.py`; `nets.lock` unchanged |
 | `check_nets.py` | 182 / 182 against the firmware headers (branch `astrocade-rp2354-board`), the Tilton edge map and the power tree |
-| DRC (`--refill-zones --schematic-parity`) | **0 errors, 0 unconnected, 0 parity.** 77 warnings: silkscreen cosmetics (silk over pads is clipped by the mask in the gerbers; the ESP32 / microSD / USB-C silk runs off the trailing edge where those parts overhang) and 1 copper sliver |
+| DRC (`--refill-zones --schematic-parity`) | **0 errors, 0 unconnected, 0 parity.** 75 warnings under KiCad 10.0.8: silkscreen cosmetics (silk over pads is clipped by the mask in the gerbers; the ESP32 / microSD / USB-C silk runs off the trailing edge where those parts overhang) and 1 copper sliver |
 | `check_vias.py` | 379 vias, none touching a pad or a track of another net |
 | Connector alignment (2026-10-13) | The USB-C (J3) moved 1.8 mm to HRO's recommended PCB-edge position (its face had sat 1.35 mm inside the board, where a plug's overmold meets the PCB edge), and the microSD / USB-C 3D models were re-seated on their footprints. DRC: no new findings, one silk warning fewer (design review, "Post-layout change") |
-| kicad-happy | Schematic + SPICE 16/16 pass; Deep Review 25/25 evidence-verified (Part 3 adds two datasheet deviations to decide: VSENSE vs RP2350-E9, DVDD decoupling); PCB / EMC / thermal (score 97) / gerbers dispositioned in `docs/design-review-rev0.md` |
-| Firmware | `fujicade_rp2354` (fujinet-firmware `astrocade-rp2354-board`) is unchanged by the redo: same pin map, same RUN/BOOTSEL contract |
+| kicad-happy | Schematic + SPICE 16/16 pass; Deep Review 25/25 evidence-verified (Part 3 adds two datasheet deviations to decide: VSENSE vs RP2350-E9, DVDD decoupling); PCB / EMC / thermal (score 97) / gerbers dispositioned in `docs/design-review-rev0.md`. Re-run 2026-12-03: no new findings (Part 4) |
+| Firmware | `fujicade_rp2354` (fujinet-firmware `astrocade-rp2354-board`) is unchanged by the redo: same pin map, same RUN/BOOTSEL contract. On 2026-12-03 that branch is the only home of this board's firmware: master's `fujiversal-astrocade` doesn't embed the cart or declare RUN/BOOTSEL yet (fujinet-firmware #2534) |
 | `check_fab.py` | JLC BOM = CPL = board (82), LCSC codes, CPL against the measured rotations, 438 drill hits, 26 land openings in B.Mask, empty B.Paste, no drill in the land strip |
-| Shell (2026-11-21) | The `check` view renders empty (board, 92 part boxes, plunger, blade room against both halves); the bottom, top and plunger STLs are 2-manifold |
+| Shell (2026-12-03) | The `check` view renders empty (board, 92 part boxes, plunger, blade room against both halves). The screws are M3x12 countersunk, flush with the bottom. The bottom, top and plunger STLs are committed and 2-manifold. `tools/audit/shell_walls.py`: minimum walls 1.14 / 1.14 / 1.0 mm (rounded outer corners, the plunger's flange) |
 
 **Layer count.** 4 layers was tried first:
 - F.Cu / In1 GND / In2 power / B.Cu, with B.Cu forbidden under the console blade.
@@ -265,7 +268,7 @@ The 6-layer stack closes completely.
   - drill: 0.25 mm minimum
   - vias: 0.45 / 0.25 mm (0.1 mm ring), on the USB-C pad ties and a few router vias. That is within JLC's multilayer minimum of 0.25 / 0.15 mm.
 - **Upload files:** `exports/jlcpcb/`: `FujiNet-Astrocade-Rev0-gerbers.zip`, `BOM-JLCPCB.csv`, `CPL-JLCPCB.csv`. 82 placed parts, every one with an LCSC code. Lands, test pads, mounting holes and fiducials are not assembled.
-- **Stock on 2026-11-21:** every line in JLC stock except U5 AP63203WU-7 (C780769): 2 left, and LCSC has none. There is no drop-in fixed 3.3 V buck at JLC, so take the shortfall through JLC's global sourcing. The board has no order-number text, so choose "Remove" for the order number.
+- **Stock on 2026-12-03:** every line in JLC stock except U5 AP63203WU-7 (C780769): JLC and LCSC have none. The pilot run's U5s came through a JLC parts pre-order (7 pcs, in My Parts Lib). There is no drop-in fixed 3.3 V buck at JLC. The board has no order-number text, so choose "Remove" for the order number.
 
 ## Bring-up checklist (not verifiable in CAD)
 
@@ -297,14 +300,18 @@ The 6-layer stack closes completely.
     of the DVDD pins has a capacitor close to it; the datasheet wants 4.7 uF at
     pin 23 (design review Part 3, finding 2, a Rev1 change).
 
-**Rev1 / ordering notes** (design review Part 3):
+**Rev1 / ordering notes** (design review Parts 3 and 4):
 - 4.7 uF beside RP2354A DVDD pin 23 and 100 nF beside pins 6 and 39 (finding 2);
 - a 4.7k VBUS pull-down against SS34 reverse leakage faking a CP2102N USB
   attach (finding 3);
-- a red KT-0603R + 680R activity LED: the green KT-0603G can be dim at 330R
-  (finding 4);
-- the AOTA-B201610S3R3 core inductor: 291 left at JLC on 2026-10-09; order soon
-  or name a pin-compatible 2016 3.3 uH alternate (finding 5).
+- the AOTA-B201610S3R3 core inductor: 291 left at JLC on 2026-10-09, 2,694 on
+  2026-12-03 (finding 5);
+- the SWPA4030S6R8MT buck inductor: LCSC no longer lists it (JLC had 17,571 on
+  2026-12-03); name an alternate if JLC runs out;
+- the AP63203's Table 2 suggests 3.9 uH. The 6.8 uH here is inside its 2.2-10 uH
+  range and the FujiNet-5200 runs the same part, so it stays (Part 4).
+
+The red activity LED of finding 4 went in on 2026-12-03.
 
 ## Provenance and license
 
@@ -334,4 +341,4 @@ The 6-layer stack closes completely.
 | `exports/jlcpcb/` | `BOM-JLCPCB.csv`, `CPL-JLCPCB.csv`, `FujiNet-Astrocade-Rev0-gerbers.zip` |
 | `docs/` | Schematic PDF, design review, layout SVGs, 3D renders |
 | `tools/` | Generators and checks (see *Regenerating*) |
-| `case/` | Dimension dossier, parametric shell (bottom, top, RESET plunger), generated anchors and part boxes |
+| `case/` | Dimension dossier, parametric shell (bottom, top, RESET plunger) and its STLs, generated anchors and part boxes |

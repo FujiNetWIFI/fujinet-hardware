@@ -23,7 +23,7 @@ KICAD_SYMS = os.environ.get('KICAD_SYMBOL_DIR', '/usr/share/kicad/symbols')
 STOCK = {
     'MCU_RaspberryPi': ['RP2354B'],
     '74xx': ['74HC245'],
-    '74xGxx': ['74LVC3G07', '74LVC2G17', '74LVC1G10'],
+    '74xGxx': ['74LVC3G07', '74LVC2G17', '74LVC1G10', '74LVC1G11'],
     'RF_Module': ['ESP32-S3-WROOM-1'],
     'Interface_USB': ['CP2102N-Axx-xQFN28'],
     'Connector': ['USB_C_Receptacle_USB2.0_16P', 'TestPoint'],

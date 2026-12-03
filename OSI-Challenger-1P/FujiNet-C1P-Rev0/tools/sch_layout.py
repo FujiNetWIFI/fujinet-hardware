@@ -277,7 +277,7 @@ def foot_supply(sh, pin, cap, side=1):
 
 
 # =========================================================================
-PROBE_UNIT = {n: i + 1 for i, n in enumerate(D.LA)}
+PROBE_UNIT = {net: idx + 1 for idx, net in enumerate(D.LA_NETS)}
 
 
 def j_unit(sh, key, unit, pad, xy, value=False):
@@ -312,12 +312,14 @@ def c1p_bus(sh):
     each line one straight wire from J1 through its 100k pull-up (the row under it) into its buffer and out
     to the rp-core sheet.  J2 meets J1 pin for pin through a bus wrapped under J1's unit.  A8-A15, A0-A7:
     74LVC245A, A -> B, always on.  Phi2, R/W: the 74LVC2G17 Schmitt receivers.  BD0-BD7: 75R, the
-    74LVC245A turned round (B, the bus, on the left), DIR = DRIVE and /OE from the 74LVC1G10 under it
-    (DRIVE . Phi2 . R/W).  DD, NMI*, IRQ*: the 74LVC3G07 turned round (the RP and the gate drive them), DD
-    fed by the gate's /OE straight down from the data buffer's foot.  Three crossings, all at the gate:
-    its middle input is DRIVE, and Phi2 reaches it past R/W."""
+    74LVC245A turned round so that its bus side faces left; DIR = DRIVE and /OE from the gates under it: the
+    74LVC1G10 (NAND(DRIVE, Phi2, R/W) = BUF_OE_N), then the 74LVC1G11 (DRIVE . BUF_OE_N), right to left.
+    DD, NMI*, IRQ*: the 74LVC3G07 turned round (the RP and the gate drive them), DD fed by BUF_OE_N from
+    the line between the gates.  Four crossings, all at the gates: the NAND's middle input is DRIVE, Phi2
+    reaches it past R/W, the AND's output on its way to /OE crosses DIR's drop, and BUF_OE_N's drop to DD
+    crosses DRIVE's row."""
     sh.wired = True
-    sh.crossing_budget = 3
+    sh.crossing_budget = 4
     J1, J2 = 'J_C1', 'J_C2'
     y0 = 30.48
     row = lambda r: snap(y0 + r * G)
@@ -332,9 +334,10 @@ def c1p_bus(sh):
     x_so = snap(x_bi + 6 * G)                    # the 2G17's outputs, the 3G07's inputs
     x_pr = snap(x_bo + 6 * G)                    # probes on the address / data lines
     x_rb = snap(x_bo + 11 * G)                   # the RP_A / RP_BD buses
-    x_go = snap(x_bi + 17 * G)                   # the gate's output
-    x_tp, x_td, x_tr = snap(x_bi + 30 * G), snap(x_bi + 32 * G), snap(x_bi + 34 * G)
-    x_e = snap(x_bi + 40 * G)                    # where everything leaves for rp-core
+    x_go = snap(x_bi + 17 * G)                   # the AND's output (the data buffer's /OE)
+    x_gn = snap(x_bi + 33 * G)                   # the NAND's output (BUF_OE_N)
+    x_tp, x_td, x_tr = snap(x_bi + 46 * G), snap(x_bi + 48 * G), snap(x_bi + 50 * G)
+    x_e = snap(x_bi + 56 * G)                    # where everything leaves for rp-core
     pd_unit = {}                                 # pulled net -> (array key, unit)
     for key in ('RN_AH1', 'RN_AH2', 'RN_AL1', 'RN_AL2', 'RN_D1', 'RN_D2', 'RN_ST'):
         for u in range(1, 5):
@@ -423,20 +426,34 @@ def c1p_bus(sh):
     # ---- the strobes' probes ---------------------------------------------------------------------------
     for n in ('RP_PHI2', 'RP_RW'):
         side_probe(sh, PROBE_UNIT[n], (snap(x_so + 6 * G), sh.N(D.KEY['U_ST'], n)[1]))
-    # ---- the data buffer's /OE and DIR, the gate, DRIVE -----------------------------------------------
+    # ---- the data buffer's /OE and DIR, the gates, DRIVE ----------------------------------------------
+    # signal order, right to left: Phi2, DRIVE, R/W -> the NAND (U_OE) -> BUF_OE_N straight into the AND
+    # (U_DOE)'s middle input, DRIVE into its bottom one, the top one tied high -> DB_OE_N up to the '245's
+    # /OE.  BUF_OE_N also drops from the line between the gates to DD's driver, under DRIVE's row.
     oe, dir_ = sh.P('U_DB', 19), sh.P('U_DB', 1)
     yg = row(R_D + 25)
     yd = row(R_D + 32)
-    d = pin_place(sh, 'U_OE', 1, _out_pad('U_OE', 1), (x_go, yg), mirror='y', fields='above')
-    gb = d['body']
-    d['fields'] = [(snap(gb[0] - 1.27), snap(gb[3]), 'right'), (snap(gb[0] - 1.27), snap(gb[3] + 2.54), 'right')]
+    y_dd = row(R_D + 35)
+    and_unit = pin_place(sh, 'U_DOE', 1, _out_pad('U_DOE', 1), (x_go, yg), mirror='y', fields='above')
+    body = and_unit['body']
+    and_unit['fields'] = [(snap(body[0] - 1.27), snap(body[3]), 'right'),
+                          (snap(body[0] - 1.27), snap(body[3] + 2.54), 'right')]
+    sh.wire(oe, (oe[0], yg), sh.P('U_DOE', 4))   # /OE down, then across to the AND's output
+    sh.label((oe[0], snap(oe[1] + 2.54)), 'DB_OE_N', 'D')
+    side_probe(sh, PROBE_UNIT['DB_OE_N'], (snap(oe[0] + 4 * G), yg))
+    nand_unit = pin_place(sh, 'U_OE', 1, _out_pad('U_OE', 1), (x_gn, yg), mirror='y', fields='above')
+    body = nand_unit['body']
+    nand_unit['fields'] = [(snap(body[2] + 1.27), snap(body[3]), 'left'),
+                           (snap(body[2] + 1.27), snap(body[3] + 2.54), 'left')]
     gout = sh.P('U_OE', 4)
+    g_in = sh.N(D.KEY['U_DOE'], 'BUF_OE_N')
+    assert g_in[1] == gout[1] == yg, (g_in, gout, yg)
+    sh.wire(gout, g_in)
+    sh.label((snap(g_in[0] + 1.27), yg), 'BUF_OE_N', 'R')
     dd_in = sh.N(D.KEY['U_OD'], 'BUF_OE_N')
     assert dd_in[0] == oe[0], (dd_in, oe)
-    sh.wire(oe, (oe[0], yg), dd_in)              # /OE down past the gate to DD's driver
-    sh.wire((oe[0], yg), gout)
-    sh.label((oe[0], snap(oe[1] + 2.54)), 'BUF_OE_N', 'D')
-    side_probe(sh, PROBE_UNIT['BUF_OE_N'], (snap(oe[0] + 4 * G), yg))
+    x_t = snap(gout[0] - 2 * G)                  # BUF_OE_N's tee, down past DRIVE's row to DD's driver
+    sh.wire((x_t, yg), (x_t, y_dd), (dd_in[0], y_dd), dd_in)
     sh.wire(dir_, (dir_[0], yd), (x_e, yd))      # DIR down to DRIVE, DRIVE out to the right
     sh.label((snap(dir_[0] + 1.27), yd), 'DRIVE', 'R')
     sh.hlabel(Pt(x_e, yd, 1, 0), 'DRIVE', 'R', 'input')
@@ -446,20 +463,27 @@ def c1p_bus(sh):
     sh.rail(sh.P('R_DRIVE', 2), 'GND', 90)
     d['fields'] = [(snap(xr + 17.78), snap(yd + G), 'left'), (snap(xr + 22.86), snap(yd + G), 'left')]
     side_probe(sh, PROBE_UNIT['DRIVE'], (snap(dir_[0] + 16 * G), yd))
-    # the gate's inputs: Phi2 up past R/W's line, DRIVE down past R/W's input, R/W up
-    for net, x_t, y_to in (('RP_PHI2', x_tp, sh.N(D.KEY['U_ST'], 'RP_PHI2')[1]),
+    # the AND's other inputs: DRIVE (bottom) down to DRIVE's row, the top one tied to +3V3_RP
+    a_dr = sh.N(D.KEY['U_DOE'], 'DRIVE')
+    x_q = snap(a_dr[0] + G)
+    sh.wire(a_dr, (x_q, a_dr[1]), (x_q, yd))
+    a_hi = sh.P('U_DOE', 6)
+    sh.rail(sh.stub(a_hi, G), D.RP_RAIL, 270)
+    # the NAND's inputs: Phi2 up past R/W's line, DRIVE down past R/W's input, R/W up
+    for net, x_c, y_to in (('RP_PHI2', x_tp, sh.N(D.KEY['U_ST'], 'RP_PHI2')[1]),
                            ('DRIVE', x_td, yd),
                            ('RP_RW', x_tr, sh.N(D.KEY['U_ST'], 'RP_RW')[1])):
         p = sh.N(D.KEY['U_OE'], net)
-        sh.wire(p, (x_t, p[1]), (x_t, y_to))
-    vg = npin(sh, 'U_OE', D.RP_RAIL)
-    sh.wire(vg, (vg[0], snap(vg[1] - G)))
-    sh.rail((vg[0], snap(vg[1] - G)), D.RP_RAIL, 0)
-    tc = (snap(vg[0] - 3 * G), snap(vg[1] - G))
-    sh.wire((vg[0], tc[1]), tc)
-    fit(sh, 'C_OE', 1, tc, {1: R_}, fields='above')
-    sh.gnd(sh.P('C_OE', 2), 0, rot=270)
-    sh.gnd(npin(sh, 'U_OE', 'GND'))
+        sh.wire(p, (x_c, p[1]), (x_c, y_to))
+    for gate_key, cap_key in (('U_OE', 'C_OE'), ('U_DOE', 'C_DOE')):
+        vcc = sh.P(gate_key, 5)
+        sh.wire(vcc, (vcc[0], snap(vcc[1] - G)))
+        sh.rail((vcc[0], snap(vcc[1] - G)), D.RP_RAIL, 0)
+        cap_tee = (snap(vcc[0] - 3 * G), snap(vcc[1] - G))
+        sh.wire((vcc[0], cap_tee[1]), cap_tee)
+        fit(sh, cap_key, 1, cap_tee, {1: R_}, fields='above')
+        sh.gnd(sh.P(cap_key, 2), 0, rot=270)
+        sh.gnd(sh.P(gate_key, 2))
     # ---- IRQ* / NMI*: pulled up on the RP side (off through the RP's reset), probed ---------------------
     for n, k in (('RP_NMI_N', 'R_NMIPU'), ('RP_IRQ_N', 'R_IRQPU')):
         y = sh.N(D.KEY['U_OD'], n)[1]
@@ -479,8 +503,9 @@ def c1p_bus(sh):
             'to J1, so a real 610 or 620 plugs in behind the card (the DIP switches force the card\'s RAM / floppy off).\n'
             'Every line meets one LVC buffer at the sockets (3.3 V, 5 V-tolerant inputs, Ioff) and a 100k pull-up to\n'
             '+3V3_RP, so it is defined with the ribbon unplugged.  BD0-BD7 and DD are driven only in Phi2 of the card\'s\n'
-            'own reads (OE* = NAND(DRIVE, Phi2, R/W)); DD is the 600 board\'s 8T28 direction pin, which the 600 biases\n'
-            'itself (220R to +5V, 390R to GND).  GPIO map: c1p_card.h (pico/osic1p).', 1.27)
+            'own reads (BUF_OE_N = NAND(DRIVE, Phi2, R/W)); with DRIVE low the data buffer listens in every cycle (its\n'
+            '/OE is DRIVE . BUF_OE_N).  DD is the 600 board\'s 8T28 direction pin, which the 600 biases itself (220R to\n'
+            '+5V, 390R to GND).  GPIO map: c1p_card.h (pico/osic1p).', 1.27)
     return sh
 
 
@@ -1158,10 +1183,11 @@ Model 610 plugs in, + ESP32-S3.
 The card serves the C1P's cycles in software (fujinet-firmware pico/osic1p): the 610's 24K of RAM at
 2000h-7FFFh, its floppy PIA at C000h and ACIA at C010h, and the FujiBus pipe at C200h.  Every line meets an
 LVC buffer at J1: Phi2 and R/W Schmitt-triggered, BD0-BD7 and DD driven only in Phi2 of the card's own reads
-(OE* = NAND(DRIVE, Phi2, R/W)).  J2, wired pin for pin to J1, takes a real 610 or 620 behind the card.
+(NAND(DRIVE, Phi2, R/W)), the data buffer listening in every other cycle (its /OE = DRIVE . that NAND).  J2,
+wired pin for pin to J1, takes a real 610 or 620 behind the card.
 
   c1p-bus    the DIP-40 sockets J1 and J2, 100k pull-ups, the buffers (2 x 74LVC245A address, a 74LVC245A
-             for data through 75R, 74LVC2G17 Phi2 / R/W, 74LVC3G07 IRQ* / NMI* / DD), the NAND gate, the
+             for data through 75R, 74LVC2G17 Phi2 / R/W, 74LVC3G07 IRQ* / NMI* / DD), the NAND and AND gates, the
              logic-analyser header; the RP side of every buffer out to rp-core
   rp-core    the RP2354B: its GPIOs (the buses from c1p-bus), the DIP switches, LED, debug-UART pads; its
              supplies and decoupling, core regulator, crystal, SWD, RUN / BOOTSEL / RESET, its USB out

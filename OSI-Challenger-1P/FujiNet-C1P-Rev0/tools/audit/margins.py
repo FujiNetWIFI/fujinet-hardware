@@ -15,7 +15,7 @@ Sources:
       ten 8.5, tdis 7.5 ns max at 3.3 +- 0.3 V; II +-5 uA; Ioff; absolute maximum output current 50 mA
   SN74LVC2G17 (TI SCES195): VT+ 1.5-1.87 V, VT- 0.84-1.14 V, hysteresis >= 0.56 V at 3.0 V (2.16-2.74 /
       1.41-1.79 at 4.5 V); tpd 5.4 ns max at 3.3 V
-  SN74LVC1G10 tpd 4.1 ns max at 3.3 V.  SN74LVC3G07 (TI SCES403): VOL <= 0.55 V at 24 mA (3.0 V), 0.4 V at
+  SN74LVC1G10, SN74LVC1G11: tpd 4.1 ns max at 3.3 V.  SN74LVC3G07 (TI SCES403): VOL <= 0.55 V at 24 mA (3.0 V), 0.4 V at
       16 mA, absolute maximum 50 mA; tpd 3.7 ns; Ioff, 5 V-tolerant outputs
   TLV62569 (TI SLVSDG1C): VFB 0.588-0.612 V, VIN 2.5-5.5 V, 2 A.  AP2112K-3.3: 600 mA, dropout 250 mV
   ESP32-S3-WROOM-1: 3.0-3.6 V, ~355 mA peak TX (datasheet 5.5)
@@ -75,14 +75,20 @@ def main():
     m('LVC245 VOH (-12 mA, 3.0 V) - 75R drop at 100 uA - 8T28 VIH', 2.4 - rs * 0.1e-3, 2.0, 'V')
     m('8T28 VIL - (LVC245 VOL + 75R drop)', 0.8, 0.55 + rs * 0.1e-3, 'V')
     # ---- the turn-round overlap: DD falls, the 8T28s stop driving BD (tpHZ ~ 25 ns) while the card's
-    # '245 turns on (/OE and DD fall together from the NAND; the 3G07 adds 3.7 ns to DD, the '245's enable
-    # is 8.5 ns): the worst overlap is ~25 - (8.5 - 3.7) = 20 ns.  The same on Phi2's fall, the other way.
-    overlap = 25 - (8.5 - 3.7)
+    # '245 turns on.  Both start at the NAND: DD through the 3G07 (3.7 ns), the '245's /OE through the 1G11
+    # (4.1 ns) and then its enable (8.5 ns): the worst overlap is ~25 - (4.1 + 8.5 - 3.7) = 16 ns.
+    overlap = 25 - (4.1 + 8.5 - 3.7)
     i_hi = (3.6 - 0.1) / (rs + 10)            # an 8T28 high (3.6 V typ.) against the card's low (Ron ~10R)
     i_lo2 = (3.2 - 0.4) / (rs + 15)           # an 8T28 low (0.4 V) against the card's high (3.2 V, Ron ~15R)
     m('LVC245 abs max 50 mA - contention current through %gR, 8T28 high vs card low (%.0f ns)' % (rs, overlap),
       50, i_hi * 1e3, 'mA', note='an 8T28 high output sources less than this; check on the bench')
     m('LVC245 abs max 50 mA - contention current through %gR, 8T28 low vs card high' % rs, 50, i_lo2 * 1e3, 'mA')
+    # ---- the release at Phi2's fall, in hardware: the card's '245 lets go (2G17 + NAND + 1G11 + tdis) before
+    # the 600's 8T28s retake BD (2G17 + NAND + 3G07 releases DD, then the 8T28's ~25 ns turn) ----
+    card_off = 5.4 + 4.1 + 4.1 + 7.5
+    t28_on = 5.4 + 4.1 + 3.7 + 25
+    m('8T28 retakes BD (%.1f ns) - the card\'s \'245 off (%.1f ns) after Phi2 falls, max delays' % (t28_on, card_off),
+      t28_on, card_off, 'ns', note='no overlap at the release; the bench check covers the 8T28\'s real turn')
     # ---- read timing (firmware pico/osic1p/firmware/host_test/test_timing.c, the same model) ----
     cpus = [('6502 0.983 MHz (stock)', 1017, 300, 100), ('6502A 1.966 MHz (speed-up)', 508, 150, 50)]
     lvc_in, gate, lvc245, lvc07, t28_turn, t28 = 7, 5, 7, 5, 30, 25     # test_timing.c's constants
@@ -93,7 +99,7 @@ def main():
             chore_end = phi2 + cyc(10 + chore) - t
             decoded = max(adr + lvc_in + cyc(2), chore_end) + cyc(20)
             driven = max(phi2 + lvc_in + cyc(2 + 8), decoded)
-            data = driven + max(gate + lvc245, gate + lvc07 + t28_turn) + t28
+            data = driven + max(2 * gate + lvc245, gate + lvc07 + t28_turn) + t28   # the '245 now via 2 gates
             if name.startswith('6502 0') or tag == 'typical':
                 m('read deadline - data at the CPU, %s, %s' % (name, tag), t - su, data, 'ns',
                   note='test_timing.c: same model' if tag == 'worst' else 'speed-up: typical only (a chore may hit it)')

@@ -12,7 +12,8 @@ wired pin for pin to J1, so a real 610 or 620 can chain behind the card.
 Firmware contract (fujinet-firmware dev tree ~/Workspace/fn-osic1p, pico/osic1p):
   firmware/include/c1p_card.h   C1P_PIN_A0 0 (A0-A15 = GP0-15), C1P_PIN_D0 16 (BD0-BD7 = GP16-23
       "through a 74LVC245"), C1P_PIN_RW 24, C1P_PIN_PHI2 25, C1P_PIN_DRIVE 26 ("'245 DIR; OE* and DD =
-      NAND(DRIVE, Phi2, R/W) in gates"), IRQ 28 / NMI 29 (open drain), C1P_PIN_DIP0 33 (RAM off / floppy
+      NAND(DRIVE, Phi2, R/W) in gates": DD is; the '245's OE* is DRIVE . that NAND, so it listens whenever DRIVE
+      is low -- design review Part 4), IRQ 28 / NMI 29 (open drain), C1P_PIN_DIP0 33 (RAM off / floppy
       off, closed forces it off), TXD 44, RXD 45, LED 47
 This board keeps that map exactly.  The S3 (SD 38-41, UART0 43/44, LED strip 48) is FujiNet-TRS80M1 Rev0's.
 GPIO0-39 are 5 V tolerant on the QFN-80, but nothing here ever puts 5 V on the RP: the buffers run at 3.3 V.
@@ -159,13 +160,13 @@ MFR = {'RP2354B': 'Raspberry Pi', 'CC0603KRX7R9BB104': 'YAGEO', 'CL10A106KP8NNNC
        'USBLC6-2SC6': 'STMicroelectronics', 'BAT54C,215': 'Nexperia', 'SWPA4030S2R2MT': 'Sunlord',
        'SN74LVC245APWR': 'Texas Instruments', 'SN74LVC3G17DCTR': 'Texas Instruments',
        'SN74LVC1G10DBVR': 'Texas Instruments', 'SN74LVC2G17DBVR': 'Texas Instruments',
-       'SN74LVC3G07DCTR': 'Texas Instruments',
+       'SN74LVC3G07DCTR': 'Texas Instruments', 'SN74LVC1G11DBVR': 'Texas Instruments',
        'SMD1206B110TFT': 'Brightking', 'IC-40P': 'BOOMELE', '2.54-2P TPGT': 'SHOU HAN'}
 for _v in list(RES.values()) + list(RES0402.values()):
     MFR.setdefault(_v[0], 'UNI-ROYAL')
 
 # 1G10: ((inputs), output) per gate -- for sch_layout.gate()
-GATE_PINS = {'74LVC1G10': [((1, 3, 6), 4)]}
+GATE_PINS = {'74LVC1G10': [((1, 3, 6), 4)], '74LVC1G11': [((1, 3, 6), 4)]}
 
 
 class Part:
@@ -300,15 +301,17 @@ for key, lines, pd_keys, desc in (('U_AH', ADDR_HI, ('RN_AH1', 'RN_AH2'), 'A8-A1
         RN('4x100k', lines[4 * i:4 * i + 4], RP_RAIL, desc='%s pull-ups (cable unplugged)' % desc, key=pk)
 
 # -- BD0-BD7: 74LVC245A, A = the RP, B = the bus through 75R.  DIR = DRIVE (GP26; 1 = onto the bus), 4.7k
-# pull-down (under RP2350-E9's 8.2k).  OE* = NAND(DRIVE, Phi2, R/W) (74LVC1G10, from the BUFFERED
-# Phi2 / R/W): the card drives the bus only in Phi2 of its own reads and lets go at Phi2's fall in
-# hardware.  The same output, through the 74LVC3G07's third open-drain gate, pulls DD low so the 600
-# board's 8T28 turns round (tools/audit/margins.py: the turn-round overlap, 75R limits it).
-pins = {1: 'DRIVE', 10: 'GND', 19: 'BUF_OE_N', 20: RP_RAIL}
+# pull-down (under RP2350-E9's 8.2k).  BUF_OE_N = NAND(DRIVE, Phi2, R/W) (74LVC1G10, from the BUFFERED
+# Phi2 / R/W) is low only in Phi2 of the card's own reads; through the 74LVC3G07's third open-drain gate it
+# pulls DD low so the 600 board's 8T28 turns round (tools/audit/margins.py: the turn-round overlap, 75R
+# limits it).  The '245's OE* is DB_OE_N = DRIVE . BUF_OE_N (74LVC1G11, U_DOE, declared last): with DRIVE low
+# the '245 listens (bus -> RP) in every cycle, writes included; with DRIVE high it drives only while
+# BUF_OE_N is low, and lets go at Phi2's fall in hardware (tools/audit/bus_logic.py).
+pins = {1: 'DRIVE', 10: 'GND', 19: 'DB_OE_N', 20: RP_RAIL}
 for (a, b), n in zip(CH245, DATA):
     pins[a], pins[b] = rp_of(n), ds_of(n)
 add('U', '%s:74LVC245A_Fn_BA' % LIB, '74LVC245A', FP('TSSOP-20_4.4x6.5mm_P0.65mm'), pins,
-    mpn='SN74LVC245APWR', lcsc='C7848', desc='data transceiver BD0-BD7 (DIR = DRIVE, OE* = NAND(DRIVE, Phi2, R/W))',
+    mpn='SN74LVC245APWR', lcsc='C7848', desc='data transceiver BD0-BD7 (DIR = DRIVE, OE* = DRIVE . NAND(DRIVE, Phi2, R/W))',
     key='U_DB', ds=TI_245)
 C('100nF', RP_RAIL, desc='U_DB decoupling', key='C_DB')
 RS('4x75R', [(n, ds_of(n)) for n in DATA[:4]], desc='data series (limits the turn-round overlap)', key='RS_D1')
@@ -318,7 +321,7 @@ RN('4x100k', [ds_of(n) for n in DATA[4:]], RP_RAIL, desc='data pull-ups (cable u
 R('4.7k', 'DRIVE', 'GND', desc='DRIVE pull-down: the data buffer listens through reset', key='R_DRIVE')
 add('U', '74xGxx:74LVC1G10', '74LVC1G10', FP('SOT-23-6'),
     {1: 'DRIVE', 2: 'GND', 3: 'RP_RW', 4: 'BUF_OE_N', 5: RP_RAIL, 6: 'RP_PHI2'},
-    mpn='SN74LVC1G10DBVR', lcsc='C403721', desc='OE* / DD enable = NAND(DRIVE, Phi2, R/W)', key='U_OE',
+    mpn='SN74LVC1G10DBVR', lcsc='C403721', desc='DD enable = NAND(DRIVE, Phi2, R/W)', key='U_OE',
     ds='https://www.ti.com/lit/ds/symlink/sn74lvc1g10.pdf')
 C('100nF', RP_RAIL, desc='74LVC1G10 decoupling', key='C_OE')
 
@@ -347,10 +350,10 @@ C('10uF', RP_RAIL, desc='bus-buffer bulk (+3V3_RP)', key='C_BUFBULK')
 
 # -- the logic-analyser header (not fitted): the buffered strobes and the bus controls, a ground
 # beside each, for a 2x10 probe lead (README "Bring-up")
-LA = ['RP_PHI2', 'RP_RW', 'DRIVE', 'BUF_OE_N', 'RP_IRQ_N', 'RP_NMI_N', 'RP_A0', 'RP_A15', 'RP_BD0', 'RP_BD7']
-la = {2 * i + 1: n for i, n in enumerate(LA)}
-la.update({2 * i + 2: 'GND' for i in range(10)})
-add('J', '%s:LA_Probe_2x10' % LIB, 'LA probe', FP('PinHeader_2x10_P2.54mm_Vertical'), la,
+LA_NETS = ['RP_PHI2', 'RP_RW', 'DRIVE', 'DB_OE_N', 'RP_IRQ_N', 'RP_NMI_N', 'RP_A0', 'RP_A15', 'RP_BD0', 'RP_BD7']
+la_pins = {2 * idx + 1: net for idx, net in enumerate(LA_NETS)}
+la_pins.update({2 * idx + 2: 'GND' for idx in range(10)})
+add('J', '%s:LA_Probe_2x10' % LIB, 'LA probe', FP('PinHeader_2x10_P2.54mm_Vertical'), la_pins,
     desc='logic-analyser header (DNP): Phi2, R/W, DRIVE, OE*, IRQ, NMI, A0, A15, BD0, BD7 (RP side); even pins GND',
     bom=False, dnp=True, key='J_LA')
 
@@ -514,6 +517,18 @@ TP('VBUS', 'VBUS', desc='bring-up pad: USB VBUS', key='TP_VBUS')
 TP('+5V', '+5V', desc='bring-up pad: +5V (after the fuse)', key='TP_5V')
 TP(RP_RAIL, '+3V3_RP', desc='bring-up pad: +3V3_RP (RP LDO)', key='TP_3V3')
 TP('+3V3', '+3V3', desc='bring-up pad: +3V3 (buck: S3 side)', key='TP_3V3S3')
+
+# =========================================================================
+sheet('c1p-bus')
+# -- the data transceiver's OE*, declared last so every earlier reference stays as routed in hw #74.
+# DB_OE_N = DRIVE . BUF_OE_N (input C tied high).  Rev0 as merged wired the '245's OE* to BUF_OE_N alone, so
+# the '245 was off whenever the card listened and the RP never saw a write (design review Part 4, finding 1).
+# The TRS-80 card's OE* = DRIVE . RD* . IN* has the same DRIVE term.
+add('U', '74xGxx:74LVC1G11', '74LVC1G11', FP('SOT-23-6'),
+    {1: 'BUF_OE_N', 2: 'GND', 3: 'DRIVE', 4: 'DB_OE_N', 5: RP_RAIL, 6: RP_RAIL},
+    mpn='SN74LVC1G11DBVR', lcsc='C22046', desc='data transceiver OE* = DRIVE . NAND(DRIVE, Phi2, R/W)',
+    key='U_DOE', ds='https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf')
+C('100nF', RP_RAIL, desc='74LVC1G11 decoupling', key='C_DOE')
 
 # PWR_FLAGs: nets whose drivers are passive pins (VBUS the connector, +5V the fuse, +3V3 the inductor)
 PWR_FLAG_NETS = ['GND', 'VBUS', '+5V', '+3V3', 'DVDD', 'VREG_AVDD']

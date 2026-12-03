@@ -237,7 +237,7 @@ for key, pin in rp_caps:
 for key, ukey, upin in (('C_UART', 'U_UART', '6'), ('C_S3', 'U_S3', '2'), ('C_BINHF', 'U_BUCK', '4'),
                         ('C_LDOIN', 'U_LDO', '1'), ('C_LDOOUT', 'U_LDO', '5'), ('C_WS', 'D_WS', '4'),
                         ('C_AH', 'U_AH', '20'), ('C_AL', 'U_AL', '20'), ('C_DB', 'U_DB', '20'), ('C_ST', 'U_ST', '5'),
-                        ('C_OD', 'U_OD', '8'), ('C_OE', 'U_OE', '5')):
+                        ('C_OD', 'U_OD', '8'), ('C_OE', 'U_OE', '5'), ('C_DOE', 'U_DOE', '5')):
     a, c = pad(ukey, upin), pad(key, '1')
     dist = math.dist((a.cx, a.cy), (c.cx, c.cy))
     lim = 7.0 if key == 'C_UART' else 6.0          # the bridge's 100 nF: 6.2 mm, both ends on the +3V3 island

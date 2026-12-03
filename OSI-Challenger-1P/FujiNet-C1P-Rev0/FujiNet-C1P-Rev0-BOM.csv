@@ -1,5 +1,5 @@
 Qty,References,Value,Footprint,MPN,Manufacturer,LCSC,Description,Notes
-22,C1 C2 C3 C4 C5 C6 C8 C9 C10 C11 C12 C14 C15 C16 C18 C21 C22 C29 C32 C34 C35 C39,100nF,C_0603_1608Metric,CC0603KRX7R9BB104,YAGEO,C14663,capacitor (several uses: see schematic),
+23,C1 C2 C3 C4 C5 C6 C8 C9 C10 C11 C12 C14 C15 C16 C18 C21 C22 C29 C32 C34 C35 C39 C44,100nF,C_0603_1608Metric,CC0603KRX7R9BB104,YAGEO,C14663,capacitor (several uses: see schematic),
 4,C7 C19 C31 C38,10uF,C_0603_1608Metric,CL10A106KP8NNNC,Samsung Electro-Mechanics,C19702,capacitor (several uses: see schematic),
 3,C13 C17 C23,100nF,RPI_C0402,CL05B104KO5NNNC,Samsung Electro-Mechanics,C1525,capacitor (several uses: see schematic),
 2,C20 C24,4.7uF,RPI_C0402_wide,CL05A475MP5NRNC,Samsung Electro-Mechanics,C23733,capacitor (several uses: see schematic),
@@ -51,7 +51,7 @@ Qty,References,Value,Footprint,MPN,Manufacturer,LCSC,Description,Notes
 1,TP11,+3V3,TestPoint_Pad_D1.5mm,,,,bring-up pad: +3V3 (buck: S3 side),not in BOM
 1,U1,RP2354B,QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm,RP2354B,Raspberry Pi,C39843328,RP2350B + 2MB flash in package; serves the C1P bus,
 3,U2 U3 U4,74LVC245A,TSSOP-20_4.4x6.5mm_P0.65mm,SN74LVC245APWR,Texas Instruments,C7848,U (several uses: see schematic),
-1,U5,74LVC1G10,SOT-23-6,SN74LVC1G10DBVR,Texas Instruments,C403721,"OE* / DD enable = NAND(DRIVE, Phi2, R/W)",
+1,U5,74LVC1G10,SOT-23-6,SN74LVC1G10DBVR,Texas Instruments,C403721,"DD enable = NAND(DRIVE, Phi2, R/W)",
 1,U6,74LVC2G17,SOT-23-6,SN74LVC2G17DBVR,Texas Instruments,C10429,"Schmitt receivers: Phi2, R/W",
 1,U7,74LVC3G07,SSOP-8_2.95x2.8mm_P0.65mm,SN74LVC3G07DCTR,Texas Instruments,C131914,IRQ* / NMI* / DD open-drain drivers,
 1,U8,ESP32-S3-WROOM-1-N16R8,ESP32-S3-WROOM-1,ESP32-S3-WROOM-1-N16R8,Espressif,C2913202,FujiNet core (fujiversal-osic1p),
@@ -60,4 +60,5 @@ Qty,References,Value,Footprint,MPN,Manufacturer,LCSC,Description,Notes
 1,U11,UMH3N,SOT-363_SC-70-6,UMH3N,Jiangsu Changjing (JSCJ),C62892,esptool auto-program (DevKitC-1 style),
 1,U12,TLV62569DBV,SOT-23-5,TLV62569DBVR,Texas Instruments,C141836,"3.3V 2A buck (S3, SD, CP2102N)",
 1,U13,AP2112K-3.3,SOT-23-5,AP2112K-3.3TRG1,Diodes Incorporated,C51118,"RP2354B + bus buffers 3.3V LDO, 600mA, fast start",
+1,U14,74LVC1G11,SOT-23-6,SN74LVC1G11DBVR,Texas Instruments,C22046,"data transceiver OE* = DRIVE . NAND(DRIVE, Phi2, R/W)",
 1,Y1,12MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,ABM8-272-T3,Abracon,C20625731,RP2350 12 MHz crystal,

@@ -1,7 +1,7 @@
 # FujiNet-Astrocade Rev0 Design Review
 
 **Project:** FujiNet-Astrocade-Rev0 (KiCad 10, generated from `tools/design.py` + `tools/sch_layout.py`; since Part 3 a root board map + 5 wired sheets)
-**Date:** 2026-10-02 (Parts 1, 2); 2026-10-09 (Part 3: the wired redraw and a re-audit, at the end)
+**Date:** 2026-10-02 (Parts 1, 2); 2026-10-09 (Part 3: the wired redraw and a re-audit); 2026-12-03 (Part 4: the pre-pilot audit, at the end)
 **Baseline:** commit `12ffcc1` (the first Rev0: RP2354A + ESP32-S3, 6-layer, autorouted, never audited against datasheets)
 **Analyzers:** kicad-happy 2.2.1:
 - `analyze_schematic.py`
@@ -437,3 +437,69 @@ The ESP32-S3 (U2) showed up off its pads in JLC's placement preview. JLC places 
   - Old CPL: exactly the 9 rows above fail.
   - Every footprint embedded in the board matches its `.pretty` copy, so the measurements apply to the board.
 - **Unchanged:** board, BOMs (byte-identical), gerbers, drill and renders. JLC's placement preview is still the final check before paying.
+
+## Part 4 (2026-12-03): the pre-pilot audit
+
+**Scope.** This is one top-down audit of the whole board before the first build: 5 assembled boards and 5 printed shells from JLCPCB. It runs from the system down: gates, sheets, parts, board, fab package, shell, firmware and stock.
+
+**Baseline.** Master `058fdad`, the board as merged in hw #71. Its fab files are the ones saved at JLC on 2026-11-21.
+
+**Tools.** KiCad 10.0.8 (Part 3 used 10.0.7) and kicad-happy 2.2.1.
+
+### Gates on the unchanged board
+
+| Gate | Result |
+|---|---|
+| `tools/build_all.sh` (LAYOUT=0) | ERC 0. Every sheet is wired, tau 1.00, parity 74 / 74, and `nets.lock` is unchanged. `check_nets` 182 / 182 (firmware branch `astrocade-rp2354-board`). 0 nets renamed. `check_vias` finds 379 vias with 0 failures, and land 1 is east. DRC on the saved fills: 0 / 0 / 0 with schematic parity. `check_plane_shorts` 0, `check_fab` all pass, and the shell `check` view is empty. |
+| DRC, every severity | 75 warnings: 50 silk_over_copper, 18 silk_overlap, 6 silk_edge_clearance and 1 copper_sliver. That is the count after the 2026-10-13 alignment change. |
+| Re-export under 10.0.8 | The board, the BOM and the CPL are byte-identical. All 17 gerber and drill files are identical apart from their headers; the job file differs only in its dates. `.kicad_pro` picks up 10.0.8's teardrop defaults. |
+| kicad-happy (run `2026-12-03_0829`) | Against Part 3 (`2026-10-09_0805-2`), every analyzer gives the same rule groups and counts, apart from EMC. There, GP-001 (XIN reference coverage) drops from error to "return-path data not available". RP-001 now names `/USB_DM`, which the Part 2 RP-001 disposition already covers (USB_DP / DM, Full Speed). Deep review: 25 / 25 verified. `fab_release_gate --strict`: the same 5 known fails. |
+
+### Top-down review
+
+| Item | Method | Result |
+|---|---|---|
+| Edge, power tree, budget | `check_nets` (Tilton map), `por_window.py`, `timing_margins.py` | unchanged from Part 3 |
+| Blocks shared with FujiNet-5200 Rev0 | Compare `design.py` by part key. The 5200 Rev0 has run in a real console since 2026-11-30. | Identical in value, footprint, MPN, LCSC code and pin -> net map: the ESP32-S3 pin map, EN RC, UMH3N auto-program, CP2102N with its VBUS sense, USB-C CC / ESD, AP63203 with its inductor and caps, AP2112K, the SS34 VBUS OR, the crystal with its 15 pF and 1k, RUN / BOOTSEL / RESET (BAT54C), WS2812 and microSD. What differs is this board's own: the RP2354A, the edge and console 5 V path, Raspberry Pi's 0402 regulator corner, the VSENSE divider, and the deferred items below. |
+| RP2354A QFN-60 | RP2350 DS p.16 (Figure 2) | Every supply, regulator-corner, USB, QSPI_SS, RUN, SWD, crystal and GPIO pin matches `design.py` |
+| AP63203 | DS p.2 (pins), p.13 (Table 2, §10) | Pins 1 FB, 2 EN, 3 VIN, 4 GND, 5 SW, 6 BST match. Table 2 suggests 3.9 uH, 10 uF in, 2 x 22 uF out and 100 nF BST. The board has 6.8 uH, 3 x 22 uF + 100 nF in, 2 x 22 uF out and 100 nF. §10 allows 2.2-10 uH, and 6.8 uH gives about 0.13 A of ripple from a 4.6 V input. See finding 4. |
+| ESP32-S3 straps | module pin map | IO0 goes to the BOOT button and the auto-program pair. IO3, IO45 and IO46 are unconnected (their defaults: JTAG over USB, 3.3 V flash and PSRAM, normal boot). IO35-37 stay free for the octal PSRAM. |
+| LCSC brands | LCSC product API, every code | Every code resolves to its MPN and the expected maker. SWPA4030S6R8MT is no longer listed at LCSC (finding 5). |
+| Stock | JLC parts API, 2026-12-03 | Every line is in stock except U5 AP63203WU-7, which JLC and LCSC have none of. U5 comes from the pre-order in My Parts Lib. The AOTA core inductor is back to 2,694. |
+| 3D models, CPL | | The board is unchanged since the 2026-10-13 checks. `jlc_rotations.json` was re-measured (37 pairs). |
+| Shell | `case/FujiNet-Astrocade-Shell.scad` against the FujiNet-5200 shell lessons | See finding 1 |
+| Firmware | fujinet-firmware master `3e3f51b85` | See finding 2 |
+
+### Findings
+
+| # | Severity | Finding | Evidence | Fix | Status |
+|---|---|---|---|---|---|
+| 1 | **warning** | **The shell's screw heads stood proud of the bottom.** The draft took M3 pan heads in 1.2 mm counterbores. A pan head is 1.8-2.4 mm tall, so it stood 0.6-1.2 mm proud, under a cart that lies on its bottom face. That is the fault that kept the FujiNet-5200 shell v1 from seating in a real console (hw #76). | `head_h = 1.2` | 4x M3x12 countersunk (ISO 7046), flush, in a 90-degree countersink 6.4 mm across, as on the 5200 v2. Every tip stops 12 mm up, with about 2.6 mm of thread in the top half. The front holes lose the 0.8 mm gap under the face (the pilots go through there), and the rear ones keep 1.5 mm. A 1 mm lead-in goes on the leading face's top edge; the 1.3 mm floor under the blade slot leaves no room for one at the bottom. | **done** |
+| 2 | **warning** | **Firmware master can't run this board.** `fujicade_rp2354` (the RP2354A board, the VSENSE serve gate, bus pulls off for E9) lives only on fw branch `astrocade-rp2354-board`, 536 commits behind master. Master's `fujiversal-astrocade` doesn't embed the cart image, enable the PICOBOOT host, declare RUN / BOOTSEL (IO4 / IO5) or set `platform_name`. A new cart from master would stay blank. | fw #2534's table; `git diff 27dc625ae origin/master` | Two fw PRs, one at a time: the `fujicade_rp2354` board on the current cart code, then the embed and RUN / BOOTSEL as #2535 did for the 5200 | follow-up (fw) |
+| 3 | info | The activity LED (Part 3 finding 4) | KT-0603R DS p.3 | Red KT-0603R (C2286, JLC basic) + 680R (C23228, basic): 1.3-2.2 mA | **done** (user, 2026-12-03) |
+| 4 | info | The buck inductor is 6.8 uH where Table 2 suggests 3.9 uH | AP63203 DS p.13 | None. It is inside the 2.2-10 uH range, and the FujiNet-5200 runs the same part. | kept |
+| 5 | info | SWPA4030S6R8MT (L2) is gone from LCSC's listings; JLC had 17,571 | LCSC product API | Name an alternate at Rev1 if JLC runs out | README Rev1 note |
+
+**Still deferred:** Part 3 finding 2 (DVDD pin 23 decoupling) and finding 3 (the VBUS pull-down). On 2026-12-03 the user kept the routed copper for the pilot run. They remain README bring-up item 10 and Rev1 changes.
+
+### Changes
+
+**The activity LED.**
+- **Parts:** `design.py` D1 is now a red KT-0603R and R13 a 680R. `sync_pcb_sheets` re-fielded the two footprints: their Value, MPN, LCSC code and the R13 description, and nothing else on the board.
+- **Fab files:**
+  - In the BOMs, only the D1 and R13 rows changed: R13 left the 330R line, and R16 keeps it.
+  - The CPL is byte-identical.
+  - The gerbers are identical apart from their dates, so the files saved at JLC stay valid.
+- **CPL rotation:** EasyEDA numbers the C2286 cathode pad 2 (ours is pad 1), but the cathode sits on the same side as ours. Three things agree on that: the symbol's pin names, the chamfered silk bracket (where the green C12624 also marks its cathode), and the pad geometry. So the measured correction is 0, as before.
+- **Docs:** `datasheets/manifest.json` gained the two parts. It also dropped the 100k / 150k entries that R9 / R10 left behind in Part 3.
+
+**The shell.**
+- Countersunk screws and the lead-in (finding 1).
+- The three STLs are committed.
+- `tools/audit/shell_walls.py` (new) casts a ray inward from four points of every facet. Its minimums: bottom 1.14 mm and top 1.14 mm at the rounded outer corners, and plunger 1.0 mm at its flange. Those match the 2026-11-21 exports; the change adds no wall under JLC3DP's 1.2 mm.
+
+**Gates after the changes.** `build_all.sh` reports the same numbers as above, with `check_fab` passing. The board diff against master is the two footprints' fields. kicad-happy run `2026-12-03_0840-2` gives the same findings as `2026-12-03_0829`, apart from one more lifecycle line (the 680R). The LED's deep-review entries now cite the KT-0603R, and the deep review verifies 25 / 25.
+
+### Verdict (Part 4)
+
+**Ready for the pilot run**: 5 assembled boards (6-layer, ENIG, Standard PCBA, U5 from the parts pre-order) and 5 JLC3DP shells. The README bring-up checklist stands as written. Item 1 (console fit) is now the first real test of the shell's envelope, and items 2-10 of the electronics.

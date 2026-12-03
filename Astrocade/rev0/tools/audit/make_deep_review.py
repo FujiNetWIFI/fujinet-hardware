@@ -18,7 +18,7 @@ def ref(value=None, desc=None, nth=0):
 
 U1, US3, UCP, UMH, UBUCK, ULDO = (ref(v) for v in ('RP2354A', 'ESP32-S3-WROOM-1-N16R8', 'CP2102N-A02-GQFN28',
                                                    'UMH3N', 'AP63203WU', 'AP2112K-3.3'))
-DBAT, DLED, DWS = ref('BAT54C'), ref('green'), ref('WS2812B-2020-V6')
+DBAT, DLED, DWS = ref('BAT54C'), ref('red'), ref('WS2812B-2020-V6')
 DCON, DUSB = ref(desc='console 5V OR-ing'), ref(desc='USB VBUS OR-ing')
 Y1, J1, J2, J3 = ref('12MHz'), ref('Astrocade_Cart_Edge_26'), ref('microSD'), ref('USB-C')
 RTOP, RBOT = ref(desc='console 5V sense (GP26'), ref(desc='console 5V sense -> 3.0V')
@@ -82,9 +82,10 @@ F = [
    'fujiversal-astrocade.h: PIN_CARD_DETECT = IO42, active low.'),
  f('usb', 'info', 'high', 'VBUS decoupling added at the USB-C (1 uF + 100 nF), as the analyzer rule UC-001 asked', [CVB1, CVB2, J3], ['VBUS'], (),
    {'description': 'kicad-happy UC-001 on the first Rev0 (no decoupling capacitor on VBUS at J3)', 'result': 'C24 1 uF + C25 100 nF on VBUS; UC-001 clear'}),
- f('led', 'info', 'high', 'RP activity LED was ~0.45 mA (1k from 3.3 V, green VF 2.85 V); 330R gives 1.4-2.1 mA',
-   [DLED, RLED], ['RP_LED_A'], [('KT-0603G', 3, 'Forward Voltage')],
-   {'description': '(3.3 - VF) / R', 'script': H + 'por_window.py', 'result': '0.45 mA -> 1.4-2.1 mA'}),
+ f('led', 'info', 'high', 'RP activity LED: a red KT-0603R (VF 1.8-2.4 V) at 680R gives 1.3-2.2 mA from 3.3 V '
+   '(the first Rev0 had a green KT-0603G at 1k, ~0.45 mA)',
+   [DLED, RLED], ['RP_LED_A'], [('KT-0603R', 3, 'Forward Voltage')],
+   {'description': '(3.3 - VF) / R', 'script': H + 'por_window.py', 'result': '1.3 mA at VF 2.4 V, 2.2 mA at 1.8 V'}),
  f('timing', 'info', 'medium', 'Read budget: the RP must drive D0-D7 within ~590 ns of /CCS for an M1 fetch (Z80 at 1.79 MHz)',
    [U1, J1], ['CCS_N', 'CD0'], (),
    {'description': 'Z80 T = 558.7 ns; data sampled 2 T (M1) / 2.5 T (read) after T1; /MREQ + an assumed 100 ns console decode',
@@ -160,10 +161,10 @@ F = [
    'SS34 maximum is 0.5 mA at 25 C / 20 mA at 100 C at 40 V; at the ~0.7-4.6 V across it here the typical leakage is far '
    'lower (Fig. 4).',
    'Rev1: 4.7k 0603 from VBUS to GND (C23162) like the 2600 Rev1 / SMS / 7800 / 5200.'),
- f('led', 'info', 'medium', 'Activity LED: the KT-0603G VF spec is 2.6-3.1 V at 5 mA, so 330R from 3.3 V gives 0.6-2.1 mA; a '
-   'top-bin part is dim (the later carts use a red KT-0603R at 680R-1k)',
-   [DLED, RLED], ['RP_LED_A'], [('KT-0603G', 3, 'Forward Voltage')],
-   {'description': '(3.3 - VF) / 330R across the VF spread', 'script': H + 'por_window.py', 'result': '0.6 mA at VF 3.1 V, 2.1 mA at 2.6 V'}),
+ f('led', 'info', 'medium', 'Activity LED (Part 3 finding 4, applied 2026-12-03): the green KT-0603G (VF 2.6-3.1 V) at 330R '
+   'gave 0.6-2.1 mA, dim for a top-bin part; it is now the later carts\' red KT-0603R at 680R',
+   [DLED, RLED], ['RP_LED_A'], [('KT-0603R', 3, 'Forward Voltage')],
+   {'description': '(3.3 - VF) / 680R across the KT-0603R VF spread', 'script': H + 'por_window.py', 'result': '1.3-2.2 mA'}),
  f('sourcing', 'info', 'high', 'Stock 2026-10-09: every line in stock at JLC; the AOTA 3.3 uH core-regulator inductor is down to 291 '
    '(LCSC 5), from 3,308 on 2026-10-02',
    [ref('3.3uH')], ['RP_LX', 'DVDD'], (),

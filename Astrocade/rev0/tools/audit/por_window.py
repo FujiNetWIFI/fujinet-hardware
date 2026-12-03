@@ -4,7 +4,7 @@ Datasheet figures: AP63203 tSS 4 ms (Diodes DS, Electrical Characteristics);
 AP2112K-3.3 tS 20 us typ (no load, 1 uF), short-current limit 50 mA at VOUT = 0 V
 (fold-back), dropout 250 mV typ at 600 mA, SOT-25 theta-JA ~250 C/W class; SS34 VF ~0.35-0.4 V at 0.4 A (MCC curve); RP2350 FT pads 5.5 V only with
 IOVDD at 3.3 V (DS p.1332), VIH 0.65 x IOVDD; WS2812B-2020-V6 VDD 3.7-5.3 V,
-VIH 2.7 V min; KT-0603G VF 2.6-3.1 V."""
+VIH 2.7 V min; KT-0603R VF 1.8-2.4 V (the green KT-0603G it replaced: 2.6-3.1 V)."""
 print('IOVDD source: buck soft-start %.0f us vs LDO start-up %.0f us -> pads unpowered for up to ~%.0f ms on the old buck feed'
       % (4000, 20, 4))
 c_rp = 9 * 0.1 + 4.7 + 10 + 4.7 + 1.0      # uF on +3V3_RP: 9 x 100 nF, VREG_VIN 4.7, bulk 10, VREG_AVDD 4.7 (33R), LDO out 1
@@ -25,4 +25,5 @@ i_rp = 0.060
 print('LDO: RP2354A ~%.0f mA (IOVDD + VREG_VIN, core SMPS) x (5.0-0.38-3.3) V = %.0f mW, ~+%.0f C in SOT-23-5'
       % (i_rp * 1e3, i_rp * (5.0 - 0.38 - 3.3) * 1e3, i_rp * (5.0 - 0.38 - 3.3) * 250))
 print('WS2812 data: S3 VOH ~3.3 V vs VIH min 2.7 V -> %.1f V margin; 330R series' % (3.3 - 2.7))
-print('activity LED: 1k gave (3.3 - 2.85) / 1k = %.2f mA; 330R gives %.1f-%.1f mA (VF 2.85-2.6 V; GP25 4 mA drive)' % ((3.3 - 2.85) / 1.0, (3.3 - 2.85) / 0.33, (3.3 - 2.6) / 0.33))
+print('activity LED: red KT-0603R at 680R gives %.1f-%.1f mA (VF 2.4-1.8 V; GP25 4 mA drive); the green KT-0603G at 330R '
+      'gave %.1f-%.1f mA (VF 3.1-2.6 V)' % ((3.3 - 2.4) / 0.68, (3.3 - 1.8) / 0.68, (3.3 - 3.1) / 0.33, (3.3 - 2.6) / 0.33))

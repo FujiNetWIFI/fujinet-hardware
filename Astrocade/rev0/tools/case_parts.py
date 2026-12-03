@@ -20,7 +20,7 @@ HEIGHT = {
     'C_0805_2012Metric': 1.45,            # CL21A226MAQNNNE 1.25 +/- 0.2
     'RPI_C0402': 0.6, 'RPI_C0402_wide': 0.6,
     'R_0603_1608Metric': 0.55, 'RPI_R0402': 0.4, 'R_Array_Convex_4x0603': 0.6,
-    'LED_0603_1608Metric': 0.8,           # KT-0603G
+    'LED_0603_1608Metric': 0.7,           # KT-0603R 0.6 +/- 0.1
     'LED_WS2812B-2020_PLCC4_2.0x2.0mm': 0.9,
     'SOT-23': 1.2, 'SOT-23-5': 1.45, 'SOT-363_SC-70-6': 1.1, 'TSOT-23-6': 1.1,
     'D_SOD-523': 0.8, 'D_SMA': 2.45,

@@ -189,11 +189,10 @@
  },
  {
   "footprint": "R_0603_1608Metric",
-  "lcsc": "C23138",
-  "value": "330R",
+  "lcsc": "C23228",
+  "value": "680R",
   "refs": [
-   "R13",
-   "R16"
+   "R13"
   ],
   "rotation_correction_deg": 0,
   "raw_angle_deg": 0.0,
@@ -204,7 +203,7 @@
   "pad_match_max_err_mm": 0.072,
   "notes": "symmetric 2-terminal part: 0 and 180 are equivalent (convention: EasyEDA pad 1 on our pad 1)",
   "confidence": "high (symmetric: 0/180 equivalent, convention pad 1 -> pad 1)",
-  "easyeda_part": "0603WAF3300T5E",
+  "easyeda_part": "0603WAF6800T5E",
   "easyeda_package": "R0603",
   "origin_offset_bbox_method_mm": [
    0.0,
@@ -250,22 +249,22 @@
  },
  {
   "footprint": "LED_0603_1608Metric",
-  "lcsc": "C12624",
-  "value": "green",
+  "lcsc": "C2286",
+  "value": "red",
   "refs": [
    "D1"
   ],
   "rotation_correction_deg": 0,
-  "raw_angle_deg": -0.01,
+  "raw_angle_deg": 0.0,
   "origin_offset_mm": [
    0.0,
    0.0
   ],
-  "pad_match_max_err_mm": 0.039,
-  "notes": "POLARITY by symbol pin names: EasyEDA cathode = pad 1 (K), ours = pad 1 (K); pad pattern alone fits equally at 0/180: polarity decided by the symbol pin names",
+  "pad_match_max_err_mm": 0.037,
+  "notes": "POLARITY by symbol pin names: EasyEDA cathode = pad 2 (K), ours = pad 1 (K); EasyEDA numbers the cathode 2, ours 1: matched cathode-to-cathode; a pad-number match would give the opposite rotation and reverse the part; EasyEDA's layer-101 pin-1 dot is at pad 1, which is NOT the cathode (pad 2): the dot marks pin 1, not polarity; pad pattern alone fits equally at 0/180: polarity decided by the symbol pin names",
   "confidence": "high (cathode-matched)",
-  "easyeda_part": "0603 Green 509-620mcd",
-  "easyeda_package": "LED0603-RD",
+  "easyeda_part": "KT-0603R",
+  "easyeda_package": "LED-SMD_L1.6-W0.8-R-RD",
   "origin_offset_bbox_method_mm": [
    0.0,
    0.0
@@ -278,7 +277,7 @@
    0.0,
    0.0
   ],
-  "pad_group_centre_max_err_mm": 0.039,
+  "pad_group_centre_max_err_mm": 0.037,
   "pad_numbers_ours": 2,
   "pad_numbers_easyeda": 2,
   "pads_ours": 2,
@@ -288,25 +287,25 @@
   "npth_ours": 0,
   "holes_easyeda": 0,
   "pin1_pad_ours": "1",
-  "pin1_pad_easyeda": "1",
+  "pin1_pad_easyeda": "2",
   "pin1_angle_ours_deg": -180.0,
-  "pin1_angle_easyeda_deg": -179.99,
+  "pin1_angle_easyeda_deg": -180.0,
   "pattern_rms_err_by_rotation_mm": {
-   "0": 0.039,
-   "90": 1.087,
-   "180": 1.536,
-   "270": 1.087
+   "0": 0.037,
+   "90": 1.088,
+   "180": 1.538,
+   "270": 1.088
   },
   "best_rotation_by_pattern": 0,
   "geometric_rms_err_by_rotation_mm": {
-   "0": 0.039,
-   "90": 1.087,
-   "180": 0.039,
-   "270": 1.087
+   "0": 0.037,
+   "90": 1.088,
+   "180": 0.037,
+   "270": 1.088
   },
   "flags": [],
   "symbol_pin_names_agree": "2/2",
-  "easyeda_package_pin1_suffix": "RD",
+  "easyeda_package_pin1_suffix": "R",
   "easyeda_pin1_marker_nearest_pad": "1",
   "easyeda_pin1_marker_ok": true
  },
@@ -1441,6 +1440,66 @@
   },
   "flags": [],
   "easyeda_package_pin1_suffix": "BL",
+  "easyeda_pin1_marker_nearest_pad": "1",
+  "easyeda_pin1_marker_ok": true
+ },
+ {
+  "footprint": "R_0603_1608Metric",
+  "lcsc": "C23138",
+  "value": "330R",
+  "refs": [
+   "R16"
+  ],
+  "rotation_correction_deg": 0,
+  "raw_angle_deg": 0.0,
+  "origin_offset_mm": [
+   0.0,
+   0.0
+  ],
+  "pad_match_max_err_mm": 0.072,
+  "notes": "symmetric 2-terminal part: 0 and 180 are equivalent (convention: EasyEDA pad 1 on our pad 1)",
+  "confidence": "high (symmetric: 0/180 equivalent, convention pad 1 -> pad 1)",
+  "easyeda_part": "0603WAF3300T5E",
+  "easyeda_package": "R0603",
+  "origin_offset_bbox_method_mm": [
+   0.0,
+   0.0
+  ],
+  "origin_offset_padcentre_bbox_mm": [
+   0.0,
+   0.0
+  ],
+  "origin_offset_lsq_mm": [
+   0.0,
+   0.0
+  ],
+  "pad_group_centre_max_err_mm": 0.072,
+  "pad_numbers_ours": 2,
+  "pad_numbers_easyeda": 2,
+  "pads_ours": 2,
+  "pads_easyeda": 2,
+  "unique_positions_ours": 2,
+  "unique_positions_easyeda": 2,
+  "npth_ours": 0,
+  "holes_easyeda": 0,
+  "pin1_pad_ours": "1",
+  "pin1_pad_easyeda": "1",
+  "pin1_angle_ours_deg": -180.0,
+  "pin1_angle_easyeda_deg": -180.0,
+  "pattern_rms_err_by_rotation_mm": {
+   "0": 0.072,
+   "90": 1.117,
+   "180": 1.578,
+   "270": 1.117
+  },
+  "best_rotation_by_pattern": 0,
+  "geometric_rms_err_by_rotation_mm": {
+   "0": 0.072,
+   "90": 1.117,
+   "180": 0.072,
+   "270": 1.117
+  },
+  "flags": [],
   "easyeda_pin1_marker_nearest_pad": "1",
   "easyeda_pin1_marker_ok": true
  },

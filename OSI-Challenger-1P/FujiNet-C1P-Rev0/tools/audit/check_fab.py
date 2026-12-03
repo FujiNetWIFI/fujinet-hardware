@@ -10,8 +10,8 @@
      and sits at the footprint's centre plus that origin offset, turned with the footprint, at its
      rotation plus the correction; every part on the top side
   5. drills: the zip's Excellon hit count equals the board's vias + plated and unplated holes
-  6. the order-number text: inside the board, clear of every pad, silkscreen item and courtyard on
-     its side (placement.JLC_ORDER), present in the JLC zip's silkscreen and absent from PCBWay's
+  6. no order-number text: JLCPCB stopped printing order numbers in May 2026 (placement.JLC_ORDER is None),
+     so the JLC zip matches PCBWay's file for file
   7. tools/audit/check_gerbers.py passes (fingers, outline, masks, inner layers, plane shorts)
   0. tools/board_geom.VERIFIED and tools/audit/j1_pinout.py: J1 / J2 match the Challenger 1P's
      expansion edge (until then the package is PROVISIONAL and this gate fails, whatever else passes)
@@ -148,57 +148,19 @@ def main():
         check(hits == holes + npth, '5. %s drills: %d hits = %d vias + %d plated pads + %d unplated'
               % (os.path.basename(z), hits, nvia, holes - nvia, npth))
     # ---- 6. the order-number text --------------------------------------------------------------------
-    (x, y), h, side = PL.JLC_ORDER
-    w = 0.95 * h * len('JLCJLCJLCJLC')
-    box = (x - w / 2 - 0.3, y - h / 2 - 0.3, x + w / 2 + 0.3, y + h / 2 + 0.3)
-    hit = []
-    for ref, f in fps.items():
-        for (n, px, py, sx, sy, layers, kind) in f['pads']:
-            if any(l in ('%s.Cu' % side, '*.Cu') for l in layers) and \
-                    box[0] < px + sx / 2 and px - sx / 2 < box[2] and box[1] < py + sy / 2 and py - sy / 2 < box[3]:
-                hit.append('%s pad %s' % (ref, n))
-        for (x0, y0, x1, y1) in (f['crt'] if side == 'F' else ()):     # every part is on F.Cu
-            th = math.radians(-f['rot'])
-            pts = [(f['x'] + a * math.cos(th) - b * math.sin(th), f['y'] + a * math.sin(th) + b * math.cos(th))
-                   for a in (x0, x1) for b in (y0, y1)]
-            cx0, cx1 = min(p[0] for p in pts), max(p[0] for p in pts)
-            cy0, cy1 = min(p[1] for p in pts), max(p[1] for p in pts)
-            if box[0] < cx1 and cx0 < box[2] and box[1] < cy1 and cy0 < box[3]:
-                hit.append('%s courtyard' % ref)
-    for g in findall(t, 'gr_text'):
-        if str(find(g, 'layer')[1]) == '%s.SilkS' % side:
-            gx, gy = float(find(g, 'at')[1]), float(find(g, 'at')[2])
-            if box[0] - 3 < gx < box[2] + 3 and box[1] - 1.5 < gy < box[3] + 1.5:
-                hit.append('silk text %r' % str(g[1]))
-    import gen_pcb as G
-    poly = G.OUTLINE
-
-    def inside(px, py):
-        c = False
-        for (x1, y1), (x2, y2) in zip(poly, poly[1:] + poly[:1]):
-            if (y1 > py) != (y2 > py) and px < x1 + (py - y1) * (x2 - x1) / (y2 - y1):
-                c = not c
-        return c
-    out = [c for c in ((box[0], box[1]), (box[2], box[1]), (box[0], box[3]), (box[2], box[3])) if not inside(*c)]
-    if out:
-        hit.append('outside the board outline at %s' % ', '.join('(%.1f, %.1f)' % c for c in out))
-    check(not hit, '6. order-number text at (%.1f, %.1f), %.1f mm: inside the board and clear%s'
-          % (x, y, h, (' -- hits ' + ', '.join(hit[:8])) if hit else ''))
-    # the text is in the JLC zip's silkscreen on its side
-    def strokes_at(zfn):
-        z = zipfile.ZipFile(zfn)
-        txt = z.read(next(n for n in z.namelist() if n.endswith('%s_Silkscreen.gbr' % side))).decode()
-        n, last = 0, None
-        for line in txt.splitlines():
-            m = re.match(r'X(-?\d+)Y(-?\d+)D0([12])\*', line)
-            if m:
-                px, py = int(m.group(1)) / 1e6, -int(m.group(2)) / 1e6     # gerber y up -> KiCad y
-                if m.group(3) == '1' and box[0] < px < box[2] and box[1] < py < box[3]:
-                    n += 1
-        return n
-    nj = strokes_at(os.path.join(J, D.PROJECT + '-gerbers.zip'))
-    nw = strokes_at(os.path.join(W, D.PROJECT + '-gerbers.zip'))
-    check(nj > 20 and nw == 0, '6. the order-number text is in the JLC %s.Silkscreen (%d strokes) and not in PCBWay\'s (%d)' % (side, nj, nw))
+    # none: JLCPCB stopped printing order numbers in May 2026 (placement.JLC_ORDER), so the JLC zip is the
+    # PCBWay zip, file for file
+    def plotted(zfn):
+        zipped = zipfile.ZipFile(zfn)
+        return {name: [line for line in zipped.read(name).decode().splitlines()
+                       if 'CreationDate' not in line and 'Created by' not in line and 'DRILL file' not in line]
+                for name in zipped.namelist()}
+    jlc_files = plotted(os.path.join(J, D.PROJECT + '-gerbers.zip'))
+    pcbway_files = plotted(os.path.join(W, D.PROJECT + '-gerbers.zip'))
+    differ = sorted(name for name in set(jlc_files) | set(pcbway_files) if jlc_files.get(name) != pcbway_files.get(name))
+    check(PL.JLC_ORDER is None and not differ,
+          '6. no order-number text: placement.JLC_ORDER is None and the JLC and PCBWay gerbers match file for file '
+          '(%d files)%s' % (len(jlc_files), (' -- differ: ' + ', '.join(differ[:6])) if differ else ''))
     # ---- 7. gerber gate -----------------------------------------------------------------------------------
     r = subprocess.run([sys.executable, os.path.join(HERE, 'check_gerbers.py')], capture_output=True, text=True)
     check(r.returncode == 0, '7. check_gerbers.py%s' % ('' if r.returncode == 0 else ':\n' + r.stdout[-1500:]))

@@ -213,5 +213,8 @@ def do_placement(place):
         place(key, x, y, r)
 
 
-JLC_ORDER = ((157.0, 93.2), 1.0, 'B')     # centre, text height (mm), side: JLCPCB's order number, on B.Silk between the S3 and the microSD
+# JLCPCB's order number: none.  JLCPCB stopped printing order numbers in May 2026 and asks for no "JLCJLCJLCJLC"
+# placeholder in the silkscreen (jlcpcb.com/help/article/how-to-mark-on-pcb); it would be printed as text.
+# hw #74 had it at ((157.0, 93.2), 1.0, 'B'), on B.Silk between the S3 and the microSD.
+JLC_ORDER = None
 FIDUCIALS = [('FID1', 60.0, 112.0), ('FID2', 154.0, 56.4), ('FID3', 118.0, 44.0)]

@@ -153,6 +153,7 @@ branch (U14 to U4 pin 19, about 25 mm, 2 vias), DRIVE's branch to U14 (7 mm) and
 | 4 | info | `c1p_card.h:31` describes the old gating ("OE* and DD = NAND(...)") | Comment fix in the card's firmware PR | firmware PR |
 | 5 | info | The TLV62569 buck has run on no built board | README "Bring-up" item 1 | bench |
 | 6 | info | Two DIP plugs side by side in J1 and J2 not confirmed | README "The cable" | bench |
+| 7 | warning | The JLC zip's bottom silkscreen carried the `JLCJLCJLCJLC` order-number placeholder. JLCPCB stopped printing order numbers in May 2026 and asks for no placeholder (jlcpcb.com/help/article/how-to-mark-on-pcb), so it would have been printed as text. Found on the order page: "Specify a location" is gone and "Remove Mark" is the default | `placement.JLC_ORDER = None`: the JLC zip is now the PCBWay zip, file for file (`check_fab` 6) | **done** |
 
 The TRS-80 card's glue (OE* = DRIVE . RD* . IN*) reads correct by eye; `bus_logic.py` models a 6502 bus, so it was not
 run there.
@@ -161,7 +162,8 @@ run there.
 
 `build_all.sh`: ERC 0; parity 120 / 120; `nets.lock` + DB_OE_N; c1p-bus 4 crossings (budget 4, all at the gates);
 `j1_pinout` 0; `check_nets` 496 / 0; `bus_logic` 81 / 0; `margins` 31 / 0; DRC 0 / 0 / 0 with parity (all severities: the
-same 3 silk-over-edge warnings); `check_vias` 736 / 0; `layout_checks` 87 / 87; `check_gerbers` 0; `check_fab` all pass.
+same 3 silk-over-edge warnings); `check_vias` 736 / 0; `layout_checks` 87 / 87; `check_gerbers` 0; `check_fab` all pass
+(the JLC and PCBWay gerbers match file for file: no order-number text, finding 7).
 kicad-happy run `2026-12-03_1043`: schematic 18 rule groups (nothing above a warning, as before), PCB 49 groups with the same
 high findings as Part 2. The fix's nets appear only in the accepted RP-001 / GP-001 warning classes.
 

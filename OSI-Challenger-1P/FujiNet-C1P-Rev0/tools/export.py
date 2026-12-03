@@ -9,10 +9,10 @@ Always (from the schematic / design.py):
 
 Once FujiNet-C1P-Rev0.kicad_pcb exists:
   exports/jlcpcb/CPL-JLCPCB.csv                Designator,Mid X,Mid Y,Layer,Rotation (JLC-corrected)
-  exports/jlcpcb/FujiNet-C1P-Rev0-gerbers.zip   gerbers + Excellon, the order-number text on B.Silkscreen
+  exports/jlcpcb/FujiNet-C1P-Rev0-gerbers.zip   gerbers + Excellon (no order-number text: JLCPCB dropped it in May 2026)
   exports/jlcpcb/ORDER-JLCPCB.md               the order, step by step, numbers from the board
   exports/pcbway/Centroid-PCBWay.csv           Designator,Mid X,Mid Y,Layer,Rotation (KiCad's own)
-  exports/pcbway/FujiNet-C1P-Rev0-gerbers.zip   the same gerbers without the order-number text
+  exports/pcbway/FujiNet-C1P-Rev0-gerbers.zip   the same gerbers
   exports/pcbway/Assembly-top.pdf              F.Fab + F.Silkscreen + outline: references, pin 1
   exports/pcbway/ORDER-PCBWay.md
   docs/assembly-top.pdf, docs/layout-front.svg, docs/layout-back.svg, docs/board-top.png, docs/board-bottom.png
@@ -215,8 +215,8 @@ def order_docs():
 Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_fab.py` and
 `tools/audit/check_gerbers.py`:
 
-- `%(prj)s-gerbers.zip`: gerbers + Excellon drill. Its bottom silkscreen carries the order-number text
-  `JLCJLCJLCJLC` in a clear spot: choose **"Specify a location"** for the order number.
+- `%(prj)s-gerbers.zip`: gerbers + Excellon drill. No order-number text: JLCPCB stopped printing order
+  numbers in May 2026, so leave **Mark on PCB** at its default, **Remove Mark**.
 - `BOM-JLCPCB.csv`: Comment, Designator, Footprint, LCSC Part #.
 - `CPL-JLCPCB.csv`: positions and rotations corrected to each LCSC part's EasyEDA footprint
   (`tools/audit/jlc/`, measured pad by pad).
@@ -326,9 +326,12 @@ JLC_TEXT = 'JLCJLCJLCJLC'      # JLCPCB prints its order number here ("specify a
 
 def jlc_board():
     """A copy of the board with the order-number text on the silkscreen of placement.JLC_ORDER's side
-    (a clear spot: tools/audit/check_fab.py checks it), for the JLCPCB zip."""
+    (a clear spot: tools/audit/check_fab.py checks it), for the JLCPCB zip; the board itself while
+    placement.JLC_ORDER is None (JLCPCB prints no order numbers since May 2026)."""
     import placement as PL
     from sexpr import parse, dump, Q
+    if PL.JLC_ORDER is None:
+        return PCB
     (x, y), h, side = PL.JLC_ORDER
     t = parse(open(PCB).read())
     eff = ['effects', ['font', ['size', h, h], ['thickness', 0.15]]] + ([['justify', 'mirror']] if side == 'B' else [])
@@ -371,7 +374,8 @@ def gerbers():
         for fn in sorted(os.listdir(g)):
             z.writestr(fn, open(os.path.join(g, fn), 'rb').read())
     shutil.rmtree(g)
-    shutil.rmtree(os.path.dirname(jb))
+    if jb != PCB:
+        shutil.rmtree(os.path.dirname(jb))
     return zf
 
 

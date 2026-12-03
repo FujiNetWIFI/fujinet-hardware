@@ -3,8 +3,8 @@
 Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_fab.py` and
 `tools/audit/check_gerbers.py`:
 
-- `FujiNet-C1P-Rev0-gerbers.zip`: gerbers + Excellon drill. Its bottom silkscreen carries the order-number text
-  `JLCJLCJLCJLC` in a clear spot: choose **"Specify a location"** for the order number.
+- `FujiNet-C1P-Rev0-gerbers.zip`: gerbers + Excellon drill. No order-number text: JLCPCB stopped printing order
+  numbers in May 2026, so leave **Mark on PCB** at its default, **Remove Mark**.
 - `BOM-JLCPCB.csv`: Comment, Designator, Footprint, LCSC Part #.
 - `CPL-JLCPCB.csv`: positions and rotations corrected to each LCSC part's EasyEDA footprint
   (`tools/audit/jlc/`, measured pad by pad).

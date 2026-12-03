@@ -7,7 +7,7 @@ FujiNet for the Magnavox Odyssey 2 / Philips Videopac, on one cartridge.
 
 **Status (2026-10-30): board routed on 4 layers, JLCPCB package generated, every gate passing. Nothing has been built yet.**
 - **Board:** 4 layers, 63 x 85 mm, bwack's / PicoPAC's Videopac outline (the whole bottom edge carries 2 x 15 gold fingers). Fully assembled by JLCPCB on the top side.
-- **Firmware:** the schematic implements the PicoPAC pin map of `pico/o2/firmware/picopac_cart.c` as it stands on fujinet-firmware master. The changes the RP2354B and the S3 still need are under *Firmware changes this board needs*.
+- **Firmware:** the schematic implements the PicoPAC pin map of `pico/o2/firmware/picopac_cart.c` as it stands on fujinet-firmware master, and fujinet-firmware #2235 builds the cart for this board. What the RP2354B and the S3 still need is under *Firmware*.
 - **Edge:** checked against Dan Boris's pinout and three built, working Videopac carts (`tools/audit/edge_orientation.py`); not provisional.
 
 | Check (2026-10-30) | Result |
@@ -15,7 +15,7 @@ FujiNet for the Magnavox Odyssey 2 / Philips Videopac, on one cartridge.
 | Drawing checks (`gen_sch.py`) | every sheet wired; 0 crossings on `cart-bus`, `rp-core`, `fujinet`, `power`; 1 on `usb` (esptool's auto-program pair, as on Studio II) |
 | Netlist parity: kicad-cli netlist vs `design.py`, names included | 110 / 110 nets |
 | KiCad ERC, all severities (kicad-cli, and again through the KiCad MCP) | 0 errors, 0 warnings |
-| `tools/check_nets.py`: the netlist vs `picopac_cart.c`, `CMakeLists.txt`, `fujiversal-o2.h` (fujinet-firmware `origin/master`) | 438 checks, 0 failed; 5 NOTE lines (the firmware changes below) |
+| `tools/check_nets.py`: the netlist vs `picopac_cart.c`, `boards/fujio2_rp2354b.h`, `fujiversal-o2.h` and the S3's build env (fujinet-firmware `origin/master`, 2026-12-03) | 442 checks, 0 failed; 3 NOTE lines (what is left, under *Firmware*) |
 | `tools/audit/edge_orientation.py`: footprint and netlist vs Boris, bwack's board, PicoPAC's board, wilco2009's board | all pass (`VERIFIED = True`) |
 | `tools/audit/margins.py`: 8048 levels both ways through the 330R, pin B, VSENSE, the mux threshold, the cart's draw | 0 negative margins (tightest: 0.00 V, a 5.5 V console line against the RP's 5.5 V FT limit, at the 8048's own Vcc ceiling) |
 | Routing | 100 % on 4 layers: Freerouting, then the A* finisher; 424 vias, 1047 tracks |
@@ -198,17 +198,21 @@ Every part is JLCPCB-assemblable. `FujiNet-O2-Rev0-BOM.csv` has every line with 
 - **Checked in OpenSCAD:** the board, the plunger and every part's courtyard (to its height) clear both halves; a raised control does not.
 - **Estimated, not measured** (no original cart or console was measured): how deep the slot takes the cart, and the slot's size. Fit one print before printing more.
 
-## Firmware changes this board needs (not made here)
+## Firmware
 
-The board needs these changes in a fujinet-firmware PR off master:
-1. **A board file:** `pico/o2/firmware/boards/fujio2_rp2354.{cmake,h}` (`PICO_PLATFORM rp2350`, the QFN-80, 2 MB stacked flash, an RP2350 clock), replacing `PICO_BOARD myboard` (`boards/pico.h`, an RP2040) and `PICO_FLASH_SIZE_BYTES=16777216`. Model it on `fujicade_rp2354` / the Studio II board.
-2. **No 15 MB flash filesystem.** PicoPAC's `flash_fs.c` / `msc_disk.c` (the USB drag-and-drop ROM store) cannot fit in 2 MB. The FujiNet build does not need it: images come over the mailbox. Leaving it out under `CONFIG_FUJINET` also removes the A8PicoCart-derived files whose licence `PROVENANCE.md` flags.
-3. **A VSENSE (GP40) serve gate:** never drive DB0-DB7 or T0 while the console is off (the cart on USB).
-4. **RP2350-E9:** turn the bus pins' pulls off (P10 / P11 / P14 are quasi-bidirectional, weak when high), and pick the DB0-DB7 drive strength. Today T0 (GP27) is unused and keeps the RP's default pull-down, as on PicoPAC; with the pulls off it floats like an empty slot's.
-5. **Pin B:** GP28 low by default; raise it per title for the Videopac+ games that need it.
-6. **`include/pinmap/fujiversal-o2.h`:** `PIN_RP2040_RUN` 4, `PIN_RP2040_BOOTSEL` 5, `PIN_CARD_DETECT` 42, the real board's pins in place of the Freenove ones, and the `pico_*` keys in `platformio-fujiversal-o2.ini`, so the S3 embeds the RP image and flashes it over PICOBOOT.
+fujinet-firmware #2235 (merged 2026-11-02) builds the cart for this board: `./build-cart.sh --board fujio2_rp2354b` in `pico/o2`. It did:
+1. **The board file:** `pico/o2/firmware/boards/fujio2_rp2354b.{cmake,h}` (rp2350, the QFN-80 B variant, 2 MB, 200 MHz).
+2. **No flash disk:** PicoPAC's is laid out for 16 MB. On this board (`FUJI_NO_FLASH_DISK`), mounting over USB leaves the flash alone and the MSC LUN reports no medium.
+3. **The VSENSE gate** (`FUJI_VSENSE_PIN` 40): core1 serves /PSEN and takes /WR only while the console is on, so a console that is off is never driven.
+4. **RP2350-E9:** the bus pins, the sense and pin B have their pulls off.
+5. **RUN / BOOTSEL:** `fujiversal-o2.h` has `PIN_RP2040_RUN` 4 and `PIN_RP2040_BOOTSEL` 5.
 
-`tools/check_nets.py` prints a NOTE line for 1, 2, 5 and 6 until they are done.
+`tools/check_nets.py` checks 1-3 and pin B's GPIO against this board's netlist.
+
+Still open, each a NOTE line from `tools/check_nets.py` until it is done:
+- **The S3 doesn't carry the RP's firmware.** `build-platforms/platformio-fujiversal-o2.ini` has no `platform_name`, no `pico_*` keys and no `CONFIG_USB_PICOBOOT_HOST_ENABLED`, so the S3 can't flash the RP2354B over PICOBOOT as the 5200 and Astrocade carts do. Until it does, the RP2354B is flashed over SWD (the SWCLK / SWDIO pads).
+- **Pin B:** `FUJI_VPB_PIN` 28 is declared and held low; nothing raises it per title for the Videopac+ games that need it.
+- **Card detect:** `PIN_CARD_DETECT` stays NC until it is tested on hardware (IO42 on this board).
 
 ## Known limits
 
@@ -218,10 +222,10 @@ The board needs these changes in a fujinet-firmware PR off master:
 ## Bring-up checklist
 
 1. **Rails, with no console:** USB-C only. Check +5V, +3V3 and +3V3_RP at the test pads, and DVDD at TP_DVDD. The RP enumerates to the S3, and the WS2812 lights.
-2. **First flash of the RP:** SWD pads (SWCLK, SWDIO, GND) with a Raspberry Pi Debug Probe. After that the S3 re-flashes it over PICOBOOT (firmware change 6).
+2. **First flash of the RP:** SWD pads (SWCLK, SWDIO, GND) with a Raspberry Pi Debug Probe. The S3 can re-flash it over PICOBOOT once its build carries the RP image (*Firmware*, still open).
 3. **The console's supply:** the cart in a console, no USB. Measure CONS_5V under WiFi load and feel the console's regulator; then add USB and check the mux hands over (TP_5V).
 4. **The bus:** the `fujitest` client served by the RP shows the FujiNet's SSID on the TV (milestone 1 in `pico/o2/README.md`).
-5. **Console off with USB on:** confirm DB0-DB7 and T0 stay released once firmware change 3 is in. Probe a data finger.
+5. **Console off with USB on:** confirm DB0-DB7 and T0 stay released (the VSENSE gate, fujinet-firmware #2235). Probe a data finger.
 
 ## Regenerating
 

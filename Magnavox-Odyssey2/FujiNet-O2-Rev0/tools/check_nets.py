@@ -7,16 +7,18 @@ tree ($FUJINET_FIRMWARE, default ~/Workspace/fujinet-firmware) at the git ref
 $FUJINET_FIRMWARE_REF (default origin/master; '' reads the working tree):
   pico/o2/firmware/picopac_cart.c       A0_PIN..A11_PIN, P10/P11_PIN, D0_PIN..D7_PIN, PSEN_PIN,
                                         WR_PIN, CS_PIN (P14), LED_PIN, NOTCS_PIN (pin E), TD_PIN (T0)
-  pico/o2/firmware/CMakeLists.txt       PICO_BOARD, PICO_FLASH_SIZE_BYTES
-  include/pinmap/fujiversal-o2.h        S3 SD / LED strip / UART pins
+  pico/o2/firmware/boards/fujio2_rp2354b.h  this board's build (fujinet-firmware #2235): the B variant,
+                                        2 MB, FUJI_VSENSE_PIN, FUJI_VPB_PIN (pin B), FUJI_NO_FLASH_DISK
+  pico/o2/firmware/CMakeLists.txt       PICO_BOARD, PICO_FLASH_SIZE_BYTES (only without the board file)
+  include/pinmap/fujiversal-o2.h        S3 SD / LED strip / UART / RUN / BOOTSEL / card-detect pins
+  build-platforms/platformio-fujiversal-o2.ini  whether the S3 carries and flashes the RP image
 and checks every one of them, plus the Odyssey 2 edge map (its own copy, from
 Dan Boris's O2 Tech Specs), against the pin *functions* the netlist reports
 (GPIOn on the RP2354B, IOn on the S3).  Each edge line must reach exactly
 its GPIO through one 330R (pin B: 1k, plus its 10k pull-down).
 
-Firmware that does not yet match this board (pico/o2 builds a plain RP2040
-PicoPAC; the S3 pin map lacks RUN / BOOTSEL / card detect) is reported as NOTE
-lines, not failures: the README lists the port.
+Firmware that does not yet match this board (pin B never raised, card detect NC, the S3 env without the
+RP image) is reported as NOTE lines, not failures: the README lists what is left.
 
 Usage: python3 tools/check_nets.py         exit 1 on any failure
 """
@@ -156,14 +158,37 @@ def main():
     chk('picopac_cart.c: DATA_PIN_MASK 0x003FC000', define(cc, 'DATA_PIN_MASK') == 0x003FC000)
     chk('picopac_cart.c: the 27 bus GPIOs are distinct', len(set(gpio.values())) == len(gpio))
     chk('picopac_cart.c: LED_PIN %d is not a bus pin' % led_pin, led_pin not in gpio.values())
-    cm = read('pico/o2/firmware/CMakeLists.txt')
-    if re.search(r'set\(PICO_BOARD\s+myboard\)', cm):
-        note('pico/o2 builds PICO_BOARD myboard (boards/pico.h, an RP2040): this RP2354B board needs an rp2350 '
-             'board file (README "Firmware changes this board needs")')
-    m = re.search(r'PICO_FLASH_SIZE_BYTES=(\d+)', cm)
-    if m and int(m.group(1)) != 2 * 1024 * 1024:
-        note('pico/o2 PICO_FLASH_SIZE_BYTES=%s and a 15 MB flash filesystem: the RP2354B has 2 MB in the package '
-             '(README "Firmware changes")' % m.group(1))
+    board_header = 'pico/o2/firmware/boards/fujio2_rp2354b.h'
+    try:
+        header = read(board_header)
+    except subprocess.CalledProcessError:
+        header = None
+    if header is None:
+        cmake_text = read('pico/o2/firmware/CMakeLists.txt')
+        if re.search(r'set\(PICO_BOARD\s+myboard\)', cmake_text):
+            note('pico/o2 builds PICO_BOARD myboard (boards/pico.h, an RP2040): this RP2354B board needs an rp2350 '
+                 'board file (README "Firmware")')
+        flash_size = re.search(r'PICO_FLASH_SIZE_BYTES=(\d+)', cmake_text)
+        if flash_size and int(flash_size.group(1)) != 2 * 1024 * 1024:
+            note('pico/o2 PICO_FLASH_SIZE_BYTES=%s and a 15 MB flash filesystem: the RP2354B has 2 MB in the package '
+                 '(README "Firmware")' % flash_size.group(1))
+    else:
+        # fujinet-firmware #2235: -DPICO_BOARD=fujio2_rp2354b builds for this board
+        flash = re.search(r'#define\s+PICO_FLASH_SIZE_BYTES\s+\((\d+)\s*\*\s*1024\s*\*\s*1024\)', header)
+        chk('%s: the B variant (PICO_RP2350A 0), 2 MB flash' % board_header,
+            define(board_header, 'PICO_RP2350A') == 0 and flash is not None and int(flash.group(1)) == 2)
+        chk('%s: no flash disk (FUJI_NO_FLASH_DISK)' % board_header,
+            re.search(r'#define\s+FUJI_NO_FLASH_DISK\b', header) is not None)
+        sense_gpio = define(board_header, 'FUJI_VSENSE_PIN', -1)
+        chk('%s: FUJI_VSENSE_PIN %d is this board\'s VSENSE (the console 5 V divider)' % (board_header, sense_gpio),
+            sense_gpio >= 0 and rp(sense_gpio) == 'VSENSE')
+        pinb_gpio = define(board_header, 'FUJI_VPB_PIN', -1)
+        chk('%s: FUJI_VPB_PIN %d is this board\'s pin B line (GP%d)' % (board_header, pinb_gpio, VPB_GPIO),
+            pinb_gpio == VPB_GPIO)
+    env = read('build-platforms/platformio-fujiversal-o2.ini')
+    if not re.search(r'^pico_board\s*=\s*fujio2_rp2354b', env, re.M) or 'CONFIG_USB_PICOBOOT_HOST_ENABLED' not in env:
+        note('platformio-fujiversal-o2.ini has no pico_* keys / CONFIG_USB_PICOBOOT_HOST_ENABLED: the S3 neither '
+             'carries the RP image nor flashes it over PICOBOOT (README "Firmware")')
     pm = 'include/pinmap/fujiversal-o2.h'
     sd = {k: define(pm, 'PIN_SD_HOST_' + k) for k in ('CS', 'SCK', 'MISO', 'MOSI')}
     led_strip = define(pm, 'PIN_LED_STRIP')
@@ -193,7 +218,7 @@ def main():
             chk('J1.B -> 1k -> GP%d' % VPB_GPIO, n is not None and rn is not None and through_r(n, rn) == '1k')
             chk('J1.B pulled down: 10k to GND', through_r(n, 'GND') == '10k')
             chk('GP%d (B) is a 5 V-tolerant pad' % VPB_GPIO, VPB_GPIO in FT_GPIOS)
-            note('pin B (Videopac+ video-mixer override) is on GP%d: the firmware has no macro for it yet' % VPB_GPIO)
+            note('pin B (Videopac+ video-mixer override, GP%d) is held low: nothing raises it per title yet' % VPB_GPIO)
             continue
         gp = gpio[sig]
         rn = rp(gp)

@@ -9,7 +9,7 @@ Firmware contract (fujinet-firmware master, pico/o2):
   pico/o2/firmware/picopac_cart.c   A0_PIN..A11_PIN = GP0-11, P11_PIN 12, P10_PIN 13, D0_PIN..D7_PIN =
                                     GP14-21, PSEN_PIN 22, WR_PIN 23, CS_PIN 24 (P14), LED_PIN 25,
                                     NOTCS_PIN 26 (edge pin E), TD_PIN 27 (T0)
-  pico/o2/firmware/CMakeLists.txt   (a plain RP2040 PicoPAC today: README "Firmware changes")
+  pico/o2/firmware/boards/fujio2_rp2354b.h   this board's build (fujinet-firmware #2235, README "Firmware")
   include/pinmap/fujiversal-o2.h    S3 pins (SD, LED strip, UART0)
 The RP2354B (QFN-80) keeps that map exactly: GPIO0-39 are 5 V tolerant on the QFN-80 (RP2350
 datasheet Table 1674: "Digital IO (FT)"); its ADC pins are GPIO40-47.  The RP2354A could not: its
@@ -79,7 +79,7 @@ S3_PAD = {'GND': [1, 40, 41], '3V3': 2, 'EN': 3, 'IO4': 4, 'IO5': 5, 'IO6': 6,
           'IO41': 34, 'IO42': 35, 'RXD0': 36, 'TXD0': 37, 'IO2': 38, 'IO1': 39}
 # include/pinmap/fujiversal-o2.h (SD 38-41, UART0 43/44, LED strip 48; the RP link is the S3's own
 # USB, IO19 / IO20) + the fujiversal RUN / BOOTSEL forcing pins (IO4 / IO5) and SD card detect on
-# IO42, as every on-cart S3 board (README "Firmware changes": the pin map lacks them)
+# IO42, as every on-cart S3 board (README "Firmware": RUN / BOOTSEL are in the pin map, card detect is still NC)
 S3_NET = {'EN': 'S3_EN', 'IO0': 'S3_IO0', 'IO4': 'RUN_CTL', 'IO5': 'BOOTSEL_CTL',
           'IO19': 'USB_DM', 'IO20': 'USB_DP', 'IO38': 'SD_MOSI', 'IO39': 'SD_SCK',
           'IO40': 'SD_MISO', 'IO41': 'SD_CS', 'IO42': 'SD_CD', 'IO48': 'LED_STRIP',

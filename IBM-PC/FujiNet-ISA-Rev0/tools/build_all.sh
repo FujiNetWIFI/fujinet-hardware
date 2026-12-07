@@ -29,6 +29,7 @@ python3 tools/audit/edge_pinout.py | tail -1  # the card edge vs the ISA pinout 
 python3 tools/check_nets.py | tail -1         # netlist vs the fujiversal-isa firmware (independent of design.py)
 python3 tools/audit/bus_logic.py | tail -1    # the bus switches run through every bus phase, against the firmware's assumptions
 python3 tools/audit/bus_logic_mutants.py | tail -1   # ... and that gate fails on three broken netlists
+python3 tools/audit/jlc/pad_shapes.py | tail -1  # EasyEDA-derived lands: size and turn as EasyEDA's
 python3 tools/audit/margins.py | tail -1      # levels, loads, read timing, the mux, the LED level, power
 if [ "${LAYOUT:-0}" = 1 ]; then
     python3 tools/gen_pcb.py                  # placement, outline, RP core graft, fan-out, planes, rules

@@ -209,8 +209,8 @@ def order_docs():
      fingers), %(s3)s (ESP32-S3-WROOM-1U: the U.FL at its top right), %(mux)s (TPS2116, SOT-583), %(ldo)s
      (AP2112K, SOT-23-5), %(buck)s (TLV62569, SOT-23-5), %(lbuf)s (74AHCT1G125, SOT-23-5), %(uart)s (CP2102N,
      QFN-28), %(esd)s (USBLC6, SOT-23-6), %(auto)s (UMH3N), %(rst)s (BAT54C), %(usb)s (USB-C, its mouth at the
-     bracket edge), %(sd)s (microSD: the card slot at the bracket edge), %(dip)s (5-way DIP switch: ON toward
-     the north), %(y)s (crystal): pin 1 / orientation against the silkscreen.
+     bracket edge), %(sd)s (microSD: the card slot at the bracket edge), %(dip)s (5-way DIP switch: its ON mark
+     east, toward pins 6-10), %(y)s (crystal): pin 1 / orientation against the silkscreen.
    - %(led)s (red LED), %(ws)s (SK6812SIDE-A: the lens flush with the bracket edge): polarity / pin 1.
    - The regulator corner beside the RP2354B: %(l)s (AOTA 2016), %(corner)s (0402, Raspberry Pi's
      minimal-design land pattern).""" % v

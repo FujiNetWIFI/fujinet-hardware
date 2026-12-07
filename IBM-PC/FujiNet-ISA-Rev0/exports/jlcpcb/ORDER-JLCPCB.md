@@ -58,8 +58,8 @@ solder a 2x10 pin header there only to probe). The 13 test pads and the six sold
      fingers), U7 (ESP32-S3-WROOM-1U: the U.FL at its top right), U12 (TPS2116, SOT-583), U14
      (AP2112K, SOT-23-5), U13 (TLV62569, SOT-23-5), U8 (74AHCT1G125, SOT-23-5), U10 (CP2102N,
      QFN-28), U9 (USBLC6, SOT-23-6), U11 (UMH3N), D2 (BAT54C), J4 (USB-C, its mouth at the
-     bracket edge), J3 (microSD: the card slot at the bracket edge), SW1 (5-way DIP switch: ON toward
-     the north), Y1 (crystal): pin 1 / orientation against the silkscreen.
+     bracket edge), J3 (microSD: the card slot at the bracket edge), SW1 (5-way DIP switch: its ON mark
+     east, toward pins 6-10), Y1 (crystal): pin 1 / orientation against the silkscreen.
    - D1 (red LED), D3 (SK6812SIDE-A: the lens flush with the bracket edge): polarity / pin 1.
    - The regulator corner beside the RP2354B: L1 (AOTA 2016), C16, C19, C23, C24, R3, R10, R11 (0402, Raspberry Pi's
      minimal-design land pattern).

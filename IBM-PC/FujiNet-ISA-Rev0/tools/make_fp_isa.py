@@ -49,9 +49,13 @@ def easyeda(lcsc):
     for shp in data['shape']:
         fld = shp.split('~')
         if fld[0] == 'PAD':
+            # fld[4] / fld[5] are the pad's own width / height; fld[11] turns it (90 / 270: the copper's width runs
+            # along y).  Ignoring the turn drew the 5-way DIP's 2.0 x 1.1 mm lands across its legs (2026-12-07).
+            w, h = float(fld[4]) * MIL10, float(fld[5]) * MIL10
+            if round(float(fld[11] or 0)) % 180 == 90:
+                w, h = h, w
             pads.append(dict(num=fld[8], shape=fld[1], x=round((float(fld[2]) - ox) * MIL10, 3),
-                             y=round((float(fld[3]) - oy) * MIL10, 3), w=round(float(fld[4]) * MIL10, 3),
-                             h=round(float(fld[5]) * MIL10, 3)))
+                             y=round((float(fld[3]) - oy) * MIL10, 3), w=round(w, 3), h=round(h, 3)))
     return pads
 
 
@@ -117,16 +121,19 @@ def dip5():
     pads = easyeda('C6331175')
     assert sorted(int(p['num']) for p in pads) == list(range(1, 11))
     fpr = head(name, 'SHOU HAN 2.54-5P TPGT (LCSC C6331175) 5-way SMD DIP switch, 2.54 mm; switch k joins pins k and '
-               '11-k (pads from the EasyEDA footprint); ON toward pins 1-5', (0, -7.6), (0, 7.6), ['smd'])
+               '11-k (pads from the EasyEDA footprint); ON toward pins 6-10 (the numbered side is pins 1-5: '
+               'the datasheet and EasyEDA\'s silk)', (0, -7.6), (0, 7.6), ['smd'])
     fpr.append(rect((-3.1, -6.29), (3.1, 6.29), 'F.Fab', 0.1))
     fpr.append(rect((-3.22, -6.41), (3.22, 6.41), 'F.SilkS', 0.12))
-    fpr.append(['fp_text', 'user', Q('ON'), ['at', -1.6, -7.2, 0], ['layer', Q('F.SilkS')], font(0.8)])
-    fpr.append(rect((-5.4, -6.9), (5.4, 6.9), 'F.CrtYd', 0.05))
+    fpr.append(['fp_text', 'user', Q('ON'), ['at', 2.5, -7.2, 0], ['layer', Q('F.SilkS')], font(0.8)])
+    fpr.append(['fp_text', 'user', Q('1'), ['at', -2.5, -7.2, 0], ['layer', Q('F.SilkS')], font(0.8)])
+    fpr.append(rect((-5.8, -6.9), (5.8, 6.9), 'F.CrtYd', 0.05))      # the 2.0 mm lands reach x +-5.5
     for pad in sorted(pads, key=lambda p: int(p['num'])):
         fpr.append(['pad', Q(pad['num']), 'smd', 'rect', ['at', pad['x'], pad['y']], ['size', pad['w'], pad['h']],
                     ['layers', Q('F.Cu'), Q('F.Paste'), Q('F.Mask')]])
-    # KiCad's SW_DIP_SPSTx05_Slide_6.7x14.26mm_W8.61mm_P2.54mm_LowProfile: pin 1 top left, pins down the left
-    fpr.append(model('SW_DIP_SPSTx05_Slide_6.7x14.26mm_W8.61mm_P2.54mm_LowProfile.step', (-4.305, -5.08, 0), (0, 0, 0)))
+    # KiCad's SW_DIP_SPSTx05_Slide_6.7x14.26mm_W8.61mm_P2.54mm_LowProfile lies along x, centred: turned -90 onto the
+    # columns (the C1P / TRS-80 cards' placement of the 2- and 3-way)
+    fpr.append(model('SW_DIP_SPSTx05_Slide_6.7x14.26mm_W8.61mm_P2.54mm_LowProfile.step', (0, 0, 0), (0, 0, -90)))
     fpr.append(['embedded_fonts', 'no'])
     return name, fpr
 

@@ -29,9 +29,10 @@ MODELS = {
     'TSSOP-20_4.4x6.5mm_P0.65mm': ('TSSOP-20_4.4x6.5mm_P0.65mm.step', (0, 0, 0), (0, 0, 0)),
     'PinHeader_2x10_P2.54mm_Vertical': ('PinHeader_2x10_P2.54mm_Vertical.step', (0, 0, 0), (0, 0, 0)),
     'Fuse_1206_3216Metric': ('Fuse_1206_3216Metric.step', (0, 0, 0), (0, 0, 0)),
-    # the EasyEDA-derived DIP switch (tools/make_fp_isa.py): KiCad's generic model, its pin 1 at the model origin
+    # the EasyEDA-derived DIP switch: KiCad's generic model, centred, lying along x: turned -90 onto the footprint's
+    # columns (as the C1P / TRS-80 cards' 2- and 3-way)
     'SW_DIP_SPSTx05_SMD_P2.54mm_HX': ('SW_DIP_SPSTx05_Slide_6.7x14.26mm_W8.61mm_P2.54mm_LowProfile.step',
-                                      (-4.305, 5.08, 0), (0, 0, 0)),
+                                      (0, 0, 0), (0, 0, -90)),
     'C_0603_1608Metric': ('C_0603_1608Metric.step', (0, 0, 0), (0, 0, 0)),
     'C_0805_2012Metric': ('C_0805_2012Metric.step', (0, 0, 0), (0, 0, 0)),
     'R_0603_1608Metric': ('R_0603_1608Metric.step', (0, 0, 0), (0, 0, 0)),

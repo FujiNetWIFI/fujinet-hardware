@@ -59,7 +59,8 @@ Not connected: +12V, -12V, -5V, B8 (/CARD SLCTD on an XT), DRQ1-3, /DACK0-3, T/C
 
 ## The DIP switch
 
-ON = fitted (to GND), read once at reset. The silkscreen carries the table.
+ON = fitted (to GND), read once at reset: the switch's ON side is east (pins 6-10; "1" marks switch 1, "ON" the
+ON side on the silkscreen, as the part's own marking). The silkscreen carries the table.
 
 | IO1 | IO0 | I/O base | ROM1 | ROM0 | ROM segment |
 |---|---|---|---|---|---|
@@ -103,13 +104,14 @@ FD4 ON lets the option ROM give FujiNet four BIOS floppy units with a hard disk 
 | `tools/check_nets.py`: the netlist vs `boards/isa_proto_260402.pio`, `ISACard.cpp` and `fujiversal-isa.h` (firmware origin/master, `pico/fujiversal` at its pinned commit) | 151 checks, 0 failures; NOTE: RUN / BOOTSEL not in the pin map yet (above) |
 | `tools/audit/bus_logic.py`: every ISA cycle (memory / I/O, ours or not, DMA with AEN high, PC off, card off, RP in reset, hooks open / closed) through the switches at switch level | 1433 checks, 0 failures; 3 of 3 broken netlists caught (OE* high, switches on the S3's rail, the IOCHRDY hook bridged) |
 | `tools/audit/margins.py`: levels through the switches, read timing at 4.77 MHz, the mux threshold, the LED's data level, regulators, fuses | 26 margins, 0 negative |
-| Routing | 100 % on 4 layers; 696 vias (377 GND stitching), 1446 tracks |
+| Routing | 100 % on 4 layers; 691 vias (375 GND stitching) |
 | KiCad DRC + schematic parity on the saved zone fills | 0 errors, 0 unconnected, 0 parity issues; 16 silkscreen warnings (reference text over copper / the edge) |
-| `tools/check_vias.py`: no via in a foreign SMD pad | 696 vias, 0 failures |
+| `tools/check_vias.py`: no via in a foreign SMD pad | 691 vias, 0 failures |
 | `tools/audit/layout_checks.py`: the layout's claims measured on the copper | 77 / 77: the regulator corner, decoupling, the USB pairs, the crystal, the exposed pads, every slot line to its switch (45 mm and 4 vias at most), the GND and +5V fingers, a bare tab, the bracket edge |
 | `tools/audit/bracket_fit.py`: the board's STEP in the bracket's frame | 0 failures: no overlap with the steel or the printed bracket; the USB-C overmold, the microSD and the LED clear their openings; the RP-SMA's nut clears the board |
 | `tools/audit/check_gerbers.py`: the zip itself | 0 failures: outline 102.87 x 96.74, the two bracket holes, 2 x 31 gold fingers with mask and no paste, finger 1 24.13 mm from the rear edge, no inner copper or drill on the tab, nothing past the outline, no plated hole in a foreign In1 / In2 pour (732 holes) |
 | `tools/audit/check_fab.py`: JLC and PCBWay BOM / CPL / centroid / drills / no order-number text / gerbers / the edge gate | all pass (100 assembled parts) |
+| `tools/audit/jlc/pad_shapes.py`: every EasyEDA-derived footprint's lands against EasyEDA's (size and turn) | 39 footprints, 0 failures (it fails the first DIP footprint, whose lands were drawn across the legs) |
 | JLCPCB CPL rotations (`tools/audit/jlc/`), measured against each LCSC part's EasyEDA footprint | 44 (footprint, LCSC) pairs; every new part high confidence but the WROOM-1U (its EasyEDA symbol numbers the pads its own way; the pads and the pin-1 mark match ours at 0 degrees). Check U7 and the medium ones (AOTA and buck inductors, BAT54C, USB-C, the SOT-23-5s) in JLC's preview |
 | kicad-happy 2.2.1 (`tools/audit/run_sch_audit.sh`, `run_pcb_audit.sh`) | SPICE 15 / 15 pass; nothing new against the sibling carts' accepted classes (`docs/design-review-rev0.md`) |
 

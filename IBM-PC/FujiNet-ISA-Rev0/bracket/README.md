@@ -21,7 +21,7 @@ Each centred on its part's axis (h above the card's component face). Card y is t
 | USB-C | 12.8 mm notch, from 3.65 mm below the axis to the plate's edge | card y 86.0, h 1.63 | The receptacle's mouth sits 2.9 mm inside the plate's outer face; the plug's overmold (12.35 x 6.5 mm max, the USB-C spec) goes into the notch. |
 | microSD | 12.6 x 2.8 mm slot, rounded | card y 102.0, h 0.93 | The socket's face is 3.7 mm inside the plate's outer face: push the card home with a fingernail or a pen tip (push-push). |
 | Status LED | 3.0 mm hole | card y 76.0, h 1.0 | Over the SK6812SIDE-A's lens. |
-| Antenna | 6.6 mm hole | card y 58.0, h 6.0 | An RP-SMA female bulkhead (1/4-36 UNS) on a U.FL (MHF1) pigtail, 1.13 mm cable, 10-15 cm, to the ESP32-S3-WROOM-1U's U.FL. The board keeps an 11 mm circle 9 mm deep behind the plate free of parts (`RPSMA_KEEP`). |
+| Antenna | 6.6 mm hole | card y 58.0, h 6.6 | Round the shank of J_ANT, the RP-SMA jack soldered at the card's rear edge (HJ-SMA858): its 3.1 mm of 1/4-36 thread stands outside the plate for the antenna. No nut, no pigtail: a 50 mm U.FL jumper on the card joins the module to the jack's feed. |
 
 ## Checks
 
@@ -31,7 +31,7 @@ the rear edge) into the bracket's frame and checks:
 2. a USB-C plug's largest overmold, centred on the receptacle, passes the notch with 0.2 mm all round;
 3. the microSD card passes its slot with 0.4 mm all round;
 4. the LED's lens sits within 0.6 mm of its hole's centre;
-5. the RP-SMA bulkhead's inside (nut and body) clears the board and every part.
+5. the RP-SMA jack's axis sits on the hole's centre and its thread stands wholly outside the plate.
 
 **Nothing here was measured on a real slot.** The bracket is PicoGUS's, proven; the openings are this card's own
 numbers. Fit one bracket in a 5150 / 5160 / AT before ordering more.

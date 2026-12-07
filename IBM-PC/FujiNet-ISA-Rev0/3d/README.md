@@ -11,6 +11,7 @@ optional model package.
 | `RP2354B_QFN-80_10x10.step` | Raspberry Pi RP2354B model via LCSC/EasyEDA C39843328 (easyeda2kicad), as bundled with FujiNet-StudioII Rev0 | vendor model, redistributed as supplied |
 | `AOTA-B201610S3R3.step` | Abracon model via LCSC/EasyEDA (easyeda2kicad) | vendor model, redistributed as supplied |
 | `TF-015.step` | SOFNG model via LCSC/EasyEDA C113206 | vendor model |
+| `RP-SMA_HJ-SMA858.step`, `U.FL_Hirose_U.FL-R-SMT-1.step` | the antenna jack and its U.FL: the vendors' models via LCSC/EasyEDA C2874825, C88374 (fetched 2026-12-07) | vendor models, redistributed as supplied |
 | `USB-C_HRO_TYPE-C-31-M-12.step` | HRO model via LCSC/EasyEDA C165948 | vendor model |
 | `LED_SK6812SIDE-A.step`, `ESP32-S3-WROOM-1U.step` | simple coloured stand-ins (`tools/make_models.py`; no vendor model published) | CERN-OHL-W-2.0 (this project) |
 

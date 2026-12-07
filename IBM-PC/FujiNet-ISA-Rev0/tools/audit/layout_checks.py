@@ -18,7 +18,8 @@
      fingers (B3, B29) joined on copper to the slot fuse; nothing but the fingers and their stubs on the tab
      (no track, via or fill below the shoulder on any layer); every bus switch's 100 nF within 6 mm of its VCC
      pin (check 2)
-  8. the bracket edge: the U.FL within 60 mm of the RP-SMA's spot (a 100-150 mm pigtail); no part in the RP-SMA's keep-clear or on the
+  8. the bracket edge: the module's U.FL within 45 mm of J_UFL (a 50 mm jumper); the RF feed J_UFL -> J_ANT on F.Cu
+     at 50 ohm, at most 10 mm and no via, nothing else within RF_GAP of it; no other part in the antenna strip or on the
      bracket's mounting tabs; USB-C, the microSD and the status LED's lens at the rear edge
   9. the buck's input loop: VIN and GND to the input caps short
 Copper paths are shortest paths over the net's own tracks and vias (pad to pad); a via adds no length
@@ -318,20 +319,42 @@ vias_tab = [e for e in b if isinstance(e, list) and e and e[0] == 'via' and on_t
 fl_tab = [n for n, L, pts in fills('', None) if any(on_tab(x, y) for x, y in pts)]
 check(not foreign and not vias_tab and not fl_tab, '7. on the tab: only the fingers\' straight stubs (%d other tracks, '
       '%d vias, fills %s)' % (len(foreign), len(vias_tab), sorted(set(fl_tab)) or 'none'))
-# ---- 8. the bracket edge ----------------------------------------------------------------------------------------------
+# ---- 8. the bracket edge and the antenna -------------------------------------------------------------------------------
 ux, uy, _r = G.PLACE[K['U_S3']]
-ufl = (ux + 6.0, uy - 4.5)
-sma = ((PL.RPSMA_KEEP[0] + PL.RPSMA_KEEP[2]) / 2, (PL.RPSMA_KEEP[1] + PL.RPSMA_KEEP[3]) / 2)
-check(math.dist(ufl, (PL.X1, sma[1])) <= 60.0, '8. the U.FL (%.1f, %.1f) %.1f mm from the RP-SMA\'s spot at the bracket '
-      '(the pigtail: 100-150 mm)'
-      % (ufl[0], ufl[1], math.dist(ufl, (PL.X1, sma[1]))))
-for name, box in [('RP-SMA keep-clear', PL.RPSMA_KEEP)] + [('bracket tab %d' % i, t) for i, t in enumerate(PL.TAB_KEEP)]:
+ufl_mod = (ux + 6.0, uy - 4.5)                              # the WROOM-1U's own U.FL
+jx, jy, _r = G.PLACE[K['J_UFL']]
+check(math.dist(ufl_mod, (jx, jy)) <= 45.0, '8. the jumper: the module\'s U.FL (%.1f, %.1f) to J_UFL (%.1f, %.1f) %.1f mm '
+      '(a 50 mm U.FL-to-U.FL jumper)' % (ufl_mod[0], ufl_mod[1], jx, jy, math.dist(ufl_mod, (jx, jy))))
+d, nv = path('ANT_RF', pad('J_UFL', '1'), pad('J_ANT', '1'))
+rf_segs = [e for e in b if isinstance(e, list) and e and e[0] == 'segment' and C(str(find(e, 'net')[1])) == 'ANT_RF']
+widths = sorted({round(float(find(e, 'width')[1]), 3) for e in rf_segs})
+check(d is not None and d <= 10.0 and nv == 0 and widths == [G.RF_W] and
+      all(str(find(e, 'layer')[1]) == 'F.Cu' for e in rf_segs),
+      '8. the RF feed J_UFL -> J_ANT: %s, %s mm wide on F.Cu (50 ohm over In1)'
+      % ('%.1f mm, %d vias' % (d, nv) if d is not None else 'NOT CONNECTED', widths))
+rf = [((float(find(e, 'start')[1]), float(find(e, 'start')[2])), (float(find(e, 'end')[1]), float(find(e, 'end')[2])))
+      for e in rf_segs]
+near = []
+for e in b:
+    if not (isinstance(e, list) and e and e[0] in ('segment', 'via')) or C(str(find(e, 'net')[1])) == 'ANT_RF':
+        continue
+    if e[0] == 'segment' and str(find(e, 'layer')[1]) != 'F.Cu':
+        continue
+    pts = [(float(find(e, 'at')[1]), float(find(e, 'at')[2]))] if e[0] == 'via' else \
+        [(float(find(e, 'start')[1]), float(find(e, 'start')[2])), (float(find(e, 'end')[1]), float(find(e, 'end')[2]))]
+    for (ax_, ay_), (bx_, by_) in rf:
+        for (px, py) in pts:
+            if min(ax_, bx_) - 0.5 < px < max(ax_, bx_) + 0.5 and abs(py - ay_) < G.RF_W / 2 + G.RF_GAP:
+                near.append(C(str(find(e, 'net')[1])))
+check(not near, '8. nothing but the feed within %.2f mm of it on F.Cu%s' % (G.RF_GAP, (' -- %s' % sorted(set(near))) if near else ''))
+for name, box in [('antenna strip', PL.RPSMA_KEEP)] + [('bracket tab %d' % i, t) for i, t in enumerate(PL.TAB_KEEP)]:
     inn = sorted({q.ref for q in PADS if box[0] < q.cx < box[2] and box[1] < q.cy < box[3]
-                  and not q.ref.startswith('H')})          # (the bracket hole itself sits in its tab)
-    check(not inn, '8. no part in the %s (%s)' % (name, ', '.join(inn) or 'empty'))
+                  and not q.ref.startswith('H') and q.ref not in (K['J_ANT'], K['J_UFL'])})
+    check(not inn, '8. no other part in the %s (%s)' % (name, ', '.join(inn) or 'empty'))
 # origins: HRO's layout puts the USB-C's origin 3.2 mm in, its face 0.46 mm past the edge; the TF-015's face 0.5 mm
-# in; the LED's lens flush (tools/audit/bracket_fit.py checks each mouth against the bracket's opening)
-for key, lim in (('J_USB', 3.4), ('J_SD', 10.5), ('D_WS', 1.0)):
+# in; the LED's lens flush; the RP-SMA's body face 0.8 mm in (tools/audit/bracket_fit.py checks each against the
+# bracket's opening)
+for key, lim in (('J_USB', 3.4), ('J_SD', 10.5), ('D_WS', 1.0), ('J_ANT', 4.4)):
     x, y, r = G.PLACE[K[key]]
     check(abs(PL.X1 - x) <= lim, '8. %s at the bracket edge (%.2f mm in)' % (key, PL.X1 - x))
 # ---- 9. buck input loop ----------------------------------------------------------------------------------------------------

@@ -519,6 +519,23 @@ def mux_copper(board):
     return out
 
 
+RF_W = 0.35         # 50 ohm microstrip on F.Cu over In1 (JLC04161H-7628: 0.21 mm 7628 prepreg, er 4.4, 1 oz)
+RF_GAP = 0.6        # the F.Cu GND pour kept this far from the RF track's edge (a microstrip, not a coplanar line)
+
+
+def rf_copper(board):
+    """The antenna feed, locked: J_UFL's centre pad straight to J_ANT's centre pin on F.Cu at RF_W (no via, no
+    bend), and an F.Cu rule area that keeps the GND pour RF_GAP off it; In1 under it is solid GND."""
+    a, b = pads_of(board, 'J_UFL')['1'], pads_of(board, 'J_ANT')['1']
+    assert a.net == b.net == NET('ANT_RF') and abs(a.cy - b.cy) < 1e-6, 'rf_copper: J_UFL / J_ANT not in line'
+    out = [seg(a.cx, a.cy, b.cx, b.cy, RF_W, 'F.Cu', a.net, ('rf',))]
+    h = RF_W / 2 + RF_GAP
+    x0, x1 = min(a.cx, b.cx), max(a.cx, b.cx)
+    zs = [zone('rf_keep', None, 'F.Cu', [(x0, a.cy - h), (x1, a.cy - h), (x1, a.cy + h), (x0, a.cy + h)],
+               keepout={'tracks': 'allowed', 'vias': 'not_allowed', 'pads': 'allowed', 'copperpour': 'not_allowed'})]
+    return out, zs
+
+
 def tp_dvdd_link(board, graft):
     """TP_DVDD (the core rail's bring-up pad, north-west of the RP) to the graft's nearest DVDD via: a
     via just south of the pad, then B.Cu.  Drawn: the grid finisher finds no way through the regulator
@@ -745,7 +762,8 @@ def finger_stubs(board):
 def check_parts_inside(board):
     _, crt = board_pads(board)
     bad = []
-    over = {'J_USB': 1.0, 'J_SD': 0.6, 'D_WS': 0.9}     # mouths at the bracket: HRO's / TF-015's / the lens
+    over = {'J_USB': 1.0, 'J_SD': 0.6, 'D_WS': 0.9,      # mouths at the bracket: HRO's / TF-015's / the lens
+            'J_ANT': 9.4}                                  # the RP-SMA's barrel, through the bracket
     for p in D.PARTS:
         if p.ref not in crt or p.key == 'J_ISA':
             continue
@@ -757,7 +775,7 @@ def check_parts_inside(board):
             dx, dy = max(x0 - hx, 0, hx - x1), max(y0 - hy, 0, hy - y1)
             if math.hypot(dx, dy) < HG.HOLE_KEEP:
                 bad.append('%s(%s) at the hole (%g, %g)' % (p.ref, p.key, hx, hy))
-        for kx0, ky0, kx1, ky1 in [PL.RPSMA_KEEP] + PL.TAB_KEEP:
+        for kx0, ky0, kx1, ky1 in ([] if p.key in ('J_ANT', 'J_UFL') else [PL.RPSMA_KEEP]) + PL.TAB_KEEP:
             if x0 < kx1 and kx0 < x1 and y0 < ky1 and ky0 < y1:
                 bad.append('%s(%s) in the keep-clear (%g, %g, %g, %g)' % (p.ref, p.key, kx0, ky0, kx1, ky1))
     if bad:
@@ -800,11 +818,12 @@ def main():
         board.append(board_only(name, 'Fiducial_1mm_Mask2mm', x, y, 'assembly fiducial'))
     rs, rzones = rp_support(board)
     gc, gzones = graft_copper()
-    extra = gc + rs + cap_links(board) + mux_copper(board) + tp_dvdd_link(board, gc) + finger_stubs(board)
+    rf, rfz = rf_copper(board)
+    extra = gc + rs + cap_links(board) + mux_copper(board) + rf + tp_dvdd_link(board, gc) + finger_stubs(board)
     board += extra
     add_fanout(board, extra)
     board += outline()
-    board += rzones + gzones
+    board += rzones + gzones + rfz
     # the finger field: no tracks / vias / pours on the outer layers below the fingers' tops; nothing at all on
     # the inner layers on the tab (the bevel exposes them)
     tab = [(PL.TAB_X0 - 1.0, FINGER_KEEP_Y), (PL.TAB_X1 + 1.0, FINGER_KEEP_Y), (PL.TAB_X1 + 1.0, YT + 1.0),

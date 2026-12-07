@@ -39,14 +39,15 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
 | Part | What | Notes |
 |---|---|---|
 | Bracket | the card's slot bracket, `bracket/` (sheet-metal STEP + DXF flat pattern, or the printable STL) | JLCCNC / PCBWay sheet metal, 0.8 mm steel; the board's two NPTH holes take its screws (M3 or #4-40) |
-| Antenna pigtail | U.FL (IPEX MHF1) to RP-SMA female bulkhead, 1.13 mm cable, 10-15 cm | through the bracket's 6.5 mm hole; plugs onto the module's U.FL |
-| Antenna | 2.4 GHz, RP-SMA male, 2-5 dBi | outside the PC |
+| Antenna jumper | U.FL (IPEX MHF1) to U.FL, 1.13 mm cable, 50 mm | from the module's U.FL to J_UFL beside the RP-SMA jack |
+| Antenna | 2.4 GHz, RP-SMA male, 2-5 dBi | screws onto the jack's barrel outside the bracket |
 | Screws | 2 x M3 x 6 (or #4-40 x 1/4) + nuts | bracket to card |
 
 ### PCBWay specifics
 
 1. PCB: the options above; ask for **hard gold fingers with a 45 degree bevel** on the tab's edge only.
-2. Assembly: **turnkey**, top side, SMD only, the quantity you need. PCBWay sources every line by MPN.
+2. Assembly: **turnkey**, top side, SMD plus one through-hole part (J6, the RP-SMA jack), the quantity you need.
+   PCBWay sources every line by MPN.
 3. Upload `BOM-PCBWay.csv`, `Centroid-PCBWay.csv` and `Assembly-top.pdf`.
 4. In the order notes: "8-bit ISA card: hard gold fingers, 45 degree bevel on the finger tab's bottom edge
    only. Do not fit the DNP parts (none); leave the solder jumpers (JP1, JP2, JP3, JP4, JP5, JP6) open. Check the orientation of
@@ -58,5 +59,6 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
      bracket edge), J3 (microSD: the card slot at the bracket edge), SW1 (5-way DIP switch: its ON mark
      east, toward pins 6-10), Y1 (crystal): pin 1 / orientation against the silkscreen.
    - D1 (red LED), D3 (SK6812SIDE-A: the lens flush with the bracket edge): polarity / pin 1.
+   - J5 (U.FL: its centre pad toward the jack), J6 (RP-SMA: the barrel over the bracket edge).
    - The regulator corner beside the RP2354B: L1 (AOTA 2016), C16, C19, C23, C24, R3, R10, R11 (0402, Raspberry Pi's
      minimal-design land pattern)."

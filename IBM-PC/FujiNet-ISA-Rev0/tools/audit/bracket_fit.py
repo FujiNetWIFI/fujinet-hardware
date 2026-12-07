@@ -7,8 +7,8 @@ the bracket's frame, then
      the notch with 0.2 mm all round
   3. microSD: the card's 11 x 1.0 mm section centred on the socket's slot passes the slot with 0.4 mm all round
   4. status LED: the lens's centre within 0.6 mm of the hole's centre
-  5. RP-SMA: the bulkhead's inside (a 9.5 mm hex nut's 11 mm circle, 9 mm deep from the plate's inner face) clear
-     of the board and every part
+  5. RP-SMA (J_ANT, soldered): its barrel's axis on the hole's centre, and its 3.1 mm of thread wholly outside the
+     plate (the antenna's coupling nut takes it; the shank passes the hole, check 1)
 
 Frames: the STEP's (x = KiCad x, y = -KiCad y, z = 0 at B.Cu, the parts above 1.6) to the bracket's (make_bracket.py):
 X = 36.433 + y, Y = x - X1 - 3.387, Z = 20.80 - z (B.Cu on the bracket's tabs, whose face is at Z 20.803): a proper
@@ -104,11 +104,15 @@ def main():
     lx, lz = (bb.xmin + bb.xmax) / 2, MB.Z_COMP - 1.0                 # the lens's centre 1.0 above F.Cu
     check(((lx - xc) ** 2 + (lz - zc) ** 2) ** 0.5 <= 0.6, '4. LED: the lens (X %.2f Z %.2f) at the hole (X %.2f Z %.2f)'
           % (lx, lz, xc, zc))
-    # 5. RP-SMA: the bulkhead's inside
+    # 5. RP-SMA: the jack's barrel through the hole, its thread outside (HJ-SMA858: tip 9.5 mm from the body's face,
+    # the thread the last 4.2 mm of it, to 0.9 mm short of the tip)
+    bb = part_bb('J_ANT')
     _, xc, zc, w, _h, _r, _e = ops['rp-sma']
-    nut = cq.Workplane('XZ', origin=(0, -MB.T, 0)).center(xc, zc).circle(11.0 / 2).extrude(9.0).val()
-    vol = nut.intersect(brd).Volume()
-    check(vol < 0.01, '5. RP-SMA: the bulkhead\'s nut and body (11 mm circle, 9 mm deep) clear the board (overlap %.3f mm3)' % vol)
+    ax = (bb.xmin + bb.xmax) / 2
+    thread_from = bb.ymax - 4.2
+    check(abs(ax - xc) <= 0.3 and thread_from >= 0.3,
+          '5. RP-SMA: axis X %.2f on the hole (X %.2f); the thread from %.2f to %.2f mm outside the plate'
+          % (ax, xc, thread_from, bb.ymax - 0.9))
     print('bracket_fit: %d failures' % fails)
     sys.exit(1 if fails else 0)
 

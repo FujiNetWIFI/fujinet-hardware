@@ -110,6 +110,7 @@ NOTES = {'RP2354B': 'Raspberry Pi RP2354B, QFN-80 10x10, 0.4 mm pitch (RP2350B +
          'SN74CB3T3245PWR': 'CB3T required: FET bus switch with 5 V-tolerant level shifting and Ioff (not CBT / CBTLV)',
          'SN74AHCT1G125DBVR': 'AHCT required (TTL-level input at 5 V)',
          'ESP32-S3-WROOM-1U-N16R8': 'the U.FL (external antenna) version, 16 MB flash + 8 MB PSRAM',
+         'HJ-SMA858': 'through-hole, right-angle RP-SMA (its 9.5 mm barrel passes the bracket)',
          'AOTA-B201610S3R3-101-T': 'the inductor the RP2350 datasheet specifies for its core regulator; '
                                    'TDK VLS201610HBX-3R3M-1 is the only accepted alternate'}
 
@@ -154,8 +155,8 @@ BUY = """## Not on the board: buy these with it
 | Part | What | Notes |
 |---|---|---|
 | Bracket | the card's slot bracket, `bracket/` (sheet-metal STEP + DXF flat pattern, or the printable STL) | JLCCNC / PCBWay sheet metal, 0.8 mm steel; the board's two NPTH holes take its screws (M3 or #4-40) |
-| Antenna pigtail | U.FL (IPEX MHF1) to RP-SMA female bulkhead, 1.13 mm cable, 10-15 cm | through the bracket's 6.5 mm hole; plugs onto the module's U.FL |
-| Antenna | 2.4 GHz, RP-SMA male, 2-5 dBi | outside the PC |
+| Antenna jumper | U.FL (IPEX MHF1) to U.FL, 1.13 mm cable, 50 mm | from the module's U.FL to J_UFL beside the RP-SMA jack |
+| Antenna | 2.4 GHz, RP-SMA male, 2-5 dBi | screws onto the jack's barrel outside the bracket |
 | Screws | 2 x M3 x 6 (or #4-40 x 1/4) + nuts | bracket to card |
 """
 
@@ -174,7 +175,7 @@ def order_docs():
              track=f['track'], clear=f['clear'], vd=f['via'][1], vp=f['via'][0], n=n_parts, dnp=dnp,
              rp=k['U_RP'], ldo=k['U_LDO'], s3=k['U_S3'], buck=k['U_BUCK'], uart=k['U_UART'], mux=k['U_MUX'],
              esd=k['U_ESD'], auto=k['U_AUTOPROG'], rst=k['D_RST'], sd=k['J_SD'], ws=k['D_WS'], lbuf=k['U_LEDBUF'],
-             edge=k['J_ISA'], la=k['J_LA'], dip=k['SW_DIP'], sw=rs('U_SWD', 'U_SWC', 'U_SWH', 'U_SWM', 'U_SWL'),
+             edge=k['J_ISA'], la=k['J_LA'], ant=k['J_ANT'], ufl=k['J_UFL'], dip=k['SW_DIP'], sw=rs('U_SWD', 'U_SWC', 'U_SWH', 'U_SWM', 'U_SWL'),
              jp=rs('JP_RDY', 'JP_IRQ2', 'JP_IRQ3', 'JP_IRQ4', 'JP_IRQ5', 'JP_IRQ7'),
              ntp=len([p for p in D.PARTS if p.prefix == 'TP']), tab=HG_TAB, depth=HG_DEPTH,
              usb=k['J_USB'], y=k['Y_RP'], led=k['D_LED'], l=k['L_RP'],
@@ -212,6 +213,7 @@ def order_docs():
      bracket edge), %(sd)s (microSD: the card slot at the bracket edge), %(dip)s (5-way DIP switch: its ON mark
      east, toward pins 6-10), %(y)s (crystal): pin 1 / orientation against the silkscreen.
    - %(led)s (red LED), %(ws)s (SK6812SIDE-A: the lens flush with the bracket edge): polarity / pin 1.
+   - %(ufl)s (U.FL: its centre pad toward the jack), %(ant)s (RP-SMA: the barrel over the bracket edge).
    - The regulator corner beside the RP2354B: %(l)s (AOTA 2016), %(corner)s (0402, Raspberry Pi's
      minimal-design land pattern).""" % v
     jlc = ('' if EG.VERIFIED else DO_NOT_ORDER) + """# Ordering at JLCPCB
@@ -227,7 +229,8 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
 
 """ % v + common + """## Assembly
 
-Top side only, SMD only. %(n)d parts per board. Not fitted (DNP): %(dnp)s (%(la)s, the logic-analyser header:
+Top side only. %(n)d parts per board, all SMD but %(ant)s, the right-angle RP-SMA jack (through-hole: JLCPCB fits it
+by hand under THT assembly; or solder it yourself). Not fitted (DNP): %(dnp)s (%(la)s, the logic-analyser header:
 solder a 2x10 pin header there only to probe). The %(ntp)d test pads and the six solder jumpers are bare copper.
 
 1. Upload the zip; set the options above (**Gold fingers: Yes, 45 degree bevel**).
@@ -238,7 +241,7 @@ solder a 2x10 pin header there only to probe). The %(ntp)d test pads and the six
 4. **Placement preview, before paying:**
 """ % v + look + """
 5. DFM: JLCPCB's DFM viewer flags the bevel and the gold fingers. Nothing but the fingers on the tab; the USB-C
-   shell and the side LED's lens reach the bracket edge on purpose.
+   shell, the side LED's lens and the RP-SMA's barrel reach past the bracket edge on purpose.
 """ % v
     pcbway = ('' if EG.VERIFIED else DO_NOT_ORDER) + """# Ordering at PCBWay
 
@@ -254,7 +257,8 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
 """ % v + common + """### PCBWay specifics
 
 1. PCB: the options above; ask for **hard gold fingers with a 45 degree bevel** on the tab's edge only.
-2. Assembly: **turnkey**, top side, SMD only, the quantity you need. PCBWay sources every line by MPN.
+2. Assembly: **turnkey**, top side, SMD plus one through-hole part (%(ant)s, the RP-SMA jack), the quantity you need.
+   PCBWay sources every line by MPN.
 3. Upload `BOM-PCBWay.csv`, `Centroid-PCBWay.csv` and `Assembly-top.pdf`.
 4. In the order notes: "8-bit ISA card: hard gold fingers, 45 degree bevel on the finger tab's bottom edge
    only. Do not fit the DNP parts (%(dnp)s); leave the solder jumpers (%(jp)s) open. Check the orientation of

@@ -31,7 +31,8 @@ EDGE = (round(TAB_X0 + HG.TAB_W / 2, 4), YT, 0)  # the card-edge footprint: the 
 RP = (82.0, 92.0, 90)                            # RP2354B centre + rotation (gen_pcb turns the graft with it)
 S3 = (116.0, 52.0, 0)                            # ESP32-S3-WROOM-1U origin (its pads' frame), U.FL top right
 # the RP-SMA bulkhead's body behind the bracket: no part in this strip (it sits above the parts, its nut ~9 mm)
-RPSMA_KEEP = (X1 - 16.0, YS - 76.0, X1, YS - 66.0)
+RPSMA_KEEP = (X1 - 16.0, YS - 76.0, X1, YS - 66.0)    # the antenna's strip at the bracket: J_ANT and J_UFL only
+ANT_Y = (RPSMA_KEEP[1] + RPSMA_KEEP[3]) / 2              # the RP-SMA's axis, card y
 # the bracket's mounting tab round each screw (component side): no part
 TAB_KEEP = [(X1 - 9.0, y - 5.0, X1, y + 5.0) for x, y, d in HOLES]
 
@@ -171,6 +172,10 @@ def do_placement(place):
     place('SW_S3BOOT', 97.0, 54.0, 0)
 
     # ---------------- the rear edge: LED, USB-C, microSD (mouths at the bracket) ----------------
+    # the antenna: the right-angle RP-SMA's body face 0.8 mm inside the edge (its front legs' pads clear of it), its
+    # barrel through the bracket; the U.FL that takes the jumper from the module 5 mm behind its centre pin
+    place('J_ANT', X1 - 4.3, ANT_Y, 90)
+    place('J_UFL', X1 - 10.1, ANT_Y, 90)
     place('D_WS', X1 - 0.9, 76.0, 90)
     place('R_WS', 146.4, 76.0, 90)
     place('C_WS', 144.6, 76.0, 90)

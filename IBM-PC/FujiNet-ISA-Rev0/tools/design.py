@@ -187,7 +187,8 @@ MFR = {'RP2354B': 'Raspberry Pi', 'CC0603KRX7R9BB104': 'YAGEO', 'CL10A106KP8NNNC
        'CP2102N-A02-GQFN28R': 'Silicon Labs', 'UMH3N': 'Jiangsu Changjing (JSCJ)',
        'USBLC6-2SC6': 'STMicroelectronics', 'BAT54C,215': 'Nexperia', 'SWPA4030S2R2MT': 'Sunlord',
        'SN74CB3T3245PWR': 'Texas Instruments', 'TPS2116DRLR': 'Texas Instruments',
-       'SMD1206B110TFT': 'Brightking', '2.54-5P TPGT': 'SHOU HAN', 'SN74AHCT1G125DBVR': 'Texas Instruments'}
+       'SMD1206B110TFT': 'Brightking', '2.54-5P TPGT': 'SHOU HAN', 'SN74AHCT1G125DBVR': 'Texas Instruments',
+       'U.FL-R-SMT-1(80)': 'Hirose', 'HJ-SMA858': 'HJ'}
 for _v in list(RES.values()) + list(RES0402.values()):
     MFR.setdefault(_v[0], 'UNI-ROYAL')
 
@@ -404,7 +405,7 @@ for fn, pad in S3_PAD.items():
         s3[num] = 'GND' if fn == 'GND' else '+3V3' if fn == '3V3' else S3_NET.get(fn, NC)
 add('U', '%s:ESP32-S3-WROOM-1_Fn' % LIB, 'ESP32-S3-WROOM-1U-N16R8', FP('ESP32-S3-WROOM-1U'), s3,
     mpn='ESP32-S3-WROOM-1U-N16R8', lcsc='C3013946',
-    desc='FujiNet core (fujiversal-isa); U.FL antenna port: a pigtail to the bracket\'s RP-SMA', key='U_S3')
+    desc='FujiNet core (fujiversal-isa); its U.FL antenna port: a jumper to J_UFL', key='U_S3')
 C('22uF', '+3V3', desc='S3 bulk (WiFi TX bursts)', key='C_S3BULK')
 C('100nF', '+3V3', desc='S3 decoupling', key='C_S3')
 R('10k', '+3V3', 'S3_EN', desc='EN pull-up', key='R_EN')
@@ -442,6 +443,17 @@ add('J', '%s:USB_C_USB2.0_16P_Fn' % LIB, 'USB-C', FP('USB_C_Receptacle_HRO_TYPE-
      'B7': 'UBRG_DM', 'B8': NC, 'B9': 'VBUS', 'B12': 'GND', 'SH': 'GND'},
     mpn='TYPE-C-31-M-12', lcsc='C165948', desc='S3 programming / console; bench power with the card out of a slot',
     key='J_USB')
+sheet('fujinet')                 # (declared here so the earlier connectors keep J1-J4)
+# The antenna: the module's only RF port is its own U.FL, so a 50 mm U.FL-to-U.FL jumper (not assembled) joins it to
+# J_UFL, which feeds the RP-SMA jack soldered at the rear edge over a short 50-ohm trace; the jack's barrel passes the
+# bracket, the antenna screws on outside
+add('J', 'Connector:Conn_Coaxial', 'U.FL', FP('U.FL_Hirose_U.FL-R-SMT-1'), {1: 'ANT_RF', 2: 'GND'},
+    mpn='U.FL-R-SMT-1(80)', lcsc='C88374', desc='antenna feed: the jumper from the module\'s U.FL lands here',
+    key='J_UFL')
+add('J', 'Connector:Conn_Coaxial', 'RP-SMA', FP('RP-SMA_HJ-SMA858_Horizontal'), {1: 'ANT_RF', 2: 'GND'},
+    mpn='HJ-SMA858', lcsc='C2874825', desc='antenna: right-angle RP-SMA jack (THT), its barrel through the bracket',
+    key='J_ANT')
+sheet('usb')
 R('5.1k', 'CC1', 'GND', desc='UFP Rd', key='R_CC1')
 R('5.1k', 'CC2', 'GND', desc='UFP Rd', key='R_CC2')
 # USBLC6-2SC6: ~3.5 pF per line, VBUS clamp on pin 5; flow-through: I/O1 (pins 1 / 6) D-, I/O2 (3 / 4) D+

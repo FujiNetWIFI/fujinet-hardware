@@ -55,7 +55,8 @@ def easyeda(lcsc):
             if round(float(fld[11] or 0)) % 180 == 90:
                 w, h = h, w
             pads.append(dict(num=fld[8], shape=fld[1], x=round((float(fld[2]) - ox) * MIL10, 3),
-                             y=round((float(fld[3]) - oy) * MIL10, 3), w=round(w, 3), h=round(h, 3)))
+                             y=round((float(fld[3]) - oy) * MIL10, 3), w=round(w, 3), h=round(h, 3),
+                             drill=round(float(fld[9] or 0) * 2 * MIL10, 3)))
     return pads
 
 
@@ -219,7 +220,48 @@ def sot583():
     return 'SOT-583-8', fpr
 
 
+def rp_sma_jack():
+    """HJ-SMA858 (LCSC C2874825), a right-angle RP-SMA jack, through-hole: a 7 x 7 mm body on four legs, its
+    barrel along +y from the body's face at y 3.5 (a 5.35 mm shank, then 3.1 mm of 1/4-36 thread, tip at y 13.0),
+    the axis 6.6 mm above the board (EasyEDA's footprint and 3D model).  Pads from the EasyEDA footprint; the four
+    legs are pad 2 (the symbol's shield)."""
+    name = 'RP-SMA_HJ-SMA858_Horizontal'
+    pads = easyeda('C2874825')
+    assert sorted(int(p['num']) for p in pads) == [1, 2, 3, 4, 5]
+    fpr = head(name, 'HJ-SMA858 (LCSC C2874825) right-angle RP-SMA jack, THT: 7 x 7 mm body, 9.5 mm barrel toward +y '
+               '(shank then 3.1 mm of thread), axis 6.6 mm up; pad 1 centre pin, pads 2 the legs', (0, -4.8), (0, 14.2),
+               ['through_hole'])
+    fpr.append(rect((-3.5, -3.5), (3.5, 3.5), 'F.Fab', 0.1))
+    fpr.append(rect((-2.675, 3.5), (2.675, 13.0), 'F.Fab', 0.1))
+    fpr.append(line((-1.2, -3.9), (1.2, -3.9), 'F.SilkS', 0.12))
+    fpr.append(rect((-4.1, -4.1), (4.1, 13.3), 'F.CrtYd', 0.05))
+    for pad in sorted(pads, key=lambda p: int(p['num'])):
+        fpr.append(['pad', Q('1' if pad['num'] == '1' else '2'), 'thru_hole', 'circle', ['at', pad['x'], pad['y']],
+                    ['size', pad['w'], pad['w']], ['drill', pad['drill']], ['layers', Q('*.Cu'), Q('*.Mask')]])
+    fpr.append(model('RP-SMA_HJ-SMA858.step', (0, 0, 0), (0, 0, 0)))
+    fpr.append(['embedded_fonts', 'no'])
+    return name, fpr
+
+
+def ufl():
+    """Hirose U.FL-R-SMT-1 (LCSC C88374): the signal pad at +y, the two ground tabs at -y (pads from the EasyEDA
+    footprint; the tabs are pad 2, the symbol's shield)."""
+    name = 'U.FL_Hirose_U.FL-R-SMT-1'
+    pads = easyeda('C88374')
+    assert sorted(int(p['num']) for p in pads) == [1, 2, 3]
+    fpr = head(name, 'Hirose U.FL-R-SMT-1 (LCSC C88374) U.FL socket: pad 1 the signal, pads 2 the ground tabs',
+               (0, -2.8), (0, 2.6), ['smd'])
+    fpr.append(rect((-1.3, -1.3), (1.3, 1.3), 'F.Fab', 0.1))
+    fpr.append(rect((-2.25, -2.1), (2.25, 1.55), 'F.CrtYd', 0.05))
+    for pad in sorted(pads, key=lambda p: int(p['num'])):
+        fpr.append(['pad', Q('1' if pad['num'] == '1' else '2'), 'smd', 'rect', ['at', pad['x'], pad['y']],
+                    ['size', pad['w'], pad['h']], ['layers', Q('F.Cu'), Q('F.Paste'), Q('F.Mask')]])
+    fpr.append(model('U.FL_Hirose_U.FL-R-SMT-1.step', (0, 0, 0), (0, 0, 0)))
+    fpr.append(['embedded_fonts', 'no'])
+    return name, fpr
+
+
 if __name__ == '__main__':
-    for name, fpr in (isa_edge(), dip5(), sk6812side(), solder_jumper(), wroom1u(), sot583()):
+    for name, fpr in (isa_edge(), dip5(), sk6812side(), solder_jumper(), wroom1u(), sot583(), rp_sma_jack(), ufl()):
         open(os.path.join(LIB, name + '.kicad_mod'), 'w').write(dump(fpr) + '\n')
         print('wrote', name)

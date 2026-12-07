@@ -4,8 +4,9 @@ FujiNet for the IBM PC, XT and AT: an 8-bit ISA card that runs the PC ISA bring-
 (`fujinet-firmware` `fujiversal-isa`, RP board `isa_proto_260402` in `pico/fujiversal`).
 - **RP2354B:** serves the bus: the option ROM (fujinet-msdos `option-rom/`) at a jumpered segment, two I/O ports
   at a jumpered base, IRQ and IOCHRDY hooks for later firmware.
-- **ESP32-S3-WROOM-1U-N16R8:** the FujiNet (`fujiversal-isa`) and the RP's USB host. Its U.FL takes a pigtail to an
-  RP-SMA antenna in the bracket: the card sits in a steel case.
+- **ESP32-S3-WROOM-1U-N16R8:** the FujiNet (`fujiversal-isa`) and the RP's USB host. The antenna is outside the PC's
+  steel case: an RP-SMA jack soldered at the card's rear edge passes the bracket, and a 50 mm U.FL jumper joins the
+  module's U.FL to it (README "The antenna").
 - **Also on the board:** a microSD, a side-lit status LED in the bracket, a 5-way DIP switch (I/O base, ROM base,
   FD4), and a USB-C with a CP2102N bridge (console, flashing, bench power).
 - **The bus side:** five SN74CB3T3245 FET bus switches between the slot and every RP bus pin, so the RP's
@@ -16,8 +17,8 @@ or PCBWay once the firmware pin-map PR (below) is merged.
 - **Derived from** FujiNet-C1P Rev0 (`OSI-Challenger-1P/FujiNet-C1P-Rev0`: same tools, RP core, S3 half, power
   chain), with the card outline, finger tab, screw holes and bracket of PicoGUS 2.0 (polpo/picogus, CERN-OHL-P).
 - **Board:** 4 layers, 102.87 x 96.74 mm with the finger tab (a 5150 / 5160 slot takes 106.68 mm), hard-gold
-  fingers with a 45 degree bevel. Top side only: 121 parts in `design.py`: 100 assembled, 13 bare test pads, 6 solder
-  jumpers, the unfitted logic-analyser header and the card edge.
+  fingers with a 45 degree bevel. Top side only: 123 parts in `design.py`: 102 assembled (one through-hole, the RP-SMA
+  jack), 13 bare test pads, 6 solder jumpers, the unfitted logic-analyser header and the card edge.
 - **Bracket:** `bracket/` (sheet-metal STEP, face DXF, printable STL). `bracket/README.md` has the openings.
 - **Schematic:** every sheet wired, in signal-flow order: isa-bus (the edge, the switches, the hooks) hands the
   RP_A / RP_D buses and the control lines to rp-core (the RP2354B's GPIO units, the DIP switch, then its core), which
@@ -72,6 +73,19 @@ ON side on the silkscreen, as the part's own marking). The silkscreen carries th
 FD4 ON lets the option ROM give FujiNet four BIOS floppy units with a hard disk present (fujinet-msdos
 `option-rom/README.md`).
 
+## The antenna
+
+- **The path:** the WROOM-1U's U.FL -> a 50 mm U.FL-to-U.FL jumper (1.13 mm cable, not assembled) -> J_UFL (Hirose
+  U.FL-R-SMT-1) -> a 5 mm, 0.35 mm wide microstrip on F.Cu over the solid In1 ground (50 ohm on JLC's 0.21 mm 7628
+  prepreg, er 4.4; no via; the F.Cu pour kept 0.6 mm off it) -> J_ANT, an HJ-SMA858 right-angle RP-SMA jack, through-hole,
+  soldered at the rear edge.
+- **At the bracket:** the jack's body face sits 0.8 mm inside the card edge; its 5.35 mm shank passes the bracket's
+  6.6 mm hole and its 3.1 mm of 1/4-36 thread stands wholly outside the plate, where the antenna's coupling nut takes
+  it. No nut: the jack is held by its four soldered legs (`tools/audit/bracket_fit.py` 5).
+- **Why a jumper at all:** the module has no RF pin among its pads; its only RF port is its own U.FL.
+- **Certification:** Espressif's modular approval covers the WROOM-1U with an external antenna of the approved type
+  and gain; the jumper, the jack and 5 mm of trace add a little loss, not gain. Use a 2-3 dBi 2.4 GHz dipole.
+
 ## Power
 
 - **Two inputs:** the slot's +5V through F_ISA and USB-C's VBUS through F_VBUS (both 1.1 A hold), into a TPS2116 in
@@ -98,21 +112,21 @@ FD4 ON lets the option ROM give FujiNet four BIOS floppy units with a hard disk 
 
 | Check (2026-12-06, KiCad 10.0.8) | Result |
 |---|---|
-| Netlist parity: kicad-cli netlist vs `design.py`, names included | 144 / 144 nets |
+| Netlist parity: kicad-cli netlist vs `design.py`, names included | 145 / 145 nets |
 | KiCad ERC, all severities | 0 errors, 0 warnings |
 | `tools/audit/edge_pinout.py`: every finger against the IBM Technical Reference table, KiCad's `Bus_ISA_8bit`, the bring-up's Universal-proto-v1 and PicoGUS 2.0; the netlist; the fingers' sides and order | 446 checks, 0 failures |
 | `tools/check_nets.py`: the netlist vs `boards/isa_proto_260402.pio`, `ISACard.cpp` and `fujiversal-isa.h` (firmware origin/master, `pico/fujiversal` at its pinned commit) | 151 checks, 0 failures; NOTE: RUN / BOOTSEL not in the pin map yet (above) |
 | `tools/audit/bus_logic.py`: every ISA cycle (memory / I/O, ours or not, DMA with AEN high, PC off, card off, RP in reset, hooks open / closed) through the switches at switch level | 1433 checks, 0 failures; 3 of 3 broken netlists caught (OE* high, switches on the S3's rail, the IOCHRDY hook bridged) |
 | `tools/audit/margins.py`: levels through the switches, read timing at 4.77 MHz, the mux threshold, the LED's data level, regulators, fuses | 26 margins, 0 negative |
-| Routing | 100 % on 4 layers; 691 vias (375 GND stitching) |
+| Routing | 100 % on 4 layers; 688 vias (368 GND stitching); the antenna feed a locked 50-ohm microstrip |
 | KiCad DRC + schematic parity on the saved zone fills | 0 errors, 0 unconnected, 0 parity issues; 16 silkscreen warnings (reference text over copper / the edge) |
-| `tools/check_vias.py`: no via in a foreign SMD pad | 691 vias, 0 failures |
-| `tools/audit/layout_checks.py`: the layout's claims measured on the copper | 77 / 77: the regulator corner, decoupling, the USB pairs, the crystal, the exposed pads, every slot line to its switch (45 mm and 4 vias at most), the GND and +5V fingers, a bare tab, the bracket edge |
-| `tools/audit/bracket_fit.py`: the board's STEP in the bracket's frame | 0 failures: no overlap with the steel or the printed bracket; the USB-C overmold, the microSD and the LED clear their openings; the RP-SMA's nut clears the board |
+| `tools/check_vias.py`: no via in a foreign SMD pad | 688 vias, 0 failures |
+| `tools/audit/layout_checks.py`: the layout's claims measured on the copper | 80 / 80: the regulator corner, decoupling, the USB pairs, the crystal, the exposed pads, every slot line to its switch (45 mm and 4 vias at most), the GND and +5V fingers, a bare tab, the bracket edge, the antenna (the jumper's span 23 mm, the 5 mm 50-ohm feed with nothing else within 0.6 mm) |
+| `tools/audit/bracket_fit.py`: the board's STEP in the bracket's frame | 0 failures: no overlap with the steel or the printed bracket (the RP-SMA's shank through its hole included); the USB-C overmold, the microSD and the LED clear their openings; the RP-SMA's axis on its hole, its thread 1.1-4.4 mm outside the plate |
 | `tools/audit/check_gerbers.py`: the zip itself | 0 failures: outline 102.87 x 96.74, the two bracket holes, 2 x 31 gold fingers with mask and no paste, finger 1 24.13 mm from the rear edge, no inner copper or drill on the tab, nothing past the outline, no plated hole in a foreign In1 / In2 pour (732 holes) |
-| `tools/audit/check_fab.py`: JLC and PCBWay BOM / CPL / centroid / drills / no order-number text / gerbers / the edge gate | all pass (100 assembled parts) |
+| `tools/audit/check_fab.py`: JLC and PCBWay BOM / CPL / centroid / drills / no order-number text / gerbers / the edge gate | all pass (102 assembled parts) |
 | `tools/audit/jlc/pad_shapes.py`: every EasyEDA-derived footprint's lands against EasyEDA's (size and turn) | 39 footprints, 0 failures (it fails the first DIP footprint, whose lands were drawn across the legs) |
-| JLCPCB CPL rotations (`tools/audit/jlc/`), measured against each LCSC part's EasyEDA footprint | 44 (footprint, LCSC) pairs; every new part high confidence but the WROOM-1U (its EasyEDA symbol numbers the pads its own way; the pads and the pin-1 mark match ours at 0 degrees). Check U7 and the medium ones (AOTA and buck inductors, BAT54C, USB-C, the SOT-23-5s) in JLC's preview |
+| JLCPCB CPL rotations (`tools/audit/jlc/`), measured against each LCSC part's EasyEDA footprint | 46 (footprint, LCSC) pairs; J5 / J6 (U.FL, RP-SMA) are EasyEDA's own footprints, so 0 degrees by construction (check J6's barrel points off the rear edge in the preview); every new part high confidence but the WROOM-1U (its EasyEDA symbol numbers the pads its own way; the pads and the pin-1 mark match ours at 0 degrees). Check U7 and the medium ones (AOTA and buck inductors, BAT54C, USB-C, the SOT-23-5s) in JLC's preview |
 | kicad-happy 2.2.1 (`tools/audit/run_sch_audit.sh`, `run_pcb_audit.sh`) | SPICE 15 / 15 pass; nothing new against the sibling carts' accepted classes (`docs/design-review-rev0.md`) |
 
 ## Parts
@@ -123,7 +137,9 @@ are USD 10.51 of that).
 - **New against the C1P card:** TI SN74CB3T3245PWR x5 (C15298), TPS2116DRLR (C3235557), SN74AHCT1G125DBVR (C7484),
   OPSCO SK6812SIDE-A-RVS (C2890037), SHOU HAN 2.54-5P TPGT DIP switch (C6331175), Espressif
   ESP32-S3-WROOM-1U-N16R8 (C3013946).
-- **Not assembled:** the U.FL-to-RP-SMA pigtail and antenna, the bracket, two M3 screws (`ORDER-*.md`).
+- **The antenna parts:** Hirose U.FL-R-SMT-1(80) (C88374) and the HJ-SMA858 right-angle RP-SMA jack (C2874825, 72 in
+  stock on 2026-12-07: enough for a pilot; SMA-KWE901, C914553, is the fallback with 4 mm of thread outside the bracket).
+- **Not assembled:** the 50 mm U.FL-to-U.FL jumper and the antenna, the bracket, two M3 screws (`ORDER-*.md`).
 
 ## Rebuild
 
@@ -146,6 +162,9 @@ and the 3D stand-ins. `check_nets.py` reads `~/Workspace/fujinet-firmware` (`$FU
   - `tools/reroute_region.py` on RP_A4-RP_A11, RUN, SWCLK, SWDIO, then again on RUN, SWCLK, SWDIO and the four
     strobes + AEN: their copper dropped and Freerouting given those nets alone against the rest, then the finisher,
     the stitching, the fills (DRC 0 / 0 / 0).
+- **The soldered antenna jack** (2026-12-07): the board re-placed with J_ANT / J_UFL and `gen_pcb.rf_copper`, then
+  `tools/reuse_copper.py` copied every signal net's copper from the routed board (139 nets, all unchanged), the router
+  and finisher joined the rest, and four GND vias joined pour islands the DIP lines' re-route had left (DRC 0 / 0 / 0).
 - **Placement lessons** carried into `placement.py` / `gen_pcb.py`: the RP's north side carries GP33-47, so its band
   stays clear (DVDD 51's 0402 in line, the corner pins' capacitors at the corners, IOVDD 50 and ADC_AVDD 59 through
   the plane); R_XOUT is an 0402 in XOUT's own pin lane so RUN / SWD / the strobes leave east; the TPS2116's MODE

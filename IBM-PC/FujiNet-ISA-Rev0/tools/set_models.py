@@ -33,6 +33,9 @@ MODELS = {
     # columns (as the C1P / TRS-80 cards' 2- and 3-way)
     'SW_DIP_SPSTx05_SMD_P2.54mm_HX': ('SW_DIP_SPSTx05_Slide_6.7x14.26mm_W8.61mm_P2.54mm_LowProfile.step',
                                       (0, 0, 0), (0, 0, -90)),
+    # the antenna jack and its U.FL feed: the vendors' models via LCSC / EasyEDA (C2874825, C88374)
+    'RP-SMA_HJ-SMA858_Horizontal': ('RP-SMA_HJ-SMA858.step', (0, 0, 0), (0, 0, 0)),
+    'U.FL_Hirose_U.FL-R-SMT-1': ('U.FL_Hirose_U.FL-R-SMT-1.step', (0, 0, 0), (0, 0, 0)),
     'C_0603_1608Metric': ('C_0603_1608Metric.step', (0, 0, 0), (0, 0, 0)),
     'C_0805_2012Metric': ('C_0805_2012Metric.step', (0, 0, 0), (0, 0, 0)),
     'R_0603_1608Metric': ('R_0603_1608Metric.step', (0, 0, 0), (0, 0, 0)),

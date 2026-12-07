@@ -47,6 +47,12 @@ below. Nothing is open.
 
 ## Decisions recorded in the design
 
+- **The antenna jack is soldered to the card** (2026-12-07, the user's choice): an HJ-SMA858 right-angle RP-SMA at the
+  rear edge, its shank through the bracket and its thread outside, fed by a 5 mm, 0.35 mm microstrip on F.Cu over
+  the solid In1 ground (50 ohm on 0.21 mm of 7628, er 4.4) from a U.FL socket; a 50 mm U.FL jumper joins the
+  WROOM-1U's own U.FL (the module has no RF pin). The F.Cu pour is kept 0.6 mm off the feed by a rule area; no via
+  on it (`layout_checks.py` 8, `bracket_fit.py` 5).
+
 - **No level translator but FET switches:** the firmware drives D0-D7 and its select line directly with PIO; a
   CB3T switch is transparent both ways, needs no DIR / OE timing, and keeps the RP's pins off 5 V while the RP's rail
   is down (README "The bus side").

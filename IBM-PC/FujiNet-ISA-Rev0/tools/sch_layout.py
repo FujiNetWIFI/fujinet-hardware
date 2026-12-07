@@ -749,6 +749,16 @@ def fujinet(sh):
         p = P(n)
         sh.wire(p, (x_l, p[1]))
         sh.hlabel(Pt(x_l, p[1], -1, 0), net, 'L', shape)
+    # ---- the antenna: the module's U.FL -> (a jumper) -> J_UFL -> the RP-SMA jack at the bracket ----------
+    ya = snap(y_t - 33.02)
+    xu, xa = snap(x + 50.8), snap(x + 78.74)
+    du = sh.place('J_UFL', xu, ya, mirror='y', fields='above')
+    da = sh.place('J_ANT', xa, ya, fields='above')
+    sh.wire(sh.P('J_UFL', 1), sh.P('J_ANT', 1))
+    sh.label((snap(sh.P('J_UFL', 1)[0] + 3.81), ya), 'ANT_RF', 'R')
+    for k in ('J_UFL', 'J_ANT'):
+        sh.gnd(sh.P(k, 2))
+    sh.text((snap(xu - 7.62), snap(ya - 10.16)), 'U_S3\'s U.FL -> J_UFL: a 50 mm U.FL-to-U.FL jumper (not fitted)')
     # ---- the UART to the CP2102N, out right ----------------------------------------------------
     x_r = snap(x + 88.9)
     for n, net, shape in ((37, 'S3_TXD', 'output'), (36, 'S3_RXD', 'input')):

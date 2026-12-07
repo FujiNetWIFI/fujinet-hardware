@@ -14,7 +14,8 @@ Cut, from tools/placement.py (each opening centred on its part's axis, h mm abov
                                                 the plug's overmold (12.35 x 6.5 max, the USB-C spec) goes into it
   microSD (TF-015, axis h 0.93)                 a 12.6 x 2.8 mm slot (push the card in with a fingernail or a pen)
   status LED (SK6812SIDE-A, lens centre h 1.0)  a 3.0 mm hole
-  RP-SMA bulkhead (axis h 6.0)                  a 6.6 mm hole (1/4-36 UNS thread), over the board's keep-clear strip
+  RP-SMA jack (J_ANT, HJ-SMA858: axis h 6.6)   a 6.6 mm hole round its 5.35 mm shank; its 3.1 mm of thread stands
+                                                outside the plate for the antenna (no nut: the jack is soldered)
 
 Usage: <a Python with CadQuery> tools/make_bracket.py [picogus-bracket.step]
        (pip install cadquery; the PicoGUS STEP defaults to ~/Workspace/picogus/hw-chipdown/bracket/)
@@ -34,6 +35,7 @@ OUT = os.path.join(PRJ, 'bracket')
 T = 0.787                    # the steel
 Z_COMP = 19.21               # the card's component face (Z); its parts toward Z = 0
 Z_EDGE = 20.8                # the plate's long edge on the card's side (the mounting tabs bend there)
+SMA_AXIS = 6.6               # the RP-SMA jack's axis above the component face (its EasyEDA / vendor model)
 USB_DROP = 3.65              # the USB-C notch's floor below the receptacle's axis (the overmold's 3.25 + 0.4)
 X_OF = lambda y_card: 36.433 - y_card            # PicoGUS's shoulder is 0.69 mm higher in its own board frame
 # PicoGUS's own cutouts (its face loops, measured from the STEP): filled before ours are cut
@@ -46,11 +48,11 @@ def openings():
     usb_y = PL.place_of('J_USB')[1]
     sd_y = PL.place_of('J_SD')[1]
     led_y = PL.place_of('D_WS')[1]
-    sma_y = (PL.RPSMA_KEEP[1] + PL.RPSMA_KEEP[3]) / 2
+    sma_y = PL.place_of('J_ANT')[1]
     return [('usb-c', X_OF(usb_y), Z_COMP - 1.63, 12.8, None, False, True),
             ('microsd', X_OF(sd_y), Z_COMP - 0.93, 12.6, 2.8, False, False),
             ('led', X_OF(led_y), Z_COMP - 1.0, 3.0, 3.0, True, False),
-            ('rp-sma', X_OF(sma_y), Z_COMP - 6.0, 6.6, 6.6, True, False)]
+            ('rp-sma', X_OF(sma_y), Z_COMP - SMA_AXIS, 6.6, 6.6, True, False)]
 
 
 def build(thick=T):

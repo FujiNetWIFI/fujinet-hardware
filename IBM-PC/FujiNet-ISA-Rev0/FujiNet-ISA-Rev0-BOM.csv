@@ -16,6 +16,8 @@ Qty,References,Value,Footprint,MPN,Manufacturer,LCSC,Description,Notes
 1,J2,LA probe,PinHeader_2x10_P2.54mm_Vertical,,,,logic-analyser header (DNP): MEMR MEMW IOR IOW AEN ALE CLK SEL A0 D0 (RP side); even pins GND,DNP
 1,J3,microSD,TF-SMD_TF-015,TF-015,SOFNG,C113206,"microSD push-push, SPI mode, mouth at the bracket",
 1,J4,USB-C,USB_C_Receptacle_HRO_TYPE-C-31-M-12,TYPE-C-31-M-12,Korean Hroparts Elec,C165948,S3 programming / console; bench power with the card out of a slot,
+1,J5,U.FL,U.FL_Hirose_U.FL-R-SMT-1,U.FL-R-SMT-1(80),Hirose,C88374,antenna feed: the jumper from the module's U.FL lands here,
+1,J6,RP-SMA,RP-SMA_HJ-SMA858_Horizontal,HJ-SMA858,HJ,C2874825,"antenna: right-angle RP-SMA jack (THT), its barrel through the bracket",
 1,JP1,RDY,SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,,,,"IOCHRDY hook (GP36, open as shipped)",not in BOM
 1,JP2,IRQ2,SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,,,,"IRQ hook (GP38) to IRQ2, open as shipped",not in BOM
 1,JP3,IRQ3,SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,,,,"IRQ hook (GP38) to IRQ3, open as shipped",not in BOM
@@ -58,7 +60,7 @@ Qty,References,Value,Footprint,MPN,Manufacturer,LCSC,Description,Notes
 1,TP13,+3V3,TestPoint_Pad_D1.5mm,,,,bring-up pad: +3V3 (buck: S3 side),not in BOM
 1,U1,RP2354B,QFN-80-1EP_10x10mm_P0.4mm_EP3.4x3.4mm,RP2354B,Raspberry Pi,C39843328,RP2350B + 2MB flash in package; serves the ISA bus,
 5,U2 U3 U4 U5 U6,SN74CB3T3245,TSSOP-20_4.4x6.5mm_P0.65mm,SN74CB3T3245PWR,Texas Instruments,C15298,U (several uses: see schematic),
-1,U7,ESP32-S3-WROOM-1U-N16R8,ESP32-S3-WROOM-1U,ESP32-S3-WROOM-1U-N16R8,Espressif,C3013946,FujiNet core (fujiversal-isa); U.FL antenna port: a pigtail to the bracket's RP-SMA,
+1,U7,ESP32-S3-WROOM-1U-N16R8,ESP32-S3-WROOM-1U,ESP32-S3-WROOM-1U-N16R8,Espressif,C3013946,FujiNet core (fujiversal-isa); its U.FL antenna port: a jumper to J_UFL,
 1,U8,74AHCT1G125,SOT-23-5,SN74AHCT1G125DBVR,Texas Instruments,C7484,"status LED data, 3.3 V -> 5 V (TTL-level input, VIH 2.0 V)",
 1,U9,USBLC6-2SC6,SOT-23-6,USBLC6-2SC6,STMicroelectronics,C7519,"USB ESD: D+, D-, VBUS",
 1,U10,CP2102N-A02-GQFN28,QFN-28-1EP_5x5mm_P0.5mm_EP3.35x3.35mm,CP2102N-A02-GQFN28R,Silicon Labs,C964632,USB-UART for S3 flashing/console (self-powered),

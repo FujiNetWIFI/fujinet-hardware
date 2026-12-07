@@ -39,13 +39,14 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
 | Part | What | Notes |
 |---|---|---|
 | Bracket | the card's slot bracket, `bracket/` (sheet-metal STEP + DXF flat pattern, or the printable STL) | JLCCNC / PCBWay sheet metal, 0.8 mm steel; the board's two NPTH holes take its screws (M3 or #4-40) |
-| Antenna pigtail | U.FL (IPEX MHF1) to RP-SMA female bulkhead, 1.13 mm cable, 10-15 cm | through the bracket's 6.5 mm hole; plugs onto the module's U.FL |
-| Antenna | 2.4 GHz, RP-SMA male, 2-5 dBi | outside the PC |
+| Antenna jumper | U.FL (IPEX MHF1) to U.FL, 1.13 mm cable, 50 mm | from the module's U.FL to J_UFL beside the RP-SMA jack |
+| Antenna | 2.4 GHz, RP-SMA male, 2-5 dBi | screws onto the jack's barrel outside the bracket |
 | Screws | 2 x M3 x 6 (or #4-40 x 1/4) + nuts | bracket to card |
 
 ## Assembly
 
-Top side only, SMD only. 100 parts per board. Not fitted (DNP): none (J2, the logic-analyser header:
+Top side only. 102 parts per board, all SMD but J6, the right-angle RP-SMA jack (through-hole: JLCPCB fits it
+by hand under THT assembly; or solder it yourself). Not fitted (DNP): none (J2, the logic-analyser header:
 solder a 2x10 pin header there only to probe). The 13 test pads and the six solder jumpers are bare copper.
 
 1. Upload the zip; set the options above (**Gold fingers: Yes, 45 degree bevel**).
@@ -61,7 +62,8 @@ solder a 2x10 pin header there only to probe). The 13 test pads and the six sold
      bracket edge), J3 (microSD: the card slot at the bracket edge), SW1 (5-way DIP switch: its ON mark
      east, toward pins 6-10), Y1 (crystal): pin 1 / orientation against the silkscreen.
    - D1 (red LED), D3 (SK6812SIDE-A: the lens flush with the bracket edge): polarity / pin 1.
+   - J5 (U.FL: its centre pad toward the jack), J6 (RP-SMA: the barrel over the bracket edge).
    - The regulator corner beside the RP2354B: L1 (AOTA 2016), C16, C19, C23, C24, R3, R10, R11 (0402, Raspberry Pi's
      minimal-design land pattern).
 5. DFM: JLCPCB's DFM viewer flags the bevel and the gold fingers. Nothing but the fingers on the tab; the USB-C
-   shell and the side LED's lens reach the bracket edge on purpose.
+   shell, the side LED's lens and the RP-SMA's barrel reach past the bracket edge on purpose.

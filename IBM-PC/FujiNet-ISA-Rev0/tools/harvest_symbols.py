@@ -24,7 +24,7 @@ STOCK = {
     'MCU_RaspberryPi': ['RP2354B'],
     'RF_Module': ['ESP32-S3-WROOM-1'],
     'Interface_USB': ['CP2102N-Axx-xQFN28'],
-    'Connector': ['USB_C_Receptacle_USB2.0_16P', 'TestPoint'],
+    'Connector': ['USB_C_Receptacle_USB2.0_16P', 'TestPoint', 'Conn_Coaxial'],
     'Connector_Generic': ['Conn_02x10_Odd_Even'],
     'Device': ['R', 'C', 'L', 'LED', 'R_Pack04_Split', 'Crystal_GND24', 'Polyfuse'],
     'Diode': ['BAT54C'],

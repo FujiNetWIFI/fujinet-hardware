@@ -1,0 +1,10289 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "d5ab8282-99ca-5627-8f0c-7eda6c671933")
+	(paper "A1")
+	(title_block
+		(title "FujiNet PCjr Rev0 - PCjr I/O channel: pass-through, bus switches, hooks")
+		(date "2026-12-06")
+		(rev "0")
+		(company "FujiNet")
+		(comment 1 "Generated from tools/design.py + tools/sch_layout.py - edit those, not this file")
+		(comment 2 "CERN-OHL-W-2.0; RP2350 regulator corner: Raspberry Pi RP2350A minimal design (MIT)")
+		(comment 3 "Rev0 2026-12-06: RP2354B + ESP32-S3-WROOM-1, PCjr sidecar; pins: fujiversal isa_proto_260402.pio")
+		(comment 4 "I/O channel: IBM PCjr Technical Reference p.2-22 (tools/audit/edge_pinout.py)")
+	)
+	(lib_symbols
+		(symbol "Device:C"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Unpolarized capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762)
+						(xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762)
+						(xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R_Pack04_Split"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "RN"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R_Pack04_Split"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "4 resistor network, parallel topology, split"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R network parallel topology isolated"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "DIP* SOIC* R*Array*Concave* R*Array*Convex* MSOP*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_Pack04_Split_0_1"
+				(rectangle
+					(start 1.016 2.54)
+					(end -1.016 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_Pack04_Split_1_1"
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "R1.1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "R1.2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "R_Pack04_Split_2_1"
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "R2.1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "R2.2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "R_Pack04_Split_3_1"
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "R3.1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "R3.2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "R_Pack04_Split_4_1"
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "R4.1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "R4.2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "FujiNet-PCjr:PCjr_IO_Channel"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PCjr I/O channel"
+				(at 0 -2.54 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "FujiNet-PCjr:PCjr_IO_Channel_2x30_P2.54mm_PassThrough"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.minuszerodegrees.net/manuals/IBM/IBM_PCjr_Technical_Reference.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "IBM PCjr I/O channel (the sidecar connector), 2 x 30, pass-through, its pin names; units 1-5 by bus switch, 6 = GND, +5V and the pins this card leaves open"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "PCjr_IO_Channel_1_1"
+				(rectangle
+					(start -7.62 20.32)
+					(end 7.62 -20.32)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 10.16 17.78 180)
+					(length 2.54)
+					(name "A0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 12.7 180)
+					(length 2.54)
+					(name "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 7.62 180)
+					(length 2.54)
+					(name "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "A3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "A4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -7.62 180)
+					(length 2.54)
+					(name "A5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -12.7 180)
+					(length 2.54)
+					(name "A6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -17.78 180)
+					(length 2.54)
+					(name "A7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PCjr_IO_Channel_2_1"
+				(rectangle
+					(start -7.62 20.32)
+					(end 7.62 -20.32)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 10.16 17.78 180)
+					(length 2.54)
+					(name "A8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 12.7 180)
+					(length 2.54)
+					(name "A9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 7.62 180)
+					(length 2.54)
+					(name "A10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "A11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "A12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -7.62 180)
+					(length 2.54)
+					(name "A13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -12.7 180)
+					(length 2.54)
+					(name "A14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -17.78 180)
+					(length 2.54)
+					(name "A15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PCjr_IO_Channel_3_1"
+				(rectangle
+					(start -7.62 20.32)
+					(end 7.62 -20.32)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 10.16 17.78 180)
+					(length 2.54)
+					(name "A16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 12.7 180)
+					(length 2.54)
+					(name "A17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 7.62 180)
+					(length 2.54)
+					(name "A18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "A19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "D0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -7.62 180)
+					(length 2.54)
+					(name "D1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -12.7 180)
+					(length 2.54)
+					(name "D2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -17.78 180)
+					(length 2.54)
+					(name "D3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PCjr_IO_Channel_4_1"
+				(rectangle
+					(start -7.62 20.32)
+					(end 7.62 -20.32)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 10.16 17.78 180)
+					(length 2.54)
+					(name "D4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 12.7 180)
+					(length 2.54)
+					(name "D5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 7.62 180)
+					(length 2.54)
+					(name "D6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "D7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "-MEMR"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -7.62 180)
+					(length 2.54)
+					(name "-MEMW"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -12.7 180)
+					(length 2.54)
+					(name "-IOR"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -17.78 180)
+					(length 2.54)
+					(name "-IOW"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A21"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PCjr_IO_Channel_5_1"
+				(rectangle
+					(start -7.62 15.24)
+					(end 7.62 -15.24)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 10.16 12.7 180)
+					(length 2.54)
+					(name "-CARD SLCTD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B27"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 7.62 180)
+					(length 2.54)
+					(name "ALE"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "RESET"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "READY"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B26"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -7.62 180)
+					(length 2.54)
+					(name "IRQ2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A29"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 -12.7 180)
+					(length 2.54)
+					(name "IRQ7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B29"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PCjr_IO_Channel_6_1"
+				(rectangle
+					(start -63.5 2.54)
+					(end 63.5 -2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at -58.42 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -53.34 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -48.26 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A22"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -43.18 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -38.1 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -33.02 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -27.94 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -22.86 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -17.78 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -5.08 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B28"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 90)
+					(length 2.54)
+					(name "+5V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -5.08 90)
+					(length 2.54)
+					(name "+5V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A26"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -5.08 90)
+					(length 2.54)
+					(name "+12V"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 17.78 -5.08 90)
+					(length 2.54)
+					(name "DRQ0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 22.86 -5.08 90)
+					(length 2.54)
+					(name "HLDA"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A23"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 27.94 -5.08 90)
+					(length 2.54)
+					(name "CLK"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A24"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 33.02 -5.08 90)
+					(length 2.54)
+					(name "-HRQ"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A27"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 38.1 -5.08 90)
+					(length 2.54)
+					(name "IRQ1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A28"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 43.18 -5.08 90)
+					(length 2.54)
+					(name "RESERVED"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "A30"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 48.26 -5.08 90)
+					(length 2.54)
+					(name "-DACK0"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 53.34 -5.08 90)
+					(length 2.54)
+					(name "IO/-M"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B25"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 58.42 -5.08 90)
+					(length 2.54)
+					(name "AUDIO IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B30"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "FujiNet-PCjr:SN74CB3T3245"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 26.67 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SN74CB3T3245"
+				(at 0 -33.02 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "FujiNet-PCjr:TSSOP-20_4.4x6.5mm_P0.65mm"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74cb3t3245.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "8-bit FET bus switch with 5 V-tolerant level shifting (output tracks VCC), Ioff; OE* low = A joined to B both ways"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "SN74CB3T3245_0_1"
+				(rectangle
+					(start -10.16 25.4)
+					(end 10.16 -25.4)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "SN74CB3T3245_1_1"
+				(pin passive line
+					(at -12.7 20.32 0)
+					(length 2.54)
+					(name "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 15.24 0)
+					(length 2.54)
+					(name "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 10.16 0)
+					(length 2.54)
+					(name "A3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 5.08 0)
+					(length 2.54)
+					(name "A4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 0 0)
+					(length 2.54)
+					(name "A5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -5.08 0)
+					(length 2.54)
+					(name "A6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -10.16 0)
+					(length 2.54)
+					(name "A7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 -15.24 0)
+					(length 2.54)
+					(name "A8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 20.32 180)
+					(length 2.54)
+					(name "B1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "18"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 15.24 180)
+					(length 2.54)
+					(name "B2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 10.16 180)
+					(length 2.54)
+					(name "B3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 5.08 180)
+					(length 2.54)
+					(name "B4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 0 180)
+					(length 2.54)
+					(name "B5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "14"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -5.08 180)
+					(length 2.54)
+					(name "B6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -10.16 180)
+					(length 2.54)
+					(name "B7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 -15.24 180)
+					(length 2.54)
+					(name "B8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -7.62 -27.94 90)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -27.94 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 2.54 -27.94 90)
+					(length 2.54)
+					(name "~{OE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "19"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 7.62 -27.94 90)
+					(length 2.54)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "Jumper:SolderJumper_2_Open"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at 0 2.032 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SolderJumper_2_Open"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Solder Jumper, 2-pole, open"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "solder jumper SPST"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SolderJumper*Open*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Open_0_1"
+				(polyline
+					(pts
+						(xy -0.254 1.016)
+						(xy -0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -0.254 -1.016)
+					(mid -1.2656 0)
+					(end -0.254 1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(arc
+					(start 0.254 1.016)
+					(mid 1.2656 0)
+					(end 0.254 -1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0.254 1.016)
+						(xy 0.254 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SolderJumper_2_Open_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:+3V3"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+3V3"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+3V3\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+3V3_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+3V3_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:+5V"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+5V"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+5V\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+5V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54)
+						(xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+5V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0)
+						(xy 0 -1.27)
+						(xy 1.27 -1.27)
+						(xy 0 -2.54)
+						(xy -1.27 -1.27)
+						(xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(symbol
+		(lib_id "FujiNet-PCjr:PCjr_IO_Channel")
+		(at 241.3 106.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "ddae849d-19d1-50c4-bc61-2344d6be0010")
+		(property "Reference" "J1"
+			(at 233.68 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PCjr I/O channel"
+			(at 233.68 129.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:PCjr_IO_Channel_2x30_P2.54mm_PassThrough"
+			(at 241.3 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.minuszerodegrees.net/manuals/IBM/IBM_PCjr_Technical_Reference.pdf"
+			(at 241.3 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "PCjr I/O channel, 2 x 30 at 2.54 mm: AMP 532771-2 receptacle (B side, to the PCjr) + AMP 532773-2 shroud (F side, the next sidecar), pressed through; hand-fitted"
+			(at 241.3 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "532771-2"
+			(at 241.3 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "TE Connectivity"
+			(at 241.3 106.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A11"
+			(uuid "ee89813b-f4dc-5011-acf3-2e800ec387ba")
+		)
+		(pin "A7"
+			(uuid "81badf26-646f-5fa8-9675-599bb9d91b7c")
+		)
+		(pin "A8"
+			(uuid "a4bb378a-703a-539a-bdf0-71908c3db9ab")
+		)
+		(pin "A9"
+			(uuid "3e2ccbce-3314-5371-9c60-aebee88be390")
+		)
+		(pin "B10"
+			(uuid "80a50492-0f61-537b-bc20-8e3ec0781278")
+		)
+		(pin "B6"
+			(uuid "972bfd16-3b7c-55c2-9dc1-0de18e47ca49")
+		)
+		(pin "B7"
+			(uuid "a3fe4346-387f-5b14-bdd8-501bdbfd8023")
+		)
+		(pin "B9"
+			(uuid "0fc4973b-ede5-5b36-8334-3559605f0101")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "FujiNet-PCjr:SN74CB3T3245")
+		(at 325.12 109.22 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "95ca0f5a-157c-562d-85e0-dc2774de1c12")
+		(property "Reference" "U2"
+			(at 314.96 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SN74CB3T3245"
+			(at 335.28 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:TSSOP-20_4.4x6.5mm_P0.65mm"
+			(at 325.12 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74cb3t3245.pdf"
+			(at 325.12 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "8-bit FET bus switch, 5 V-tolerant, output clamped to VCC, Ioff: A0, A1, A2, A3, A4, A5, A6, A7"
+			(at 325.12 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SN74CB3T3245PWR"
+			(at 325.12 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 325.12 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15298"
+			(at 325.12 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "46da2fd9-6a99-5e3e-9d57-ea690e961a94")
+		)
+		(pin "10"
+			(uuid "f5a98183-8313-5238-b0ba-f0cf1493fd85")
+		)
+		(pin "11"
+			(uuid "074d538c-b768-55e9-bcb3-55ce3fa1b18e")
+		)
+		(pin "12"
+			(uuid "1ea43c4e-2c0a-552e-a649-332e8f64c125")
+		)
+		(pin "13"
+			(uuid "acc50c57-830e-55c7-9dd2-42c6297723c4")
+		)
+		(pin "14"
+			(uuid "4f77df1d-271e-5682-8a03-c392e7232b6e")
+		)
+		(pin "15"
+			(uuid "c59f4104-0320-5bff-a672-a8d4a14c5306")
+		)
+		(pin "16"
+			(uuid "216a9f4f-e093-574d-b6be-4ba0bb5a7ef6")
+		)
+		(pin "17"
+			(uuid "318e177f-4d70-5a15-8f5d-8d297190e539")
+		)
+		(pin "18"
+			(uuid "50347de9-1fb3-5b51-a88b-0b12919ec88a")
+		)
+		(pin "19"
+			(uuid "0322d6f3-405e-58a2-b099-89764a8f6e4b")
+		)
+		(pin "2"
+			(uuid "10abb29e-b046-5344-9a1a-1e290eebd403")
+		)
+		(pin "20"
+			(uuid "2541f9c9-3338-5d40-95dd-f1a9953b31a8")
+		)
+		(pin "3"
+			(uuid "a7ab7c9a-7158-53e8-b1a4-69cc39eb39f8")
+		)
+		(pin "4"
+			(uuid "84b8f742-d524-54a9-915c-63748df84694")
+		)
+		(pin "5"
+			(uuid "b86a75e6-7dcf-5abb-917d-ceee2035ac25")
+		)
+		(pin "6"
+			(uuid "d61b4de1-b72a-522c-9059-0976fb91089b")
+		)
+		(pin "7"
+			(uuid "d198bf37-27b4-59a2-a156-3cdecf530317")
+		)
+		(pin "8"
+			(uuid "d3017f7e-48a8-59aa-9e80-284eff84ee14")
+		)
+		(pin "9"
+			(uuid "3fb7276a-15cb-51dc-b348-12d4ba8d8137")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 307.34 148.59 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "16e3abba-aac3-53e0-b76e-54ec5aca4a82")
+		(property "Reference" "C1"
+			(at 304.038 147.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 304.038 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:C_0603_1608Metric"
+			(at 307.34 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 307.34 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "U_SWL decoupling"
+			(at 307.34 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 307.34 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 307.34 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 307.34 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0ee03d1c-1a38-55b9-9e6a-500b8302fcf9")
+		)
+		(pin "2"
+			(uuid "54d26458-955d-5c2e-8131-cde3b4ea8132")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "FujiNet-PCjr:PCjr_IO_Channel")
+		(at 241.3 187.96 0)
+		(unit 2)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "8ba27d7c-fe87-55f9-89e8-0553c0924e94")
+		(property "Reference" "J1"
+			(at 233.68 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PCjr I/O channel"
+			(at 233.68 210.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:PCjr_IO_Channel_2x30_P2.54mm_PassThrough"
+			(at 241.3 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.minuszerodegrees.net/manuals/IBM/IBM_PCjr_Technical_Reference.pdf"
+			(at 241.3 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "PCjr I/O channel, 2 x 30 at 2.54 mm: AMP 532771-2 receptacle (B side, to the PCjr) + AMP 532773-2 shroud (F side, the next sidecar), pressed through; hand-fitted"
+			(at 241.3 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "532771-2"
+			(at 241.3 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "TE Connectivity"
+			(at 241.3 187.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A12"
+			(uuid "4b3ac493-6528-5abe-b653-387603c2b163")
+		)
+		(pin "A13"
+			(uuid "0c802323-8d89-5090-bc1c-1d81ef02f4d4")
+		)
+		(pin "A15"
+			(uuid "67317fa5-890f-5524-958b-bf3ab59d9730")
+		)
+		(pin "A16"
+			(uuid "63b4209a-5639-59f1-bc72-f22dfaf68d87")
+		)
+		(pin "B11"
+			(uuid "2ebe6199-7bca-5973-98d0-93e9a0742dfa")
+		)
+		(pin "B13"
+			(uuid "b75f0a83-7c05-5a1b-a8bc-0189595603a4")
+		)
+		(pin "B14"
+			(uuid "ec0b81c3-b384-50d7-a184-0b5631a32a2c")
+		)
+		(pin "B16"
+			(uuid "d476ceee-f5d5-5c0c-95bf-a7eaaa2716ff")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "J1")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "FujiNet-PCjr:SN74CB3T3245")
+		(at 325.12 190.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "11e0d739-c893-533a-ab17-a75cdc1b3801")
+		(property "Reference" "U3"
+			(at 314.96 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SN74CB3T3245"
+			(at 335.28 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:TSSOP-20_4.4x6.5mm_P0.65mm"
+			(at 325.12 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74cb3t3245.pdf"
+			(at 325.12 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "8-bit FET bus switch, 5 V-tolerant, output clamped to VCC, Ioff: A8, A9, A10, A11, A12, A13, A14, A15"
+			(at 325.12 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SN74CB3T3245PWR"
+			(at 325.12 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 325.12 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15298"
+			(at 325.12 190.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "66393e8f-03d2-589e-8c1c-9dce8dd56d04")
+		)
+		(pin "10"
+			(uuid "d83399cb-ab90-5bf0-b40a-9a6a2f94a767")
+		)
+		(pin "11"
+			(uuid "2ab2c221-ebc8-53f5-adbc-708e747d4316")
+		)
+		(pin "12"
+			(uuid "7feafdce-c9e1-5ba3-b75d-b6a331250195")
+		)
+		(pin "13"
+			(uuid "24acf727-1157-530d-8819-c0a7a1d0d7f5")
+		)
+		(pin "14"
+			(uuid "219eda0b-58a7-533d-920c-3fad9710e1ef")
+		)
+		(pin "15"
+			(uuid "d40e62c4-f780-5339-bfa5-237aab0f36bc")
+		)
+		(pin "16"
+			(uuid "27dc72e4-9354-5578-b0ac-1021e2d11e64")
+		)
+		(pin "17"
+			(uuid "c7576066-4315-5f50-8e2e-5bc83c5f699b")
+		)
+		(pin "18"
+			(uuid "b8739e92-7a64-5059-960f-6cd3aafca41c")
+		)
+		(pin "19"
+			(uuid "8b1c598a-b6da-5a6d-b81b-23cbbaf76e04")
+		)
+		(pin "2"
+			(uuid "efa1c611-7312-5e91-a79a-c9e6989bc36c")
+		)
+		(pin "20"
+			(uuid "51b9a659-b127-5327-8836-f1128f746817")
+		)
+		(pin "3"
+			(uuid "6c4dfb96-8058-557d-beb0-398683b75c7d")
+		)
+		(pin "4"
+			(uuid "5914aa02-17ab-5f77-9b7b-61fe6f7f2b5a")
+		)
+		(pin "5"
+			(uuid "df1b8c69-c5d6-5e9c-b96b-6b9dbd302baa")
+		)
+		(pin "6"
+			(uuid "8e640e52-aab3-57d3-adc7-d32a8e68f54f")
+		)
+		(pin "7"
+			(uuid "115f17b5-3572-5616-88a1-f6cba9a83174")
+		)
+		(pin "8"
+			(uuid "ee0df258-4d67-587c-aff9-53fc62e7a327")
+		)
+		(pin "9"
+			(uuid "3149613c-dc38-544e-bd7e-a85629956694")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "U3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 307.34 229.87 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ce63cc69-52dd-5b3f-aa1d-81be60aeeffb")
+		(property "Reference" "C2"
+			(at 304.038 228.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 304.038 231.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:C_0603_1608Metric"
+			(at 307.34 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 307.34 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "U_SWM decoupling"
+			(at 307.34 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 307.34 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 307.34 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 307.34 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "09d4ddc4-621d-5d9c-92be-af70014d5320")
+		)
+		(pin "2"
+			(uuid "e9262e3d-01da-597a-b006-2eb010fbcaf7")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "FujiNet-PCjr:PCjr_IO_Channel")
+		(at 241.3 269.24 0)
+		(unit 3)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "cf6ec090-ef11-5739-a026-054d3442b332")
+		(property "Reference" "J1"
+			(at 233.68 247.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PCjr I/O channel"
+			(at 233.68 292.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:PCjr_IO_Channel_2x30_P2.54mm_PassThrough"
+			(at 241.3 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.minuszerodegrees.net/manuals/IBM/IBM_PCjr_Technical_Reference.pdf"
+			(at 241.3 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "PCjr I/O channel, 2 x 30 at 2.54 mm: AMP 532771-2 receptacle (B side, to the PCjr) + AMP 532773-2 shroud (F side, the next sidecar), pressed through; hand-fitted"
+			(at 241.3 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "532771-2"
+			(at 241.3 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "TE Connectivity"
+			(at 241.3 269.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A1"
+			(uuid "279db93e-a348-5c50-a3b7-b715dc4156cb")
+		)
+		(pin "A17"
+			(uuid "03ddc0f8-1266-53ba-8f18-fd0b5b3e99d0")
+		)
+		(pin "A19"
+			(uuid "656ec439-1c28-51b5-a5f8-1e977128d6a1")
+		)
+		(pin "A3"
+			(uuid "b32c1b45-bd1e-5905-a8ad-98ab68fceb0d")
+		)
+		(pin "B1"
+			(uuid "fe805139-00ac-5ae8-b0d8-51f2bb1b14d1")
+		)
+		(pin "B18"
+			(uuid "63373119-bc21-5798-b164-5c36c5b25555")
+		)
+		(pin "B19"
+			(uuid "640b2d6e-dc45-5026-b9b0-b83021e1c516")
+		)
+		(pin "B2"
+			(uuid "5ec3fa1d-d768-5151-87a5-632bf8f54f85")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "J1")
+					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "FujiNet-PCjr:SN74CB3T3245")
+		(at 325.12 271.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "28e9ae00-a303-57ec-becd-73bc2927dade")
+		(property "Reference" "U4"
+			(at 314.96 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SN74CB3T3245"
+			(at 335.28 245.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:TSSOP-20_4.4x6.5mm_P0.65mm"
+			(at 325.12 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74cb3t3245.pdf"
+			(at 325.12 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "8-bit FET bus switch, 5 V-tolerant, output clamped to VCC, Ioff: A16, A17, A18, A19, D0, D1, D2, D3"
+			(at 325.12 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SN74CB3T3245PWR"
+			(at 325.12 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 325.12 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15298"
+			(at 325.12 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b710cf42-a1df-59c5-88e1-7d44c1e715d6")
+		)
+		(pin "10"
+			(uuid "f465a43c-0a1c-508c-82c1-ce6c80f51646")
+		)
+		(pin "11"
+			(uuid "328ef4d3-99c6-5219-95b7-120e6333eeba")
+		)
+		(pin "12"
+			(uuid "86bdf2d5-6fa1-55f2-9346-d72a045caca0")
+		)
+		(pin "13"
+			(uuid "849643af-4889-52d3-8003-f03ed2212d0d")
+		)
+		(pin "14"
+			(uuid "bc11ae39-2677-5f2f-8095-18cd40e9cd23")
+		)
+		(pin "15"
+			(uuid "000763f9-c5fa-50d7-84a6-e33b88597d7d")
+		)
+		(pin "16"
+			(uuid "6d2f36ef-b653-5833-98e8-4e17995169b2")
+		)
+		(pin "17"
+			(uuid "3b1590ab-3ee9-510c-ba0e-9d4094f72f41")
+		)
+		(pin "18"
+			(uuid "639a404a-1ae1-5894-916f-3561b849df09")
+		)
+		(pin "19"
+			(uuid "3aa8d435-5a1c-5edb-9651-9f10be3b2c95")
+		)
+		(pin "2"
+			(uuid "0f7c043c-fb7c-5737-8a96-417c785b1104")
+		)
+		(pin "20"
+			(uuid "ab92bcd5-0e49-5385-b08b-e6e043be7b94")
+		)
+		(pin "3"
+			(uuid "851160ba-4efe-51dd-8cf3-b60b37e5ffa0")
+		)
+		(pin "4"
+			(uuid "ef371c7c-2ce6-5209-a1dc-27eddc6d49d8")
+		)
+		(pin "5"
+			(uuid "592af66b-ee64-53c5-954a-59ed640677e7")
+		)
+		(pin "6"
+			(uuid "f535cffb-40ff-55c6-a435-f49a1eefe6a6")
+		)
+		(pin "7"
+			(uuid "cc31820e-85fe-5b37-be36-f02a31727e40")
+		)
+		(pin "8"
+			(uuid "066e48fe-8ad7-5032-9f78-89c2822d0e94")
+		)
+		(pin "9"
+			(uuid "4199cc73-a842-5da9-afc8-cf4e7cd71de5")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "U4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 307.34 311.15 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d2265631-7183-5fe2-8fd4-1e7268520011")
+		(property "Reference" "C3"
+			(at 304.038 309.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 304.038 312.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:C_0603_1608Metric"
+			(at 307.34 311.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 307.34 311.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "U_SWH decoupling"
+			(at 307.34 311.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 307.34 311.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 307.34 311.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 307.34 311.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2e1b9ef2-62f6-5cea-8b34-778550f8bd10")
+		)
+		(pin "2"
+			(uuid "7ff35497-b00d-57a5-b3e7-cee15f93afa9")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "FujiNet-PCjr:PCjr_IO_Channel")
+		(at 241.3 350.52 0)
+		(unit 4)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "c8e61b76-689a-5d26-ba01-fb1ec29395a5")
+		(property "Reference" "J1"
+			(at 233.68 328.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PCjr I/O channel"
+			(at 233.68 373.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:PCjr_IO_Channel_2x30_P2.54mm_PassThrough"
+			(at 241.3 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.minuszerodegrees.net/manuals/IBM/IBM_PCjr_Technical_Reference.pdf"
+			(at 241.3 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "PCjr I/O channel, 2 x 30 at 2.54 mm: AMP 532771-2 receptacle (B side, to the PCjr) + AMP 532773-2 shroud (F side, the next sidecar), pressed through; hand-fitted"
+			(at 241.3 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "532771-2"
+			(at 241.3 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "TE Connectivity"
+			(at 241.3 350.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A20"
+			(uuid "6cd984f9-74e7-55f1-bd87-4a518b9d4223")
+		)
+		(pin "A21"
+			(uuid "a7b3bc91-6732-5d09-9786-121e42a5bfc4")
+		)
+		(pin "A4"
+			(uuid "cae7c98c-07ce-561d-a042-90b207e01a69")
+		)
+		(pin "A5"
+			(uuid "e0a2e800-bb48-56b1-8c10-f9006adb91ff")
+		)
+		(pin "B21"
+			(uuid "aa29db2a-9b7d-511c-803a-c5eea67e9c04")
+		)
+		(pin "B22"
+			(uuid "135f69e8-3949-5135-a744-fe670bbdc3fa")
+		)
+		(pin "B3"
+			(uuid "33b3d3df-227a-532e-96a0-2fa96fc9e17b")
+		)
+		(pin "B5"
+			(uuid "829ba1f8-c142-588c-bc8c-27dcea1733c6")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "J1")
+					(unit 4)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "FujiNet-PCjr:SN74CB3T3245")
+		(at 325.12 353.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "25e0d61f-ed3d-5ecf-9e2d-bd1194e9808a")
+		(property "Reference" "U5"
+			(at 314.96 326.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SN74CB3T3245"
+			(at 335.28 326.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:TSSOP-20_4.4x6.5mm_P0.65mm"
+			(at 325.12 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74cb3t3245.pdf"
+			(at 325.12 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "8-bit FET bus switch, 5 V-tolerant, output clamped to VCC, Ioff: D4, D5, D6, D7, MEMR_N, MEMW_N, IOR_N, IOW_N"
+			(at 325.12 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SN74CB3T3245PWR"
+			(at 325.12 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 325.12 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15298"
+			(at 325.12 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f799b0b5-55ea-5825-99b2-f5fd8a84ff59")
+		)
+		(pin "10"
+			(uuid "1989957a-67d2-516d-8498-c18646f079df")
+		)
+		(pin "11"
+			(uuid "513cc888-f338-5ef5-9122-4cf5673cda9a")
+		)
+		(pin "12"
+			(uuid "ec0d660c-ddd7-50a6-a080-4ca2c5803604")
+		)
+		(pin "13"
+			(uuid "40f42c27-fd1b-5ced-895d-068d99f3f532")
+		)
+		(pin "14"
+			(uuid "0fd965df-9b9f-58bb-9fbd-6165a021f311")
+		)
+		(pin "15"
+			(uuid "3c5d82cf-2879-5439-b050-77a75dccf0a9")
+		)
+		(pin "16"
+			(uuid "1ac8fde7-e310-5221-a755-423ce48270d3")
+		)
+		(pin "17"
+			(uuid "d580a2cc-b2ed-5e2e-a0de-b1cc016161d0")
+		)
+		(pin "18"
+			(uuid "a9a53d40-ca9c-53f4-8ae1-fc349b9bfbf0")
+		)
+		(pin "19"
+			(uuid "ee407ca0-4b10-5e2b-b9c7-7f56a71ff2c0")
+		)
+		(pin "2"
+			(uuid "d8157ee6-4718-5ced-ba0a-8efdaa888074")
+		)
+		(pin "20"
+			(uuid "e6f6818e-d7d9-5480-973a-a91120a6df06")
+		)
+		(pin "3"
+			(uuid "3a638eba-000f-5460-9e77-f88172db3e9e")
+		)
+		(pin "4"
+			(uuid "d755a498-d094-57c6-a113-c069ed4398fa")
+		)
+		(pin "5"
+			(uuid "023ad0bd-4261-55ec-8f46-2e28109cf6ac")
+		)
+		(pin "6"
+			(uuid "2aac60f0-216a-5c68-bb4f-5230b5da76c7")
+		)
+		(pin "7"
+			(uuid "c650d1cb-9380-5439-8e5f-dbef387bc1e1")
+		)
+		(pin "8"
+			(uuid "631ead00-574c-55a1-a0e2-855c8d368413")
+		)
+		(pin "9"
+			(uuid "06aa9058-b7da-5fe2-b31d-af1680b2e211")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "U5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 349.25 355.6 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "84b2f705-db4c-505f-81a8-9a9e3c371650")
+		(property "Reference" "RN1"
+			(at 367.03 355.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4x100k"
+			(at 374.65 355.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:R_Array_Convex_4x0603"
+			(at 349.25 355.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.25 355.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "strobe pull-ups (card out of a slot)"
+			(at 349.25 355.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "4D03WGJ0104T5E"
+			(at 349.25 355.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 349.25 355.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1996"
+			(at 349.25 355.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4783aca0-2b29-542e-8704-57dd44cf9279")
+		)
+		(pin "8"
+			(uuid "f91369c5-a8e1-5631-9463-ee370e96cb45")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "RN1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 349.25 360.68 270)
+		(unit 2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9531ac13-2a82-5c47-82f6-1aa338f8e27e")
+		(property "Reference" "RN1"
+			(at 349.25 355.346 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "4x100k"
+			(at 349.25 357.886 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:R_Array_Convex_4x0603"
+			(at 349.25 360.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.25 360.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "strobe pull-ups (card out of a slot)"
+			(at 349.25 360.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "4D03WGJ0104T5E"
+			(at 349.25 360.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 349.25 360.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1996"
+			(at 349.25 360.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "77c60339-8e1b-583c-8487-729bd0c8b789")
+		)
+		(pin "7"
+			(uuid "9b0f0470-aaad-508a-a37a-b23e29479426")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "RN1")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 349.25 365.76 270)
+		(unit 3)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2c1df496-b799-5d69-8993-110979b14583")
+		(property "Reference" "RN1"
+			(at 349.25 360.426 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "4x100k"
+			(at 349.25 362.966 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:R_Array_Convex_4x0603"
+			(at 349.25 365.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.25 365.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "strobe pull-ups (card out of a slot)"
+			(at 349.25 365.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "4D03WGJ0104T5E"
+			(at 349.25 365.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 349.25 365.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1996"
+			(at 349.25 365.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "3"
+			(uuid "a434272a-7946-5d50-b4fd-f094a2e4b848")
+		)
+		(pin "6"
+			(uuid "7ad102c2-ad00-5705-b1ca-a59cca21aeed")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "RN1")
+					(unit 3)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Pack04_Split")
+		(at 349.25 370.84 270)
+		(unit 4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "62a41af0-93e1-5edd-b164-96b0aec85ff1")
+		(property "Reference" "RN1"
+			(at 349.25 365.506 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "4x100k"
+			(at 349.25 368.046 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:R_Array_Convex_4x0603"
+			(at 349.25 370.84 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 349.25 370.84 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "strobe pull-ups (card out of a slot)"
+			(at 349.25 370.84 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "4D03WGJ0104T5E"
+			(at 349.25 370.84 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "UNI-ROYAL"
+			(at 349.25 370.84 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1996"
+			(at 349.25 370.84 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "4"
+			(uuid "4cc0af90-2133-50a3-bc08-adfd44583c48")
+		)
+		(pin "5"
+			(uuid "c7f2cad2-1557-5afc-90de-c4e1dcf4c4a6")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "RN1")
+					(unit 4)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 307.34 392.43 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "544d845d-3ba7-5233-8733-4faa80d6338b")
+		(property "Reference" "C4"
+			(at 304.038 391.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 304.038 393.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:C_0603_1608Metric"
+			(at 307.34 392.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 307.34 392.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "U_SWD decoupling"
+			(at 307.34 392.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 307.34 392.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 307.34 392.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 307.34 392.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d97ddfa4-a804-5030-999f-35aababb9720")
+		)
+		(pin "2"
+			(uuid "38eb707e-c7f6-596e-ae6f-0849d8fb2b31")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "FujiNet-PCjr:PCjr_IO_Channel")
+		(at 241.3 426.72 0)
+		(unit 5)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "cbc7b6ca-3384-5542-901b-7f49a3976cf5")
+		(property "Reference" "J1"
+			(at 233.68 410.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PCjr I/O channel"
+			(at 233.68 444.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:PCjr_IO_Channel_2x30_P2.54mm_PassThrough"
+			(at 241.3 426.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.minuszerodegrees.net/manuals/IBM/IBM_PCjr_Technical_Reference.pdf"
+			(at 241.3 426.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "PCjr I/O channel, 2 x 30 at 2.54 mm: AMP 532771-2 receptacle (B side, to the PCjr) + AMP 532773-2 shroud (F side, the next sidecar), pressed through; hand-fitted"
+			(at 241.3 426.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "532771-2"
+			(at 241.3 426.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "TE Connectivity"
+			(at 241.3 426.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A25"
+			(uuid "37e0b636-95fa-507c-8a05-2c4e280986a3")
+		)
+		(pin "A29"
+			(uuid "a7c7553c-79aa-5220-898b-ea0145f59c70")
+		)
+		(pin "B23"
+			(uuid "b02808af-657b-587e-bbf6-ad5a8d351910")
+		)
+		(pin "B26"
+			(uuid "a035acf1-1257-51e7-9802-e2d5f52efc33")
+		)
+		(pin "B27"
+			(uuid "25984006-0aad-513f-8d2f-d5b53e75f48d")
+		)
+		(pin "B29"
+			(uuid "14715c11-31a6-5803-a9d3-8a0df2d6773f")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "J1")
+					(unit 5)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "FujiNet-PCjr:SN74CB3T3245")
+		(at 325.12 434.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "edec5735-b38b-58be-b15a-b949c5e46936")
+		(property "Reference" "U6"
+			(at 314.96 407.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SN74CB3T3245"
+			(at 335.28 407.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:TSSOP-20_4.4x6.5mm_P0.65mm"
+			(at 325.12 434.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74cb3t3245.pdf"
+			(at 325.12 434.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "8-bit FET bus switch, 5 V-tolerant, output clamped to VCC, Ioff: SLCTD, ALE, RESET, RDY, IRQ"
+			(at 325.12 434.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SN74CB3T3245PWR"
+			(at 325.12 434.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Texas Instruments"
+			(at 325.12 434.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C15298"
+			(at 325.12 434.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "4ef84c16-b7bd-5d0a-8701-bb1ce013644e")
+		)
+		(pin "10"
+			(uuid "784dd85a-b48d-5b20-8292-4f99fd064c52")
+		)
+		(pin "11"
+			(uuid "aaa82208-e254-56c7-b75c-ea119d89769e")
+		)
+		(pin "12"
+			(uuid "3eaf6f65-5e25-54f7-a2bd-ecb0c74e7f0a")
+		)
+		(pin "13"
+			(uuid "d04cc52c-cc71-5cea-a04b-82c437bc34c0")
+		)
+		(pin "14"
+			(uuid "8bff63c7-d1d1-5d4b-b4ab-c346163109ef")
+		)
+		(pin "15"
+			(uuid "4abcc9fb-4952-5fd5-8662-769cb8df22b4")
+		)
+		(pin "16"
+			(uuid "115dbfdb-97b2-52ab-ad32-49bccdd2f962")
+		)
+		(pin "17"
+			(uuid "efea292e-3c2a-58f4-882e-3259f90b67d0")
+		)
+		(pin "18"
+			(uuid "41b3959a-d12b-51d3-afab-9f2de11018c1")
+		)
+		(pin "19"
+			(uuid "c5dd8a92-01ef-572e-9b86-ba4bce99b390")
+		)
+		(pin "2"
+			(uuid "baa89692-356b-50c6-9f7d-5d2d9f945edb")
+		)
+		(pin "20"
+			(uuid "ba9b3a5f-7818-5bea-bdeb-419084fa64ce")
+		)
+		(pin "3"
+			(uuid "78a10037-1993-5618-a592-dd0a1b7c2c5e")
+		)
+		(pin "4"
+			(uuid "7d03f9c2-d560-53a1-be8e-d075ac15b22c")
+		)
+		(pin "5"
+			(uuid "bf61deb2-e99d-51a1-aedf-5503f16cb511")
+		)
+		(pin "6"
+			(uuid "3ab96fde-8400-5c93-9dbd-818be75d9a52")
+		)
+		(pin "7"
+			(uuid "1669e800-36e5-5b65-9208-43a45587a1f4")
+		)
+		(pin "8"
+			(uuid "2b02a329-1656-5ec8-97aa-ea547d038628")
+		)
+		(pin "9"
+			(uuid "8b6af43f-865e-5a4e-8e08-cd0bd5ccd808")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 281.94 429.26 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "d16a381f-1fd3-5422-97b4-5f2a31686a76")
+		(property "Reference" "JP1"
+			(at 281.305 426.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "RDY"
+			(at 282.575 426.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+			(at 281.94 429.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 429.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "READY hook (GP36, open as shipped)"
+			(at 281.94 429.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3c97ccff-4729-59a2-8823-1fe75faaa9ba")
+		)
+		(pin "2"
+			(uuid "2bcdd4c5-12a7-5e8f-ae98-589bf2e5f397")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "JP1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 281.94 434.34 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "2c999cf9-85e5-5155-8d64-3e69857a4478")
+		(property "Reference" "JP2"
+			(at 281.305 431.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "IRQ2"
+			(at 282.575 431.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+			(at 281.94 434.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 434.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "IRQ hook (GP38) to IRQ2, open as shipped"
+			(at 281.94 434.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "36dd9c30-a926-549a-8638-1dcc4a07dd8d")
+		)
+		(pin "2"
+			(uuid "54183861-d8d8-5007-9d21-c2a6079f86f8")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "JP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_2_Open")
+		(at 281.94 439.42 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "80cef0c5-c249-5ef1-885e-5ed29fe35bbc")
+		(property "Reference" "JP3"
+			(at 281.305 436.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "IRQ7"
+			(at 282.575 436.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
+			(at 281.94 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 281.94 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "IRQ hook (GP38) to IRQ7, open as shipped"
+			(at 281.94 439.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7e4e0ece-c34c-5d2a-be95-8c7de367b60d")
+		)
+		(pin "2"
+			(uuid "7ccdfab7-0612-511d-94f2-8895e8ef0a60")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "JP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 307.34 473.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a164bdeb-1908-5486-91b9-60865c757e7b")
+		(property "Reference" "C5"
+			(at 304.038 472.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100nF"
+			(at 304.038 474.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:C_0603_1608Metric"
+			(at 307.34 473.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 307.34 473.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "U_SWC decoupling"
+			(at 307.34 473.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CC0603KRX7R9BB104"
+			(at 307.34 473.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 307.34 473.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 307.34 473.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2221631e-9d6e-565d-a55b-0ad81a6493ff")
+		)
+		(pin "2"
+			(uuid "8187e069-686a-5f50-91c4-2298cc38ffe6")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "FujiNet-PCjr:PCjr_IO_Channel")
+		(at 543.56 256.54 0)
+		(unit 6)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "2741273e-7e7e-50ef-9a4e-2d299de2f0d4")
+		(property "Reference" "J1"
+			(at 480.06 252.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "PCjr I/O channel"
+			(at 480.06 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:PCjr_IO_Channel_2x30_P2.54mm_PassThrough"
+			(at 543.56 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.minuszerodegrees.net/manuals/IBM/IBM_PCjr_Technical_Reference.pdf"
+			(at 543.56 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "PCjr I/O channel, 2 x 30 at 2.54 mm: AMP 532771-2 receptacle (B side, to the PCjr) + AMP 532773-2 shroud (F side, the next sidecar), pressed through; hand-fitted"
+			(at 543.56 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "532771-2"
+			(at 543.56 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "TE Connectivity"
+			(at 543.56 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "A10"
+			(uuid "bc18c8ab-3fea-597f-82a6-1691898c961f")
+		)
+		(pin "A14"
+			(uuid "8daa79ff-87a6-5e0a-b578-747a933bef00")
+		)
+		(pin "A18"
+			(uuid "803bf9e7-aace-5c1e-944e-b5a6e71be1bf")
+		)
+		(pin "A2"
+			(uuid "9900aa2d-321d-5a54-afa5-84dd30210742")
+		)
+		(pin "A22"
+			(uuid "c90fb58d-fde7-5ca7-b648-c0b3b230c15c")
+		)
+		(pin "A23"
+			(uuid "68fb0a9f-b594-581d-9e01-1f835b73d5f0")
+		)
+		(pin "A24"
+			(uuid "3dadf2b5-e7ca-524c-9623-7bcc733e652a")
+		)
+		(pin "A26"
+			(uuid "d70ddef0-e0d0-568f-adc9-0e28a418354c")
+		)
+		(pin "A27"
+			(uuid "e8956b4a-9eb2-5667-8e61-b1e85cbca1c1")
+		)
+		(pin "A28"
+			(uuid "bf4ac804-4f9e-5a2b-ba8a-c4055c059565")
+		)
+		(pin "A30"
+			(uuid "c584e50b-5a33-5393-b74d-766b5bba98d1")
+		)
+		(pin "A6"
+			(uuid "f7e2c955-e595-5b70-93b8-db9a950ae022")
+		)
+		(pin "B12"
+			(uuid "3ca16538-6dd6-51f1-a5fe-37ddc030400d")
+		)
+		(pin "B15"
+			(uuid "4524cdba-ad8b-5d0a-89ab-2981d857710d")
+		)
+		(pin "B17"
+			(uuid "89ab01c9-dbb8-5697-b0b9-a96fc779b5b2")
+		)
+		(pin "B20"
+			(uuid "7ef64dbd-f867-56c6-8393-26a0c1951dd5")
+		)
+		(pin "B24"
+			(uuid "bb8cda8e-262d-506b-ae25-0b746b5fc715")
+		)
+		(pin "B25"
+			(uuid "0167b565-5db1-5f90-bd08-5e39e28d8a30")
+		)
+		(pin "B28"
+			(uuid "5e07e97f-7b54-5858-b7f2-145558b823c1")
+		)
+		(pin "B30"
+			(uuid "79ed0d79-5f94-5787-9e9b-3130000d365d")
+		)
+		(pin "B4"
+			(uuid "14b3d85b-1f78-5e3f-ad0e-e0009f48b344")
+		)
+		(pin "B8"
+			(uuid "e18dc53b-8d19-5251-beb2-a3890dc10dd7")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "J1")
+					(unit 6)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 492.76 359.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "555759b7-38b6-5dd1-9752-8e72fd9c0ce7")
+		(property "Reference" "C6"
+			(at 496.062 358.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF"
+			(at 496.062 360.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "FujiNet-PCjr:C_0603_1608Metric"
+			(at 492.76 359.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 492.76 359.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "bus-switch bulk (+3V3_RP)"
+			(at 492.76 359.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CL10A106KP8NNNC"
+			(at 492.76 359.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 492.76 359.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C19702"
+			(at 492.76 359.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "639b1abf-a8a7-5330-9388-8cf89155ffa3")
+		)
+		(pin "2"
+			(uuid "45444387-39c8-5b47-b969-6f0a8519c884")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "C6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 327.66 137.16 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "b4741302-2f0d-50f6-beb5-0eef353b996e")
+		(property "Reference" "#PWR001"
+			(at 327.66 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 327.66 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 327.66 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 327.66 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 327.66 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "30061792-b3e9-5ebb-ba71-cd8df0a4732b")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR001")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 322.58 137.16 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "97f10393-2b6e-5c6d-9396-e2be79b6efe9")
+		(property "Reference" "#PWR002"
+			(at 322.58 143.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 322.58 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 322.58 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 322.58 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "32ef2786-3a75-56b8-9bee-eb59181b4701")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR002")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 312.42 139.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "18d1f82c-0c19-55e9-b2aa-af81941a0575")
+		(property "Reference" "#PWR003"
+			(at 312.42 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3_RP"
+			(at 312.42 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 312.42 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 312.42 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 312.42 139.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ad5ad482-dbbf-51d1-a9c9-4243ae6c406f")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR003")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 307.34 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "9384e594-72ba-5811-890d-aa2fe7ea7568")
+		(property "Reference" "#PWR004"
+			(at 307.34 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 307.34 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 307.34 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 307.34 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 307.34 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d6a41813-b84e-51c8-b0f2-a3778f9a0db4")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR004")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 327.66 218.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "7de8e330-26d5-5b50-aa45-71fdb53c2208")
+		(property "Reference" "#PWR005"
+			(at 327.66 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 327.66 222.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 327.66 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 327.66 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 327.66 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "00331e8b-14e3-559e-bc9b-c50cdbd38760")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR005")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 322.58 218.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "ca22c1ad-72cf-5d60-92a3-e34b8acb2627")
+		(property "Reference" "#PWR006"
+			(at 322.58 224.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 322.58 222.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 322.58 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 322.58 218.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bdeb9307-0c7b-57c9-b138-3342fa7a8ec1")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR006")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 312.42 220.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "3e77da4e-aa3b-5b81-a240-d5da584a4559")
+		(property "Reference" "#PWR007"
+			(at 312.42 214.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3_RP"
+			(at 312.42 217.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 312.42 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 312.42 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 312.42 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "28467bc5-2fee-5eb1-992f-5cc7fe221f33")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR007")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 307.34 233.68 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "b2c40727-27f3-5394-afdd-969d4bbaff83")
+		(property "Reference" "#PWR008"
+			(at 307.34 240.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 307.34 237.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 307.34 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 307.34 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 307.34 233.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1d848ddb-57d1-5063-9e09-e3d8cdbfa8cb")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR008")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 327.66 299.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "caaa8d78-6a2c-59d1-8587-b731ee5b2eee")
+		(property "Reference" "#PWR009"
+			(at 327.66 306.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 327.66 303.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 327.66 299.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 327.66 299.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 327.66 299.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "390f93e9-126c-57a6-bcd9-6c0c6b48f285")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR009")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 322.58 299.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "40d990ee-d82c-5712-b3ee-8140e73fe691")
+		(property "Reference" "#PWR010"
+			(at 322.58 306.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 322.58 303.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 322.58 299.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 299.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 322.58 299.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "033e4fe8-81ad-55c6-9d32-fbb143c7e8fa")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 312.42 302.26 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "fc77a9b3-5ec5-5e0c-9d1f-32124e9feafe")
+		(property "Reference" "#PWR011"
+			(at 312.42 295.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3_RP"
+			(at 312.42 298.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 312.42 302.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 312.42 302.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 312.42 302.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "93df78c4-d066-5266-bb1a-568ab8d8071e")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR011")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 307.34 314.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "d3c0f693-b10b-52c2-9703-01714b39b882")
+		(property "Reference" "#PWR012"
+			(at 307.34 321.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 307.34 318.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 307.34 314.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 307.34 314.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 307.34 314.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2fdade44-4f77-5f7b-94fd-33f5b90ac8e8")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR012")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 353.06 355.6 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "47e76f9a-fbf7-57a0-9354-c97e4414f8cc")
+		(property "Reference" "#PWR013"
+			(at 353.06 349.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3_RP"
+			(at 360.3605 355.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 353.06 355.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 353.06 355.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 353.06 355.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "545dd601-791e-5803-a8aa-c4d429bf5783")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR013")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 353.06 360.68 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "99e83d09-e007-5dfb-96dc-e578f755738c")
+		(property "Reference" "#PWR014"
+			(at 353.06 354.33 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3_RP"
+			(at 360.3605 360.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 353.06 360.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 353.06 360.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 353.06 360.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b8e06306-6eb5-5ed3-ab24-bd93fc4900e8")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 353.06 365.76 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "566e0b1a-a6c1-5057-bcaf-506f6b23302c")
+		(property "Reference" "#PWR015"
+			(at 353.06 359.41 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3_RP"
+			(at 360.3605 365.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 353.06 365.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 353.06 365.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 353.06 365.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bbe65e2f-5683-5fc0-842b-66130a4b0a83")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR015")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 353.06 370.84 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "c0733702-3a9b-596a-b901-e1f7829ff113")
+		(property "Reference" "#PWR016"
+			(at 353.06 364.49 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3_RP"
+			(at 360.3605 370.84 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 353.06 370.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 353.06 370.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 353.06 370.84 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "a3bf9d07-90c0-53a1-a756-30f77b30341b")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR016")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 327.66 381 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "57279be4-6f7c-5899-8e02-f193675656ff")
+		(property "Reference" "#PWR017"
+			(at 327.66 387.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 327.66 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 327.66 381 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 327.66 381 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 327.66 381 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fa184e30-6009-506d-a7af-7d72ede2b5df")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR017")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 322.58 381 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "a8fc0846-8fc0-5f74-a9ce-c650aefed3b0")
+		(property "Reference" "#PWR018"
+			(at 322.58 387.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 322.58 384.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 322.58 381 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 381 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 322.58 381 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7a3423d6-b78b-5c3e-9047-0e7b90c84dd1")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR018")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 312.42 383.54 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "d468e333-e5c4-51e2-9f7c-34473b278c77")
+		(property "Reference" "#PWR019"
+			(at 312.42 377.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3_RP"
+			(at 312.42 379.73 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 312.42 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 312.42 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 312.42 383.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e45cf852-5e4a-599a-90cd-a8b5e1948ee9")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR019")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 307.34 396.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "2fbbf744-84b3-525d-adc4-d3d4394b7d44")
+		(property "Reference" "#PWR020"
+			(at 307.34 402.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 307.34 400.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 307.34 396.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 307.34 396.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 307.34 396.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "188bbbf2-1b88-557f-a786-e93dffaf3e30")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR020")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 327.66 462.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "feb15b5c-08b1-5c07-bfc2-c9a3c03bda4d")
+		(property "Reference" "#PWR021"
+			(at 327.66 468.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 327.66 466.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 327.66 462.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 327.66 462.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 327.66 462.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8f7a2675-f47b-5b08-b10a-12cb17b2c4c2")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR021")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 322.58 462.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "ecb8d6ff-8208-5557-9d44-e03d016e7fb4")
+		(property "Reference" "#PWR022"
+			(at 322.58 468.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 322.58 466.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 322.58 462.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 322.58 462.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 322.58 462.28 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "90bf9d24-cb4f-5cb4-9c4d-d4693d476686")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR022")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 312.42 464.82 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "b9fa0741-1184-5496-99e7-3539865e097f")
+		(property "Reference" "#PWR023"
+			(at 312.42 458.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3_RP"
+			(at 312.42 461.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 312.42 464.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 312.42 464.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 312.42 464.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3ebb3a70-9fef-5dfc-a3ed-a2ce311d3ffc")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR023")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 307.34 477.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "cc4a4399-0bfe-51fe-ac8b-807bbd1e76d0")
+		(property "Reference" "#PWR024"
+			(at 307.34 483.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 307.34 481.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 307.34 477.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 307.34 477.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 307.34 477.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "52cdb370-9475-5b86-b039-d0bd74598cfd")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR024")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 485.14 261.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "498fe4c3-89fd-52a0-93de-3777907bb018")
+		(property "Reference" "#PWR025"
+			(at 485.14 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 485.14 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 485.14 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 485.14 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 485.14 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e78ece05-93bb-571e-82a7-ccbb8f3c358f")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR025")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 490.22 261.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "37831a00-7211-5008-8416-e35654d8bbfb")
+		(property "Reference" "#PWR026"
+			(at 490.22 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 490.22 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 490.22 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 490.22 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 490.22 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f6e3678e-ee75-52f8-a7a7-ed862b6c5bd5")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 495.3 261.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "a067a506-0bc9-50b6-9f2b-47e92c0fe36e")
+		(property "Reference" "#PWR027"
+			(at 495.3 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 495.3 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 495.3 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 495.3 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 495.3 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f86fd6db-0fb3-541e-b085-8216101dfaba")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR027")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 500.38 261.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "1569079e-3c5e-57f2-aaa3-bba21902b4eb")
+		(property "Reference" "#PWR028"
+			(at 500.38 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 500.38 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 500.38 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 500.38 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 500.38 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ff77486e-7430-5f0c-92fc-a208d312eccd")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR028")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 505.46 261.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "d439d959-1da8-51dc-a9cf-3b7a15791155")
+		(property "Reference" "#PWR029"
+			(at 505.46 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 505.46 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 505.46 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 505.46 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 505.46 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fa746303-46f8-57fd-8895-fda96116b03d")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR029")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 510.54 261.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "da52f7de-d22c-5180-8bd7-4f9652bd8773")
+		(property "Reference" "#PWR030"
+			(at 510.54 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 510.54 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 510.54 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 510.54 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 510.54 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2441de3d-3b93-5e97-a767-3b1acdb5e0db")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR030")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 515.62 261.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "75e89544-6b9e-51db-a188-ec3cf2c551c1")
+		(property "Reference" "#PWR031"
+			(at 515.62 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 515.62 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 515.62 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 515.62 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 515.62 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d87710c0-2ff1-5006-85fc-9a0333eb17d9")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR031")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 520.7 261.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "b9a24ffe-69e6-5ff9-8770-c59b35bb83c8")
+		(property "Reference" "#PWR032"
+			(at 520.7 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 520.7 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 520.7 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 520.7 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 520.7 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0a48e837-2944-5c0e-873b-e4eaf98e0350")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 525.78 261.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "bb8ab1f9-d7b9-5876-91c4-c9e0cd276f81")
+		(property "Reference" "#PWR033"
+			(at 525.78 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 525.78 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 525.78 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 525.78 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 525.78 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ca66a9e2-3dbd-5c0f-a0c0-7dc3b4a97405")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR033")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 530.86 261.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "47aebb2a-ae4b-5a4b-b09d-15591d9bbee9")
+		(property "Reference" "#PWR034"
+			(at 530.86 267.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 530.86 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 530.86 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 530.86 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 530.86 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2008ff43-2780-5aca-8092-697362c7e9b1")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR034")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 538.48 261.62 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "c0aaba6c-7e8b-52fc-a8ab-5d19df67709e")
+		(property "Reference" "#PWR035"
+			(at 538.48 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PCJR_5V"
+			(at 538.48 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 538.48 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 538.48 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 538.48 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "99585638-295a-52f3-9fe3-54f21f29338e")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR035")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 548.64 261.62 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "a245b88a-fdf6-5128-bf9e-7d94410e76fd")
+		(property "Reference" "#PWR036"
+			(at 548.64 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PCJR_5V"
+			(at 548.64 265.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 548.64 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 548.64 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 548.64 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "444b9555-aa29-5ec0-a2d4-13e09cd2d6db")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR036")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 485.14 353.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "7e4c41e0-7d90-5338-92ea-c3ee8dabadd4")
+		(property "Reference" "#PWR037"
+			(at 485.14 346.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3_RP"
+			(at 485.14 349.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 485.14 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 485.14 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 485.14 353.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6589feed-c5ef-58ea-a2fd-96f13904576c")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR037")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 492.76 363.22 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "3d49e667-9fde-5b61-ba06-f5c5c708a6b3")
+		(property "Reference" "#PWR038"
+			(at 492.76 369.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 492.76 367.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 492.76 363.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 492.76 363.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 492.76 363.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bbe6d46f-73e5-5f4e-be8c-fb2ba03e8ef4")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/d5ab8282-99ca-5627-8f0c-7eda6c671933"
+					(reference "#PWR038")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 251.46 88.9)
+			(xy 312.42 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5367c5b5-8477-5e10-8fdc-95a5beb7e8dd")
+	)
+	(wire
+		(pts
+			(xy 251.46 93.98)
+			(xy 312.42 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7a45ae9-425a-58fe-b5df-784e87395806")
+	)
+	(wire
+		(pts
+			(xy 251.46 99.06)
+			(xy 312.42 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e194e14-9363-58e0-934c-afc255a2d4fe")
+	)
+	(wire
+		(pts
+			(xy 251.46 104.14)
+			(xy 312.42 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5fa2025-95c7-5ae4-8844-b5f7a23c45ac")
+	)
+	(wire
+		(pts
+			(xy 251.46 109.22)
+			(xy 312.42 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d64fa47a-7aa5-5a0f-862a-331387e4f71f")
+	)
+	(wire
+		(pts
+			(xy 251.46 114.3)
+			(xy 312.42 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1431d803-e2aa-5922-a1e3-181306c36fc7")
+	)
+	(wire
+		(pts
+			(xy 251.46 119.38)
+			(xy 312.42 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "367c9407-80be-5f76-b37f-698490e45fb1")
+	)
+	(wire
+		(pts
+			(xy 251.46 124.46)
+			(xy 312.42 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18401e7c-0430-5243-b19c-bab9e8a5f52c")
+	)
+	(wire
+		(pts
+			(xy 337.82 88.9)
+			(xy 411.48 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "debbd91a-5c7b-5d02-ba7a-3f3994fed2f7")
+	)
+	(wire
+		(pts
+			(xy 337.82 93.98)
+			(xy 411.48 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d98e3662-924e-5ecf-a966-21cbc112f36d")
+	)
+	(wire
+		(pts
+			(xy 337.82 99.06)
+			(xy 411.48 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1ba0d6c-dc0a-5755-a707-24a85e30c94d")
+	)
+	(wire
+		(pts
+			(xy 337.82 104.14)
+			(xy 411.48 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63659832-64f7-5f21-b859-60fe6b64681f")
+	)
+	(wire
+		(pts
+			(xy 337.82 109.22)
+			(xy 411.48 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d1c0bcc-1a1e-5c65-bc87-e7bf1c7a29ac")
+	)
+	(wire
+		(pts
+			(xy 337.82 114.3)
+			(xy 411.48 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9d20587-3562-587e-bcf9-d390cf047084")
+	)
+	(wire
+		(pts
+			(xy 337.82 119.38)
+			(xy 411.48 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eea10b47-ff61-5c0d-a629-fd30d84402b7")
+	)
+	(wire
+		(pts
+			(xy 337.82 124.46)
+			(xy 411.48 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94b834ab-c5f9-5f11-80b9-c83a4f858ad7")
+	)
+	(wire
+		(pts
+			(xy 317.5 137.16)
+			(xy 317.5 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8597a161-240f-554c-a988-45af4c6d7104")
+	)
+	(wire
+		(pts
+			(xy 317.5 142.24)
+			(xy 312.42 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e1fa40a3-8c8f-5e1b-8a32-82dc7da24884")
+	)
+	(wire
+		(pts
+			(xy 312.42 142.24)
+			(xy 307.34 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a32cd7f1-70ca-51b0-91c7-f4ae5ef0108d")
+	)
+	(wire
+		(pts
+			(xy 312.42 142.24)
+			(xy 312.42 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58001280-60f6-58cd-9ed8-4f67f010f79e")
+	)
+	(wire
+		(pts
+			(xy 307.34 142.24)
+			(xy 307.34 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d179f9f4-37c6-51c0-bd13-ab94dd1a8912")
+	)
+	(wire
+		(pts
+			(xy 251.46 170.18)
+			(xy 312.42 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c36e6501-969f-57df-b12d-2c43e612df6f")
+	)
+	(wire
+		(pts
+			(xy 251.46 175.26)
+			(xy 312.42 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6910b537-f5d5-55b3-a433-00444d42ab13")
+	)
+	(wire
+		(pts
+			(xy 251.46 180.34)
+			(xy 312.42 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9effc2a-bdb6-5ac0-9794-f7332bd11adf")
+	)
+	(wire
+		(pts
+			(xy 251.46 185.42)
+			(xy 312.42 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3aed79c-2bd7-5eb6-bbd9-8cb80d0a8178")
+	)
+	(wire
+		(pts
+			(xy 251.46 190.5)
+			(xy 312.42 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "12ccaba3-7f56-5b59-a848-8906d378a4a0")
+	)
+	(wire
+		(pts
+			(xy 251.46 195.58)
+			(xy 312.42 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "985882f0-c954-5d42-8f9d-2320a7b928d6")
+	)
+	(wire
+		(pts
+			(xy 251.46 200.66)
+			(xy 312.42 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e5687ff1-6723-5d24-a19e-7341e563fdc7")
+	)
+	(wire
+		(pts
+			(xy 251.46 205.74)
+			(xy 312.42 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "156ea124-596f-537d-a4bc-75a9c1c4c5f7")
+	)
+	(wire
+		(pts
+			(xy 337.82 170.18)
+			(xy 411.48 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c703d81e-5192-5a0b-be65-9070a9cf8614")
+	)
+	(wire
+		(pts
+			(xy 337.82 175.26)
+			(xy 411.48 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9cc93b26-9a9b-5204-a219-a8ed1a2edbe4")
+	)
+	(wire
+		(pts
+			(xy 337.82 180.34)
+			(xy 411.48 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b733a614-b662-5861-b899-b72bf6352fa0")
+	)
+	(wire
+		(pts
+			(xy 337.82 185.42)
+			(xy 411.48 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ebfd9cd-5877-5f0b-b2f6-b3cc6d34eab5")
+	)
+	(wire
+		(pts
+			(xy 337.82 190.5)
+			(xy 411.48 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6473ddc-8d83-57cf-b1df-a3727da86eb5")
+	)
+	(wire
+		(pts
+			(xy 337.82 195.58)
+			(xy 411.48 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d5ac28a-460f-5f75-b844-9cd183080a30")
+	)
+	(wire
+		(pts
+			(xy 337.82 200.66)
+			(xy 411.48 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16204377-d864-54a9-bb9a-dd01b6b26ac6")
+	)
+	(wire
+		(pts
+			(xy 337.82 205.74)
+			(xy 411.48 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0eebf3e7-d760-5c8b-9187-34844b60f3d7")
+	)
+	(wire
+		(pts
+			(xy 317.5 218.44)
+			(xy 317.5 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f685d50e-40b0-5a92-83b4-6f188c13d301")
+	)
+	(wire
+		(pts
+			(xy 317.5 223.52)
+			(xy 312.42 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddaa9f9e-9088-510d-a48b-c8ab77327b6a")
+	)
+	(wire
+		(pts
+			(xy 312.42 223.52)
+			(xy 307.34 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9cff16a0-f933-5a95-8a23-ba10ce578812")
+	)
+	(wire
+		(pts
+			(xy 312.42 223.52)
+			(xy 312.42 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "65226e0a-3b0d-5332-9bf2-c637aa29922a")
+	)
+	(wire
+		(pts
+			(xy 307.34 223.52)
+			(xy 307.34 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27a2674b-063c-552f-9b97-a160dbce4e72")
+	)
+	(wire
+		(pts
+			(xy 251.46 251.46)
+			(xy 312.42 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "268eee6b-92ba-57de-8523-9088dc994708")
+	)
+	(wire
+		(pts
+			(xy 251.46 256.54)
+			(xy 312.42 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "276c41d0-6f04-5963-96d1-27e9a01f1543")
+	)
+	(wire
+		(pts
+			(xy 251.46 261.62)
+			(xy 312.42 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1cc00767-b8e3-5a1a-94f1-f6c53017b8c5")
+	)
+	(wire
+		(pts
+			(xy 251.46 266.7)
+			(xy 312.42 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "982ba276-99da-5557-a7a5-45b377ecc5a6")
+	)
+	(wire
+		(pts
+			(xy 251.46 271.78)
+			(xy 312.42 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34b268c8-a5d8-5310-9ab6-056d5666f029")
+	)
+	(wire
+		(pts
+			(xy 251.46 276.86)
+			(xy 312.42 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "660ea554-033e-5007-8f67-a083f0f65f08")
+	)
+	(wire
+		(pts
+			(xy 251.46 281.94)
+			(xy 312.42 281.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1a940a2-3272-58e3-9ff1-a91e07b18ffa")
+	)
+	(wire
+		(pts
+			(xy 251.46 287.02)
+			(xy 312.42 287.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4069c404-1ee4-5ddf-bd71-02355b8f8e37")
+	)
+	(wire
+		(pts
+			(xy 337.82 251.46)
+			(xy 411.48 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b1b8d91-ddfd-5605-be1c-31a80ed92a2d")
+	)
+	(wire
+		(pts
+			(xy 337.82 256.54)
+			(xy 411.48 256.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29a1a10e-e5b2-5451-a2d5-d5569f163250")
+	)
+	(wire
+		(pts
+			(xy 337.82 261.62)
+			(xy 411.48 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a251f471-7e90-52d2-8c83-0dccdac43e74")
+	)
+	(wire
+		(pts
+			(xy 337.82 266.7)
+			(xy 411.48 266.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7e997a5-b49e-5e6c-b5b9-f7bad44bc764")
+	)
+	(wire
+		(pts
+			(xy 337.82 271.78)
+			(xy 411.48 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "909bf132-a2e6-5f7d-9ea8-8183acab44fe")
+	)
+	(wire
+		(pts
+			(xy 337.82 276.86)
+			(xy 411.48 276.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09bcb6f7-693f-5d53-adef-ee470045ad26")
+	)
+	(wire
+		(pts
+			(xy 337.82 281.94)
+			(xy 411.48 281.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b58fcf5f-8077-512d-8cf0-bafa7ba60900")
+	)
+	(wire
+		(pts
+			(xy 337.82 287.02)
+			(xy 411.48 287.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7a1fe8ca-0201-553a-bcb0-2b0834b74349")
+	)
+	(wire
+		(pts
+			(xy 317.5 299.72)
+			(xy 317.5 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "248162c8-55bf-5583-b59b-1665642dac8b")
+	)
+	(wire
+		(pts
+			(xy 317.5 304.8)
+			(xy 312.42 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06de12f9-dbd7-5f0f-b078-d6d426f31055")
+	)
+	(wire
+		(pts
+			(xy 312.42 304.8)
+			(xy 307.34 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2eb2fb87-b406-5797-840b-472ce7da9c82")
+	)
+	(wire
+		(pts
+			(xy 312.42 304.8)
+			(xy 312.42 302.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c68eb02-2dbe-5a8d-9005-217f1897b27e")
+	)
+	(wire
+		(pts
+			(xy 307.34 304.8)
+			(xy 307.34 307.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6963ffd-b070-530a-978c-385417ffba99")
+	)
+	(wire
+		(pts
+			(xy 251.46 332.74)
+			(xy 312.42 332.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ad8a85d-d426-5e38-9427-b6b1cb7963fe")
+	)
+	(wire
+		(pts
+			(xy 251.46 337.82)
+			(xy 312.42 337.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "145684f8-d2ce-5da2-8a44-c666c79da6ef")
+	)
+	(wire
+		(pts
+			(xy 251.46 342.9)
+			(xy 312.42 342.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02d8d264-9483-5471-9d9c-2b896de72efa")
+	)
+	(wire
+		(pts
+			(xy 251.46 347.98)
+			(xy 312.42 347.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bfcbe487-fc27-5329-b079-ddc0795a6654")
+	)
+	(wire
+		(pts
+			(xy 251.46 353.06)
+			(xy 312.42 353.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15e8d50e-b2ff-5047-bdd2-b712ac6ee47b")
+	)
+	(wire
+		(pts
+			(xy 251.46 358.14)
+			(xy 312.42 358.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "954cc31e-edda-5b9c-af67-62e7bfb02f0f")
+	)
+	(wire
+		(pts
+			(xy 251.46 363.22)
+			(xy 312.42 363.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "285d5640-ae58-5438-a9d2-458770eb3949")
+	)
+	(wire
+		(pts
+			(xy 251.46 368.3)
+			(xy 312.42 368.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e2b61f1-1677-5c28-93f8-1ffc016a18a8")
+	)
+	(wire
+		(pts
+			(xy 337.82 332.74)
+			(xy 411.48 332.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "65f7deae-812d-5642-b399-534ef1c41dc9")
+	)
+	(wire
+		(pts
+			(xy 337.82 337.82)
+			(xy 411.48 337.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad829096-986c-5b0a-b9b3-59f327235dcb")
+	)
+	(wire
+		(pts
+			(xy 337.82 342.9)
+			(xy 411.48 342.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73836447-dfa3-54f4-a2a8-f05f46822fac")
+	)
+	(wire
+		(pts
+			(xy 337.82 347.98)
+			(xy 411.48 347.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78a73eb3-9531-5a7a-a1d4-c09eff4e94df")
+	)
+	(wire
+		(pts
+			(xy 337.82 353.06)
+			(xy 434.34 353.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb648297-485d-5980-bda2-441c034cae40")
+	)
+	(wire
+		(pts
+			(xy 345.44 353.06)
+			(xy 345.44 355.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9017791d-e337-5696-b6d9-d2e587e14866")
+	)
+	(wire
+		(pts
+			(xy 337.82 358.14)
+			(xy 434.34 358.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3d9ad08-9ba7-5e2f-b599-75ae35c76906")
+	)
+	(wire
+		(pts
+			(xy 345.44 358.14)
+			(xy 345.44 360.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9014d059-9280-5646-a36b-b249c6e870e4")
+	)
+	(wire
+		(pts
+			(xy 337.82 363.22)
+			(xy 434.34 363.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d349e48a-d2a3-59aa-850d-23cb340cccf8")
+	)
+	(wire
+		(pts
+			(xy 345.44 363.22)
+			(xy 345.44 365.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3523e7d-f96a-5c03-bd16-c44636a0595c")
+	)
+	(wire
+		(pts
+			(xy 337.82 368.3)
+			(xy 434.34 368.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c42a99e-1dec-537c-afe6-807c1e870f6c")
+	)
+	(wire
+		(pts
+			(xy 345.44 368.3)
+			(xy 345.44 370.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "63286c3c-f6d4-5b57-9d8c-abd89b710e82")
+	)
+	(wire
+		(pts
+			(xy 317.5 381)
+			(xy 317.5 386.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b1e3329-c252-5370-bdbb-24f7a26b1c5f")
+	)
+	(wire
+		(pts
+			(xy 317.5 386.08)
+			(xy 312.42 386.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15270fac-4492-5c89-b897-88beec9d3ab9")
+	)
+	(wire
+		(pts
+			(xy 312.42 386.08)
+			(xy 307.34 386.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "994efee2-ac7b-5094-9e2b-25817c0b6cb2")
+	)
+	(wire
+		(pts
+			(xy 312.42 386.08)
+			(xy 312.42 383.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90afc404-5d52-5f7e-8699-27d0b5e33cb2")
+	)
+	(wire
+		(pts
+			(xy 307.34 386.08)
+			(xy 307.34 388.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36f22837-0086-597b-af2a-4216c7c4b989")
+	)
+	(wire
+		(pts
+			(xy 251.46 414.02)
+			(xy 312.42 414.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f2d0a313-1e2d-52a9-aaf4-3d50aaaa058b")
+	)
+	(wire
+		(pts
+			(xy 251.46 419.1)
+			(xy 312.42 419.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad86c48c-fce7-53be-a8a5-ec3605c9edc1")
+	)
+	(wire
+		(pts
+			(xy 251.46 424.18)
+			(xy 312.42 424.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a170e358-baed-5ed7-8605-a611cbf165b1")
+	)
+	(wire
+		(pts
+			(xy 251.46 429.26)
+			(xy 276.86 429.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2c3d55e-a998-5c44-8ee6-bd553bdae80a")
+	)
+	(wire
+		(pts
+			(xy 287.02 429.26)
+			(xy 312.42 429.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "996c2ea4-045e-59fc-a6e2-746a49af0e57")
+	)
+	(wire
+		(pts
+			(xy 251.46 434.34)
+			(xy 276.86 434.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a672589-14a2-54bf-a641-6402b208eec9")
+	)
+	(wire
+		(pts
+			(xy 287.02 434.34)
+			(xy 297.18 434.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e6e7e5e-d06e-58ce-be48-276ea6371ab3")
+	)
+	(wire
+		(pts
+			(xy 251.46 439.42)
+			(xy 276.86 439.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16484a12-c3ee-5c68-9ba3-dfd9f08ccf5e")
+	)
+	(wire
+		(pts
+			(xy 287.02 439.42)
+			(xy 297.18 439.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47ad0c8a-1bcb-5357-a4fb-4dabda4f8325")
+	)
+	(wire
+		(pts
+			(xy 297.18 434.34)
+			(xy 297.18 439.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41fb84fd-62e5-5b0c-a35d-1585e1872e7e")
+	)
+	(wire
+		(pts
+			(xy 297.18 439.42)
+			(xy 312.42 439.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b1fdea50-290c-518a-90e5-4edb83ace6b0")
+	)
+	(wire
+		(pts
+			(xy 337.82 414.02)
+			(xy 434.34 414.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62f68623-6e92-58d0-a6cd-a832c9216c00")
+	)
+	(wire
+		(pts
+			(xy 337.82 419.1)
+			(xy 434.34 419.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "108b4df7-c428-50e3-92be-f751629c03ac")
+	)
+	(wire
+		(pts
+			(xy 337.82 424.18)
+			(xy 434.34 424.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc44331c-c4a2-5dca-b595-c69e464f83b7")
+	)
+	(wire
+		(pts
+			(xy 337.82 429.26)
+			(xy 434.34 429.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "025e66e2-e8a3-5c8b-9419-275c4a789002")
+	)
+	(wire
+		(pts
+			(xy 337.82 439.42)
+			(xy 434.34 439.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae53b6b5-562a-5089-8659-5c4f912b9c98")
+	)
+	(wire
+		(pts
+			(xy 317.5 462.28)
+			(xy 317.5 467.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c5d18c6-3339-5d69-887c-a71cf3b909af")
+	)
+	(wire
+		(pts
+			(xy 317.5 467.36)
+			(xy 312.42 467.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d8c5f0f-1450-5d30-9e6e-ec51715abe21")
+	)
+	(wire
+		(pts
+			(xy 312.42 467.36)
+			(xy 307.34 467.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a98259c-d603-5528-8969-17e3fb7a8761")
+	)
+	(wire
+		(pts
+			(xy 312.42 467.36)
+			(xy 312.42 464.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd09e852-8a86-5664-9813-a0bad148bb43")
+	)
+	(wire
+		(pts
+			(xy 307.34 467.36)
+			(xy 307.34 469.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3ae7ae0-8fd2-503b-9c10-4758011afc78")
+	)
+	(wire
+		(pts
+			(xy 485.14 353.06)
+			(xy 492.76 353.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "336ce4e2-e8f9-5e34-a004-a7840cfb8f4f")
+	)
+	(wire
+		(pts
+			(xy 492.76 353.06)
+			(xy 492.76 355.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4ae993b-b248-5d1e-b057-b5f5deebd3c8")
+	)
+	(bus
+		(pts
+			(xy 414.02 264.16)
+			(xy 414.02 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "878bc5f1-1c9d-5ded-8869-598b93df36ae")
+	)
+	(bus
+		(pts
+			(xy 414.02 86.36)
+			(xy 434.34 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad95ca04-99c3-585c-aefb-dbebb06c67c9")
+	)
+	(bus
+		(pts
+			(xy 414.02 345.44)
+			(xy 414.02 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e988d9e6-1ffe-599e-96ce-8aa14433b501")
+	)
+	(bus
+		(pts
+			(xy 414.02 269.24)
+			(xy 434.34 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ab5b3af-ae43-5923-a0b3-c8e38fe8ea58")
+	)
+	(bus_entry
+		(at 411.48 88.9)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2edd01ce-6faf-5528-89a6-a71ab16aab20")
+	)
+	(bus_entry
+		(at 411.48 93.98)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04410823-44af-57b6-955e-0787ce5250cf")
+	)
+	(bus_entry
+		(at 411.48 99.06)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7916f45c-d12b-5435-b17c-b1edb2d0f432")
+	)
+	(bus_entry
+		(at 411.48 104.14)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "250a6e9f-eeb0-50c4-a5f3-d2b151b12d9e")
+	)
+	(bus_entry
+		(at 411.48 109.22)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e5379e77-7e15-5a7e-9ccf-033b62ed1261")
+	)
+	(bus_entry
+		(at 411.48 114.3)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a17ffe4-d13f-519d-bcab-14f9e8d05478")
+	)
+	(bus_entry
+		(at 411.48 119.38)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d1807f2-c73a-5c9c-b395-26a0f0c5b401")
+	)
+	(bus_entry
+		(at 411.48 124.46)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe7278d1-0e56-50f9-8fa2-1b9c8587987f")
+	)
+	(bus_entry
+		(at 411.48 170.18)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c47b7c76-6181-51dd-8e05-d67c843acb0c")
+	)
+	(bus_entry
+		(at 411.48 175.26)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc0f4cbb-c6fc-53bc-8f02-b70ba6b0d136")
+	)
+	(bus_entry
+		(at 411.48 180.34)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e959422-624b-57af-bcfe-41c3ed0862e8")
+	)
+	(bus_entry
+		(at 411.48 185.42)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e343b4f4-08b1-5d9c-9f36-6aa9aeff44ca")
+	)
+	(bus_entry
+		(at 411.48 190.5)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4b006f2-f12f-5f06-b8d8-6737f1c07180")
+	)
+	(bus_entry
+		(at 411.48 195.58)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f47a218a-b30f-5182-9aa3-e99e3fcb867a")
+	)
+	(bus_entry
+		(at 411.48 200.66)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3e04cdc-d8bb-5f65-925d-c8f8e243f41d")
+	)
+	(bus_entry
+		(at 411.48 205.74)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1351e1e4-b623-56d3-8f0d-2605e8e3d7f6")
+	)
+	(bus_entry
+		(at 411.48 251.46)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "caef03e0-e959-52c8-b461-197c8623e55f")
+	)
+	(bus_entry
+		(at 411.48 256.54)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95164913-0c96-507c-96b0-26ceb7704842")
+	)
+	(bus_entry
+		(at 411.48 261.62)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4d437a21-1bca-5357-9dce-c402134df77d")
+	)
+	(bus_entry
+		(at 411.48 266.7)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77d263e3-f73a-5616-b63b-3bd9c8b49e6a")
+	)
+	(bus_entry
+		(at 411.48 271.78)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13de4aa0-e839-54a9-8762-eb78dc7733a5")
+	)
+	(bus_entry
+		(at 411.48 276.86)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4dc62c31-0567-58bf-af00-bebe5c71da2d")
+	)
+	(bus_entry
+		(at 411.48 281.94)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c4fcdd3-8f97-5cbb-a64a-17dc837c5d3a")
+	)
+	(bus_entry
+		(at 411.48 287.02)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5047ff1f-623f-5055-b032-c2882acc685d")
+	)
+	(bus_entry
+		(at 411.48 332.74)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b7168a6-84d4-584f-bc4a-f4d492ccccb4")
+	)
+	(bus_entry
+		(at 411.48 337.82)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e54552e-cbcc-57be-b9be-74678d04c3e1")
+	)
+	(bus_entry
+		(at 411.48 342.9)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7391427-d232-5c27-83bb-29471a3e2f8e")
+	)
+	(bus_entry
+		(at 411.48 347.98)
+		(size 2.54 -2.54)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fdf301ac-a5c5-528f-b2aa-d749b1816c97")
+	)
+	(junction
+		(at 297.18 439.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "50ea1fb7-d326-51ea-b1bf-0582cb967c45")
+	)
+	(junction
+		(at 312.42 142.24)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f48825d3-7621-5954-b341-2177fbfee374")
+	)
+	(junction
+		(at 312.42 223.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "07113f9b-f491-5b09-96f3-225c7a59fbb7")
+	)
+	(junction
+		(at 312.42 304.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "92387c02-53f5-5049-810e-5a0074315aa7")
+	)
+	(junction
+		(at 312.42 386.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "38d68ffb-010e-57a6-a1a6-42f635e1bb25")
+	)
+	(junction
+		(at 312.42 467.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "133360db-a723-5a6a-8c7b-ed82b477c7bc")
+	)
+	(junction
+		(at 345.44 353.06)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "b15b545d-bf4c-55f3-ae18-064ade88d21d")
+	)
+	(junction
+		(at 345.44 358.14)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "12f6a0e6-387e-54cb-863b-c8a15a772e75")
+	)
+	(junction
+		(at 345.44 363.22)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cf71ce59-3409-53cf-a942-e837fb5b53cd")
+	)
+	(junction
+		(at 345.44 368.3)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3d335284-a29d-51e8-81e0-73586527fe4e")
+	)
+	(no_connect
+		(at 332.74 137.16)
+		(uuid "4e50bb89-8bf9-56eb-abd0-7c193c6433af")
+	)
+	(no_connect
+		(at 332.74 218.44)
+		(uuid "50e52802-2e65-5c5a-8006-dbf578f6ace9")
+	)
+	(no_connect
+		(at 332.74 299.72)
+		(uuid "6e43c4fa-26f0-5b89-ae71-6ae4737d1e62")
+	)
+	(no_connect
+		(at 332.74 381)
+		(uuid "e292e66e-6590-56fa-94a1-c4f445791e42")
+	)
+	(no_connect
+		(at 312.42 434.34)
+		(uuid "33cb6f41-e500-5e0c-8a94-7f74ecd99dd9")
+	)
+	(no_connect
+		(at 337.82 434.34)
+		(uuid "256cef3f-433a-5c1f-ac97-e83af5564804")
+	)
+	(no_connect
+		(at 312.42 444.5)
+		(uuid "34c3fd46-2bc0-5e15-846b-63802c3bbf9d")
+	)
+	(no_connect
+		(at 337.82 444.5)
+		(uuid "4d38d197-3343-593b-95e0-dae0ea2fbc2c")
+	)
+	(no_connect
+		(at 312.42 449.58)
+		(uuid "68f82e92-0617-5983-9594-ef86c8bbbb49")
+	)
+	(no_connect
+		(at 337.82 449.58)
+		(uuid "d0d4219c-5929-5aa5-b914-e8f319041dc4")
+	)
+	(no_connect
+		(at 332.74 462.28)
+		(uuid "25b1dc2c-0613-5f7e-b1e6-a000cfa95cdc")
+	)
+	(no_connect
+		(at 556.26 261.62)
+		(uuid "ea84f015-a6ec-5606-a9fb-10ab15ad0c0c")
+	)
+	(no_connect
+		(at 561.34 261.62)
+		(uuid "936117d0-6333-5a2f-b7d9-f93c658c7dd2")
+	)
+	(no_connect
+		(at 566.42 261.62)
+		(uuid "b81443fb-2ef3-5bdb-ae22-febaf8d714af")
+	)
+	(no_connect
+		(at 571.5 261.62)
+		(uuid "e8c35908-fff0-5008-9eb8-e42a2fdf0f85")
+	)
+	(no_connect
+		(at 576.58 261.62)
+		(uuid "0f5c75cf-dd3d-5a9c-99b9-a5d399fda636")
+	)
+	(no_connect
+		(at 581.66 261.62)
+		(uuid "cd59489b-f286-5719-80e7-71361a15d322")
+	)
+	(no_connect
+		(at 586.74 261.62)
+		(uuid "cef54cfe-3890-5635-8e75-ba938e11019d")
+	)
+	(no_connect
+		(at 591.82 261.62)
+		(uuid "92b75834-6c0e-594f-a664-ddc466538d88")
+	)
+	(no_connect
+		(at 596.9 261.62)
+		(uuid "608a9ff5-e44e-59d4-b95f-82b43098c3a9")
+	)
+	(no_connect
+		(at 601.98 261.62)
+		(uuid "a165b101-0737-5b2c-8f12-3b611e45d88c")
+	)
+	(label "JR_A0"
+		(at 252.73 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3cc36049-10e9-5783-b71a-1efd8f300046")
+	)
+	(label "JR_A1"
+		(at 252.73 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4643e839-414a-59ae-a225-7498edcee2c7")
+	)
+	(label "JR_A2"
+		(at 252.73 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "68695cda-a774-5f69-85de-b49fb28170c4")
+	)
+	(label "JR_A3"
+		(at 252.73 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9800f5ca-2723-5e48-bbd3-a1faa5fb40bc")
+	)
+	(label "JR_A4"
+		(at 252.73 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3028ab27-c790-58f9-89fb-4ba87d7977b1")
+	)
+	(label "JR_A5"
+		(at 252.73 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "67855ed2-ae1e-5f4e-a2ce-3b103805c993")
+	)
+	(label "JR_A6"
+		(at 252.73 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "592bb827-1f23-5612-9d1e-37191c68a993")
+	)
+	(label "JR_A7"
+		(at 252.73 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "19666f39-4b30-5af1-a58b-36e92faa5c87")
+	)
+	(label "RP_A0"
+		(at 339.09 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2764f9a6-3217-59c3-92f2-bf88ed6db993")
+	)
+	(label "RP_A1"
+		(at 339.09 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f62737cf-30dd-54ba-8e57-909774545142")
+	)
+	(label "RP_A2"
+		(at 339.09 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dd18f1a8-85f6-55a0-b480-b5e62fdb32bb")
+	)
+	(label "RP_A3"
+		(at 339.09 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8e368cb0-ff13-5633-b6ff-43417e9a5c63")
+	)
+	(label "RP_A4"
+		(at 339.09 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bb994362-d6df-5d03-8c25-a8033f698844")
+	)
+	(label "RP_A5"
+		(at 339.09 114.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1ba3c3ef-113a-5496-b09d-4e34e5dd19d0")
+	)
+	(label "RP_A6"
+		(at 339.09 119.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ba5ec6f3-1a47-53ff-84f6-cced39547898")
+	)
+	(label "RP_A7"
+		(at 339.09 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2da211bf-05a4-5cc5-b188-2c48ca614419")
+	)
+	(label "JR_A8"
+		(at 252.73 170.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "861ae0e9-b8ad-501d-8e5e-76e05c74576e")
+	)
+	(label "JR_A9"
+		(at 252.73 175.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "30a964eb-92b4-57c5-9b05-39765cd329af")
+	)
+	(label "JR_A10"
+		(at 252.73 180.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "604cc25e-05a3-5245-97de-8512fd10e005")
+	)
+	(label "JR_A11"
+		(at 252.73 185.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6fd82f49-2ae9-53bd-81f8-c2ad4ce5b3e7")
+	)
+	(label "JR_A12"
+		(at 252.73 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b160fd7e-ef06-58a8-8748-a33e08c093ed")
+	)
+	(label "JR_A13"
+		(at 252.73 195.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5f791459-08e0-54ec-af57-738cb0ff3e14")
+	)
+	(label "JR_A14"
+		(at 252.73 200.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b1b5b639-6172-5565-ae44-26cbada34a6a")
+	)
+	(label "JR_A15"
+		(at 252.73 205.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "66e13f58-647d-59ba-a391-cc519ed5ca68")
+	)
+	(label "RP_A8"
+		(at 339.09 170.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "153f9f5e-a71a-5a35-807a-39d3fc9e7645")
+	)
+	(label "RP_A9"
+		(at 339.09 175.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d0497eee-3e9c-5187-93c8-0bf809125c9b")
+	)
+	(label "RP_A10"
+		(at 339.09 180.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cff27463-e018-5da8-931a-a8ec1a4beda4")
+	)
+	(label "RP_A11"
+		(at 339.09 185.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dfd4bddc-8628-5a76-84a3-9aa1752f6221")
+	)
+	(label "RP_A12"
+		(at 339.09 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d8cb7a8a-849f-51ec-9674-9b6ddd04050b")
+	)
+	(label "RP_A13"
+		(at 339.09 195.58 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ea3fb80d-d529-538d-b7ee-a96cde16e629")
+	)
+	(label "RP_A14"
+		(at 339.09 200.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "61224c24-8ffd-5f65-bc7e-77b4f6ec2185")
+	)
+	(label "RP_A15"
+		(at 339.09 205.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "83948794-086d-5c03-b747-dd62f9956660")
+	)
+	(label "JR_A16"
+		(at 252.73 251.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e6ef2ff6-8cae-5e7b-933b-53fa3b82d8cd")
+	)
+	(label "JR_A17"
+		(at 252.73 256.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7a4dd910-d9f2-57d0-89a7-df8ae612df80")
+	)
+	(label "JR_A18"
+		(at 252.73 261.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6c11fd8f-3fe2-57ea-89cc-509f1eaad160")
+	)
+	(label "JR_A19"
+		(at 252.73 266.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f7d9a15a-038b-5dc5-9911-f1df2a1fdfa4")
+	)
+	(label "JR_D0"
+		(at 252.73 271.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0cea2dfc-d586-58e8-844e-358bbfd21106")
+	)
+	(label "JR_D1"
+		(at 252.73 276.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "056f294b-b627-5043-b84a-8563c763b377")
+	)
+	(label "JR_D2"
+		(at 252.73 281.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5316f22b-972c-5686-bdf2-773674601362")
+	)
+	(label "JR_D3"
+		(at 252.73 287.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "395b63fb-97c6-58ff-9796-f9dfaa8ba599")
+	)
+	(label "RP_A16"
+		(at 339.09 251.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "94c6159e-c7cd-55f3-9956-8c71814a23be")
+	)
+	(label "RP_A17"
+		(at 339.09 256.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bf27617d-dbe2-5d12-bcea-6ca3ff6d6caa")
+	)
+	(label "RP_A18"
+		(at 339.09 261.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "18f457b3-b244-5df7-b3d2-eb7956883a5b")
+	)
+	(label "RP_A19"
+		(at 339.09 266.7 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9b627eac-ddc9-58c3-82d7-4db5ccf615a3")
+	)
+	(label "RP_D0"
+		(at 339.09 271.78 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "46593c55-54f8-5543-baa3-552ad1580f58")
+	)
+	(label "RP_D1"
+		(at 339.09 276.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "eac1b1a5-8f59-5e31-adb6-daa55f0071e7")
+	)
+	(label "RP_D2"
+		(at 339.09 281.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6a8e2797-4b2c-5691-818a-4ba954a252ef")
+	)
+	(label "RP_D3"
+		(at 339.09 287.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a8911cdb-7666-5472-975d-3041bf8882b2")
+	)
+	(label "JR_D4"
+		(at 252.73 332.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ff8ea4fa-5a4b-50ad-b949-0196bb9bf54f")
+	)
+	(label "JR_D5"
+		(at 252.73 337.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e1c6b8f1-e9f0-5a55-b522-3fccd63283fc")
+	)
+	(label "JR_D6"
+		(at 252.73 342.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2a752618-0740-5718-93af-a69b74713d4e")
+	)
+	(label "JR_D7"
+		(at 252.73 347.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a8ecf3a3-e9fd-591f-a039-c7d7dc5e267d")
+	)
+	(label "JR_MEMR_N"
+		(at 252.73 353.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9ec04790-70f8-5d9d-8ff5-aa7e39c9bb23")
+	)
+	(label "JR_MEMW_N"
+		(at 252.73 358.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c22f484e-d90d-53b7-851a-7f976ad278cd")
+	)
+	(label "JR_IOR_N"
+		(at 252.73 363.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3174c85a-cf9a-5b4d-a673-e67a4d173d8a")
+	)
+	(label "JR_IOW_N"
+		(at 252.73 368.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c3a24fe8-9c06-598a-ae3c-9f6aabf66290")
+	)
+	(label "RP_D4"
+		(at 339.09 332.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ab27fbda-ca86-5cdb-82cf-884e726d5d46")
+	)
+	(label "RP_D5"
+		(at 339.09 337.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "721bf69d-3678-5295-9f9e-1444524282e7")
+	)
+	(label "RP_D6"
+		(at 339.09 342.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c40e84a1-c965-54cb-80de-04290ce3c698")
+	)
+	(label "RP_D7"
+		(at 339.09 347.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3bdb310d-7d2d-5788-ab09-5beba4aab873")
+	)
+	(label "RP_MEMR_N"
+		(at 339.09 353.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4675740c-3a07-59c5-9eb7-18d38c4b46f4")
+	)
+	(hierarchical_label "RP_MEMR_N"
+		(shape output)
+		(at 434.34 353.06 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6321768f-8e5c-53ab-a6b1-eb0bc0022cf2")
+	)
+	(label "RP_MEMW_N"
+		(at 339.09 358.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "80bd974b-8cfe-5307-bc60-4a378fa915ae")
+	)
+	(hierarchical_label "RP_MEMW_N"
+		(shape output)
+		(at 434.34 358.14 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "74039b6e-2867-54a7-b240-2d379dd54e03")
+	)
+	(label "RP_IOR_N"
+		(at 339.09 363.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fb8255a0-f916-5596-93cf-4c87b74c0e0e")
+	)
+	(hierarchical_label "RP_IOR_N"
+		(shape output)
+		(at 434.34 363.22 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7ba701e8-814b-5588-835c-90b86bf19a98")
+	)
+	(label "RP_IOW_N"
+		(at 339.09 368.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c8bb9623-137c-5302-8358-fafe808e319c")
+	)
+	(hierarchical_label "RP_IOW_N"
+		(shape output)
+		(at 434.34 368.3 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5a5a5aeb-51b4-54fd-92b4-c37fd9a53b9e")
+	)
+	(label "JR_SLCTD_N"
+		(at 252.73 414.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c8836382-c4b4-5d1e-99d2-4d5a3d2f3228")
+	)
+	(label "JR_ALE"
+		(at 252.73 419.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5c0bc452-fb94-55c1-bfdb-1acbc59b5fc8")
+	)
+	(label "JR_RESET"
+		(at 252.73 424.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "73e1d1bb-1109-54c3-a14c-222f9edaae0e")
+	)
+	(label "JR_READY"
+		(at 252.73 429.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "93f1eb96-996d-511b-9bcc-7b8dfbf2d8f0")
+	)
+	(label "HOOK_RDY"
+		(at 288.29 429.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0ca41050-6c81-51d6-b550-59951d4cbfce")
+	)
+	(label "JR_IRQ2"
+		(at 252.73 434.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dd25ae9e-f73a-5dfc-acd7-71bc7cd2004b")
+	)
+	(label "JR_IRQ7"
+		(at 252.73 439.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2649cec7-4527-51d9-bf2f-230593ec1e9e")
+	)
+	(label "HOOK_IRQ"
+		(at 298.45 439.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f6f74dec-6bb3-5fe9-888a-47992133ce1b")
+	)
+	(label "RP_SLCTD"
+		(at 339.09 414.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2c05178e-a765-59c4-bb98-6c105231ea34")
+	)
+	(hierarchical_label "RP_SLCTD"
+		(shape output)
+		(at 434.34 414.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1a76e949-b9c8-5ef9-9ad3-59fb913f0cfe")
+	)
+	(label "RP_ALE"
+		(at 339.09 419.1 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a289de4f-6d55-5390-89f2-01598073f85b")
+	)
+	(hierarchical_label "RP_ALE"
+		(shape output)
+		(at 434.34 419.1 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7c7839ea-3470-5a91-ad5f-4b57d9f06595")
+	)
+	(label "RP_RESET"
+		(at 339.09 424.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c5026e4c-af95-57c6-96f1-4cc16f8cc57a")
+	)
+	(hierarchical_label "RP_RESET"
+		(shape output)
+		(at 434.34 424.18 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9b17f8ca-4429-5399-872f-ecc16064106e")
+	)
+	(label "RP_RDY"
+		(at 339.09 429.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d3a781da-a620-5417-9242-b4695e6af151")
+	)
+	(hierarchical_label "RP_RDY"
+		(shape input)
+		(at 434.34 429.26 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "335dc6ab-65b5-5bf6-9db8-96628b9ad328")
+	)
+	(label "RP_IRQ"
+		(at 339.09 439.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f16d95ab-50de-5ba8-8c2c-730ef0571da0")
+	)
+	(hierarchical_label "RP_IRQ"
+		(shape input)
+		(at 434.34 439.42 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ac9bfa18-2d79-5b1e-84fd-cc94c089e1ba")
+	)
+	(hierarchical_label "RP_A[0..19]"
+		(shape output)
+		(at 434.34 86.36 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "db7945bc-666a-595b-a2ba-c00d2a0968b8")
+	)
+	(hierarchical_label "RP_D[0..7]"
+		(shape bidirectional)
+		(at 434.34 269.24 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "eb768d23-b4f3-56a9-996c-f1b23a4e0669")
+	)
+	(text "The IBM PCjr I/O channel (Technical Reference p.2-22), the sidecar connector: an AMP 532771-2 receptacle\ntoward the PCjr and an AMP 532773-2 shroud for the next sidecar, pressed through the board (pass-through).\nEvery line the firmware uses reaches the RP2354B through an SN74CB3T3245 FET bus switch (OE* low, VCC =\n+3V3_RP): transparent both ways, its RP side clamped to ~VCC and isolated while the card's rails are down.\nIn PCjr mode (CLK strapped low on rp-core) the firmware pulls -CARD SLCTD (GP32) low, open drain, in each\nanswer, and drives D0-D7 straight from its GPIOs.  The strobes are pulled up (RP side) off the PCjr.\nHooks, open as shipped: GP36 to READY through JP_RDY; GP38 to IRQ2 or IRQ7 through its jumper.\nNot used: +12V, CLK, DRQ0 / -DACK0, HLDA / -HRQ, IO/-M, IRQ1, AUDIO IN, the reserved pin."
+		(exclude_from_sim no)
+		(at 469.9 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "87a0bb1d-ce8a-5b6a-9046-8429c90f778d")
+	)
+	(embedded_fonts no)
+)

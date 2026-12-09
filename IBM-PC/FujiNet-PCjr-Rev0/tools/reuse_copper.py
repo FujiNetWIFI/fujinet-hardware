@@ -7,6 +7,8 @@ This copies the old board's tracks and vias, locked:
   * every net that only gained pads, so the router adds just the new branch;
   * with SPLIT set, one old net's copper cut at a part's courtyard, each piece to the new net of the pad it
     still reaches (the C1P's 2026-12-03 data-buffer OE fix used it; None here).
+Copied copper that would touch a new or moved pad of another net (a part placed over an old run) is left out,
+and what remains of that net is pruned back to its pads; the router redraws it round the pad.
 Plane nets (GND, +5V, +3V3, +3V3_RP and the core rails) are left to the plane fan-out gen_pcb.py makes.
 
 Usage (after gen_pcb.py, before route_board.sh):
@@ -157,11 +159,21 @@ def clashes(made, kept):
     return gap < (made.GetWidth() + kept.GetWidth()) / 2 + CLEAR
 
 
-def drop_clashing(board, generated, copies):
+def geometry(item):
+    """An item's net and place, to recognise the same via or track on two boards."""
+    if is_via(item):
+        return item.GetNetname(), 'via', item.GetPosition().x, item.GetPosition().y
+    return (item.GetNetname(), item.GetLayer()) + tuple(sorted([(item.GetStart().x, item.GetStart().y),
+                                                               (item.GetEnd().x, item.GetEnd().y)]))
+
+
+def drop_clashing(board, generated, copies, old_items):
     """gen_pcb.py's fan-out planned round its own copper only: a via or stub of it that lands on copied
-    copper of another net goes, with the stub or via it hangs on; the finisher reconnects that pad."""
-    hit = [made for made in generated
-           if any(made.GetNetname() != kept.GetNetname() and clashes(made, kept) for kept in copies)]
+    copper of another net goes, with the stub or via it hangs on; the finisher reconnects that pad.  One the
+    old board has in the same place stays: it already fitted there."""
+    before = set(geometry(item) for item in old_items)
+    hit = [made for made in generated if geometry(made) not in before and
+           any(made.GetNetname() != kept.GetNetname() and clashes(made, kept) for kept in copies)]
     drop = set(id(made) for made in hit)
     for made in hit:                    # the item's partner: the via a stub ends on, the stubs on a via
         for other in generated:
@@ -175,6 +187,43 @@ def drop_clashing(board, generated, copies):
     where = lambda item: item.GetPosition() if is_via(item) else item.GetStart()
     return ['%s %s (%.2f, %.2f)' % (item.GetClass()[4:].lower(), item.GetNetname(), where(item).x / 1e6,
                                      where(item).y / 1e6) for item in gone]
+
+
+CLASH_CLEAR = int(0.12e6)     # nm: the board's clearance rule
+
+
+def fresh_pads(old_board, new_board):
+    """The new board's pads that are not where they were on the old one (by reference, number and position)."""
+    seen = set((pad.GetParentFootprint().GetReference(), pad.GetNumber(), pad.GetPosition().x, pad.GetPosition().y)
+               for pad in old_board.GetPads())
+    return [pad for pad in new_board.GetPads()
+            if (pad.GetParentFootprint().GetReference(), pad.GetNumber(), pad.GetPosition().x,
+                pad.GetPosition().y) not in seen]
+
+
+def on_new_pads(new_board, fresh, copy):
+    """Drop, from each net's items to copy, those that touch a fresh pad of another net, then prune what is left
+    of that net."""
+    report = []
+    for net, items in copy.items():
+        hit = []
+        for item in items:
+            layers = [pcbnew.F_Cu, pcbnew.B_Cu] if is_via(item) else [item.GetLayer()]
+            box = item.GetBoundingBox()
+            box.Inflate(CLASH_CLEAR)
+            for pad in fresh:
+                if pad.GetNetname() == net or not pad.GetBoundingBox().Intersects(box):
+                    continue
+                if any(pad.IsOnLayer(layer) and item.GetEffectiveShape(layer).Collide(
+                        pad.GetEffectiveShape(layer), CLASH_CLEAR) for layer in layers):
+                    hit.append(item)
+                    report.append('%s on %s %s' % (net.rsplit('/', 1)[-1], pad.GetParentFootprint().GetReference(),
+                                                   pad.GetNumber()))
+                    break
+        if hit:
+            left = [item for item in items if item not in hit]
+            copy[net] = prune(left, [pad for pad in new_board.GetPads() if pad.GetNetname() == net])
+    return sorted(set(report))
 
 
 def main():
@@ -207,11 +256,20 @@ def main():
         kept = prune(piece, [pad for pad in new.GetPads() if pad.GetNetname() == target[0]])
         copy.setdefault(target[0], []).extend(kept)
         split_report.append('%d items -> %s (reach %s)' % (len(kept), short(target[0]), sorted(reach)))
+    fresh = fresh_pads(old, new)
+    clashed = on_new_pads(new, fresh, copy)
+    print('reuse_copper: copper on a new pad of another net, left out: %s' % ('; '.join(clashed) or 'none'))
     # what gen_pcb.py already drew on those nets (the USB macro's stubs, the regulator graft's VREG_AVDD)
-    # gives way: the old board holds it too, as routing and tidying left it
+    # gives way: the old board holds it too, as routing and tidying left it.  The plane fan-out of a fresh pad
+    # (a stub from it and the via at the stub's far end) stays: the old board has none
+    on_fresh = lambda item, point: any(pad.GetNetname() == item.GetNetname() and pad.HitTest(point) for pad in fresh)
+    stubs = [item for item in new_tracks if item.GetNetname() in copy and not is_via(item)
+             and (on_fresh(item, item.GetStart()) or on_fresh(item, item.GetEnd()))]
+    ends = set((item.GetNetname(), point.x, point.y) for item in stubs for point in (item.GetStart(), item.GetEnd()))
     generated = []
     for item in new_tracks:
-        if item.GetNetname() in copy:
+        if item.GetNetname() in copy and not (item in stubs or (is_via(item) and (
+                item.GetNetname(), item.GetPosition().x, item.GetPosition().y) in ends)):
             new.Remove(item)
         else:
             generated.append(item)
@@ -223,7 +281,7 @@ def main():
             made.SetLocked(True)
             new.Add(made)
             copies.append(made)
-    dropped = drop_clashing(new, generated, copies)
+    dropped = drop_clashing(new, generated, copies, old_tracks)
     pcbnew.SaveBoard(new_path, new)
     print('reuse_copper: generated items on copied copper, dropped: %s' % ('; '.join(dropped) or 'none'))
     left = sorted(short(net) for net in new_pads

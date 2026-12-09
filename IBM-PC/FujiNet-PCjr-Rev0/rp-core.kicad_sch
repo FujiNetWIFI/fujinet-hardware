@@ -3339,7 +3339,7 @@
 				)
 			)
 		)
-		(symbol "Switch:SW_DIP_x05"
+		(symbol "Switch:SW_DIP_x06"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -3350,7 +3350,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "SW"
-				(at 0 8.89 0)
+				(at 0 11.43 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -3359,7 +3359,7 @@
 					)
 				)
 			)
-			(property "Value" "SW_DIP_x05"
+			(property "Value" "SW_DIP_x06"
 				(at 0 -8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3391,7 +3391,7 @@
 					)
 				)
 			)
-			(property "Description" "5x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol"
+			(property "Description" "6x DIP Switch, Single Pole Single Throw (SPST) switch, small symbol"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3413,7 +3413,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "SW?DIP?x5*"
+			(property "ki_fp_filters" "SW?DIP?x6*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3424,7 +3424,18 @@
 					)
 				)
 			)
-			(symbol "SW_DIP_x05_0_0"
+			(symbol "SW_DIP_x06_0_0"
+				(circle
+					(center -2.032 7.62)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
 				(circle
 					(center -2.032 5.08)
 					(radius 0.508)
@@ -3472,6 +3483,19 @@
 				(circle
 					(center -2.032 -5.08)
 					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.524 7.747)
+						(xy 2.3622 8.7884)
+					)
 					(stroke
 						(width 0)
 						(type default)
@@ -3546,6 +3570,17 @@
 					)
 				)
 				(circle
+					(center 2.032 7.62)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
 					(center 2.032 5.08)
 					(radius 0.508)
 					(stroke
@@ -3601,9 +3636,9 @@
 					)
 				)
 			)
-			(symbol "SW_DIP_x05_0_1"
+			(symbol "SW_DIP_x06_0_1"
 				(rectangle
-					(start -3.81 7.62)
+					(start -3.81 10.16)
 					(end 3.81 -7.62)
 					(stroke
 						(width 0.254)
@@ -3614,9 +3649,9 @@
 					)
 				)
 			)
-			(symbol "SW_DIP_x05_1_1"
+			(symbol "SW_DIP_x06_1_1"
 				(pin passive line
-					(at -7.62 5.08 0)
+					(at -7.62 7.62 0)
 					(length 5.08)
 					(name ""
 						(effects
@@ -3634,7 +3669,7 @@
 					)
 				)
 				(pin passive line
-					(at -7.62 2.54 0)
+					(at -7.62 5.08 0)
 					(length 5.08)
 					(name ""
 						(effects
@@ -3652,7 +3687,7 @@
 					)
 				)
 				(pin passive line
-					(at -7.62 0 0)
+					(at -7.62 2.54 0)
 					(length 5.08)
 					(name ""
 						(effects
@@ -3670,7 +3705,7 @@
 					)
 				)
 				(pin passive line
-					(at -7.62 -2.54 0)
+					(at -7.62 0 0)
 					(length 5.08)
 					(name ""
 						(effects
@@ -3688,7 +3723,7 @@
 					)
 				)
 				(pin passive line
-					(at -7.62 -5.08 0)
+					(at -7.62 -2.54 0)
 					(length 5.08)
 					(name ""
 						(effects
@@ -3706,7 +3741,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 -5.08 180)
+					(at -7.62 -5.08 0)
 					(length 5.08)
 					(name ""
 						(effects
@@ -3724,7 +3759,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 -2.54 180)
+					(at 7.62 -5.08 180)
 					(length 5.08)
 					(name ""
 						(effects
@@ -3742,7 +3777,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 0 180)
+					(at 7.62 -2.54 180)
 					(length 5.08)
 					(name ""
 						(effects
@@ -3760,7 +3795,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 2.54 180)
+					(at 7.62 0 180)
 					(length 5.08)
 					(name ""
 						(effects
@@ -3778,7 +3813,7 @@
 					)
 				)
 				(pin passive line
-					(at 7.62 5.08 180)
+					(at 7.62 2.54 180)
 					(length 5.08)
 					(name ""
 						(effects
@@ -3788,6 +3823,42 @@
 						)
 					)
 					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 5.08 180)
+					(length 5.08)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 7.62 180)
+					(length 5.08)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -8829,8 +8900,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Switch:SW_DIP_x05")
-		(at 73.66 254 0)
+		(lib_id "Switch:SW_DIP_x06")
+		(at 73.66 256.54 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8847,7 +8918,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "IO0 IO1 ROM0 ROM1 FD4"
+		(property "Value" "IO0 IO1 ROM0 ROM1 FD4 RAM"
 			(at 69.85 245.11 0)
 			(effects
 				(font
@@ -8856,8 +8927,8 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "FujiNet-PCjr:SW_DIP_SPSTx05_SMD_P2.54mm_HX"
-			(at 73.66 254 0)
+		(property "Footprint" "FujiNet-PCjr:SW_DIP_SPSTx06_SMD_P2.54mm_HX"
+			(at 73.66 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8866,7 +8937,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 73.66 254 0)
+			(at 73.66 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8874,8 +8945,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "I/O base, ROM segment, FD4 (ON = fitted; all OFF = 2C0h, CC00h)"
-			(at 73.66 254 0)
+		(property "Description" "I/O base, ROM segment, FD4, expansion RAM (ON = fitted; all OFF = 2C0h, CC00h, no RAM)"
+			(at 73.66 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8883,8 +8954,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "2.54-5P TPGT"
-			(at 73.66 254 0)
+		(property "MPN" "2.54-6P TPGT"
+			(at 73.66 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8893,7 +8964,7 @@
 			)
 		)
 		(property "Manufacturer" "SHOU HAN"
-			(at 73.66 254 0)
+			(at 73.66 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8901,8 +8972,8 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C6331175"
-			(at 73.66 254 0)
+		(property "LCSC" "C6331172"
+			(at 73.66 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8915,6 +8986,12 @@
 		)
 		(pin "10"
 			(uuid "93ff4d93-1806-537b-8185-0b3f07e5d7ce")
+		)
+		(pin "11"
+			(uuid "7c0a4857-51ec-5cc9-9ffe-0552dc056cb3")
+		)
+		(pin "12"
+			(uuid "2eb21e8e-67db-512c-93c4-58ea5f700898")
 		)
 		(pin "2"
 			(uuid "3a64baf8-591e-5b95-911c-adb5b6cecac0")
@@ -9988,7 +10065,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "b2a91904-c5b0-54be-a09d-671455827037")
-		(property "Reference" "#PWR039"
+		(property "Reference" "#PWR055"
 			(at 304.8 135.89 0)
 			(effects
 				(font
@@ -10033,12 +10110,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "32201296-ffb3-5ef4-a397-4b94f53c9d51")
+			(uuid "6e39a18e-d1a7-5ba2-8108-ed603d3d0c92")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR039")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -10053,7 +10130,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "a110547b-c23d-52c7-81b5-f5b107ab73cb")
-		(property "Reference" "#PWR040"
+		(property "Reference" "#PWR056"
 			(at 309.88 163.83 0)
 			(effects
 				(font
@@ -10098,12 +10175,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "29726d6e-da94-5c3a-9427-629bd3808866")
+			(uuid "2b444699-5dc7-54e8-afa9-9867d0f319d9")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR040")
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -10118,7 +10195,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "268f9b30-143a-5868-9459-d3cc92506ad9")
-		(property "Reference" "#PWR041"
+		(property "Reference" "#PWR057"
 			(at 353.06 135.89 0)
 			(effects
 				(font
@@ -10163,12 +10240,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5dd5d127-01cf-5a7f-8da8-6aa18aa6bc6e")
+			(uuid "d75fd0ed-2b39-5909-a980-6f4073d2719b")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR041")
+					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -10183,7 +10260,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "e7526f6e-9527-533b-895c-3bdc933f2f84")
-		(property "Reference" "#PWR042"
+		(property "Reference" "#PWR058"
 			(at 358.14 163.83 0)
 			(effects
 				(font
@@ -10228,12 +10305,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2fbbdb9e-364d-5038-97d8-df5b94fcfae6")
+			(uuid "f9e56bd3-1c9c-5d7f-9ef9-26713d30cde6")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR042")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -10248,7 +10325,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "8d47a2a8-0fc5-5fdf-936d-3629fa2160fb")
-		(property "Reference" "#PWR043"
+		(property "Reference" "#PWR059"
 			(at 370.84 135.89 0)
 			(effects
 				(font
@@ -10293,12 +10370,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "68735ad2-baa7-5c92-8844-f6c357de8bc4")
+			(uuid "c4059d32-95c4-5865-b5d1-1cb9658aa812")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR043")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -10313,7 +10390,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "fa0a5db8-df6a-5613-b2c3-a0fd164cff39")
-		(property "Reference" "#PWR044"
+		(property "Reference" "#PWR060"
 			(at 375.92 163.83 0)
 			(effects
 				(font
@@ -10358,12 +10435,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "005183b2-aa9b-5f15-9115-43907514504b")
+			(uuid "272dd0e1-1657-51c8-bb86-b9718145bd19")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR044")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -10378,7 +10455,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "ca86eab5-6b1b-5432-be42-ab87983f7e8e")
-		(property "Reference" "#PWR045"
+		(property "Reference" "#PWR061"
 			(at 419.1 135.89 0)
 			(effects
 				(font
@@ -10423,12 +10500,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f77c79af-3055-51bd-82a1-6ea669d8af5e")
+			(uuid "a9060d91-4ee0-5cd2-83ef-bcae7f7e96e3")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR045")
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -10443,7 +10520,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "9fc96b81-b250-5eb3-a14c-e1059063fd67")
-		(property "Reference" "#PWR046"
+		(property "Reference" "#PWR062"
 			(at 424.18 163.83 0)
 			(effects
 				(font
@@ -10488,12 +10565,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4d0f4501-7f1d-52cb-a598-bea64d6cf013")
+			(uuid "2c641632-d46f-5ee8-bac9-bd86fb10a343")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR046")
+					(reference "#PWR062")
 					(unit 1)
 				)
 			)
@@ -10508,7 +10585,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "27658415-ec3e-5094-b0a7-c667fb985d40")
-		(property "Reference" "#PWR047"
+		(property "Reference" "#PWR063"
 			(at 480.06 234.95 90)
 			(effects
 				(font
@@ -10553,12 +10630,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "171614a5-20f8-58f7-a9e2-ed577cb9a1c5")
+			(uuid "128a3f46-5e5b-52b8-b32d-737999c82b3c")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR047")
+					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -10573,7 +10650,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "4007db5d-31b1-50cf-9b0b-981a88e2cee3")
-		(property "Reference" "#PWR048"
+		(property "Reference" "#PWR064"
 			(at 464.82 257.81 0)
 			(effects
 				(font
@@ -10618,12 +10695,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "9dca7a4b-68f1-52f7-9246-6679ed8b8342")
+			(uuid "2696fc81-563b-5af4-bc03-f28e1a7e95dc")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR048")
+					(reference "#PWR064")
 					(unit 1)
 				)
 			)
@@ -10638,7 +10715,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "0d6e7bd6-dedf-5a11-a9d6-5940121cf065")
-		(property "Reference" "#PWR049"
+		(property "Reference" "#PWR065"
 			(at 480.06 217.17 90)
 			(effects
 				(font
@@ -10683,12 +10760,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "028f5bde-b388-5a47-ba6e-87e35cfc58a3")
+			(uuid "e3197e9e-745e-52c0-9023-06c9cb0cfe1a")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR049")
+					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -10703,7 +10780,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "1f8f1702-3a66-5d81-822a-4b52c8b46727")
-		(property "Reference" "#PWR050"
+		(property "Reference" "#PWR066"
 			(at 464.82 240.03 0)
 			(effects
 				(font
@@ -10748,12 +10825,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f2650368-5e4e-54e8-9f84-07f7b9690013")
+			(uuid "d55a6af7-985f-52f7-9a7d-0b1c213ebda1")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR050")
+					(reference "#PWR066")
 					(unit 1)
 				)
 			)
@@ -10768,7 +10845,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "a81dedd7-4a0f-5f97-b7f8-f98feecf789a")
-		(property "Reference" "#PWR051"
+		(property "Reference" "#PWR067"
 			(at 480.06 181.61 90)
 			(effects
 				(font
@@ -10813,12 +10890,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3c11c98c-4d82-5c11-bace-e799cae9bcd1")
+			(uuid "916925be-afa6-5706-b0b7-c8069d8ce1a1")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR051")
+					(reference "#PWR067")
 					(unit 1)
 				)
 			)
@@ -10833,7 +10910,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "4e23634d-2206-59c9-a7f1-fb93fe69adb9")
-		(property "Reference" "#PWR052"
+		(property "Reference" "#PWR068"
 			(at 464.82 204.47 0)
 			(effects
 				(font
@@ -10878,12 +10955,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a2902de1-4dcf-5a7c-a54c-0ceedb01b80f")
+			(uuid "5130d305-a329-57a6-bbae-53aac436c368")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR052")
+					(reference "#PWR068")
 					(unit 1)
 				)
 			)
@@ -10898,7 +10975,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "f6200d40-c1ae-5420-9b8b-60d466107c53")
-		(property "Reference" "#PWR053"
+		(property "Reference" "#PWR069"
 			(at 480.06 163.83 90)
 			(effects
 				(font
@@ -10943,12 +11020,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "18fdf6ca-764d-5d21-9238-c3b4750b1d7c")
+			(uuid "0d9911ba-7493-56a5-a587-9429ec40e16f")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR053")
+					(reference "#PWR069")
 					(unit 1)
 				)
 			)
@@ -10963,7 +11040,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "039b4022-0b17-59ab-8680-b7da79f7a360")
-		(property "Reference" "#PWR054"
+		(property "Reference" "#PWR070"
 			(at 464.82 186.69 0)
 			(effects
 				(font
@@ -11008,12 +11085,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "89cd38eb-5d65-5088-a7dc-5d233f7fd4ac")
+			(uuid "3b292261-e5db-51cc-a410-b3b7fe99e5ae")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR054")
+					(reference "#PWR070")
 					(unit 1)
 				)
 			)
@@ -11028,7 +11105,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "9b8fca62-4d50-5068-9c9d-cdbaaa176835")
-		(property "Reference" "#PWR055"
+		(property "Reference" "#PWR071"
 			(at 309.88 262.89 0)
 			(effects
 				(font
@@ -11073,12 +11150,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6e39a18e-d1a7-5ba2-8108-ed603d3d0c92")
+			(uuid "1acf9618-172a-51a6-89ac-acaf1fe94767")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR055")
+					(reference "#PWR071")
 					(unit 1)
 				)
 			)
@@ -11093,7 +11170,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "6d9b00a0-0a4e-57ad-8d43-839a5667caf7")
-		(property "Reference" "#PWR056"
+		(property "Reference" "#PWR072"
 			(at 314.96 267.97 0)
 			(effects
 				(font
@@ -11138,12 +11215,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2b444699-5dc7-54e8-afa9-9867d0f319d9")
+			(uuid "252c280e-4004-519a-83ae-58a632752e24")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR056")
+					(reference "#PWR072")
 					(unit 1)
 				)
 			)
@@ -11158,7 +11235,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "24f2436f-8a7e-5a75-815c-f35faac025f9")
-		(property "Reference" "#PWR057"
+		(property "Reference" "#PWR073"
 			(at 327.66 262.89 0)
 			(effects
 				(font
@@ -11203,12 +11280,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d75fd0ed-2b39-5909-a980-6f4073d2719b")
+			(uuid "3552a9a4-f850-58aa-b408-7cc1b3de3b24")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR057")
+					(reference "#PWR073")
 					(unit 1)
 				)
 			)
@@ -11223,7 +11300,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "95ffdae7-bddb-51d5-8208-41cb00e47780")
-		(property "Reference" "#PWR058"
+		(property "Reference" "#PWR074"
 			(at 332.74 267.97 0)
 			(effects
 				(font
@@ -11268,12 +11345,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9e56bd3-1c9c-5d7f-9ef9-26713d30cde6")
+			(uuid "3e2baf76-cdaa-53dd-9ee3-27b5442bf58b")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR058")
+					(reference "#PWR074")
 					(unit 1)
 				)
 			)
@@ -11288,7 +11365,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "5dddb5d0-9a33-5860-8c96-072933cd0cfd")
-		(property "Reference" "#PWR059"
+		(property "Reference" "#PWR075"
 			(at 271.78 163.83 90)
 			(effects
 				(font
@@ -11333,12 +11410,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c4059d32-95c4-5865-b5d1-1cb9658aa812")
+			(uuid "57fab2b0-8d07-52af-8d51-f66e809d660c")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR059")
+					(reference "#PWR075")
 					(unit 1)
 				)
 			)
@@ -11353,7 +11430,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "37c18dd9-b0ba-5671-bd40-59c2ca41e6af")
-		(property "Reference" "#PWR060"
+		(property "Reference" "#PWR076"
 			(at 287.02 186.69 0)
 			(effects
 				(font
@@ -11398,12 +11475,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "272dd0e1-1657-51c8-bb86-b9718145bd19")
+			(uuid "2385e176-0644-5360-9693-636d913913c1")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR060")
+					(reference "#PWR076")
 					(unit 1)
 				)
 			)
@@ -11418,7 +11495,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "21083760-44c8-5c8b-b4d0-0e1ae4a9fe65")
-		(property "Reference" "#PWR061"
+		(property "Reference" "#PWR077"
 			(at 271.78 199.39 90)
 			(effects
 				(font
@@ -11463,12 +11540,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "a9060d91-4ee0-5cd2-83ef-bcae7f7e96e3")
+			(uuid "7649cd6d-e7a1-582d-ae7a-e15628d8f212")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR061")
+					(reference "#PWR077")
 					(unit 1)
 				)
 			)
@@ -11483,7 +11560,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "cea0bcf2-790d-5980-bc94-232b8e4198eb")
-		(property "Reference" "#PWR062"
+		(property "Reference" "#PWR078"
 			(at 287.02 222.25 0)
 			(effects
 				(font
@@ -11528,12 +11605,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2c641632-d46f-5ee8-bac9-bd86fb10a343")
+			(uuid "1b6f16a0-1c19-518a-93c4-6e9886724e48")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR062")
+					(reference "#PWR078")
 					(unit 1)
 				)
 			)
@@ -11548,7 +11625,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "f54729c7-3752-559c-9373-d008b234985f")
-		(property "Reference" "#PWR063"
+		(property "Reference" "#PWR079"
 			(at 480.06 199.39 90)
 			(effects
 				(font
@@ -11593,12 +11670,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "128a3f46-5e5b-52b8-b32d-737999c82b3c")
+			(uuid "f6ce03b3-7e56-5143-8bf5-271d985210ac")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR063")
+					(reference "#PWR079")
 					(unit 1)
 				)
 			)
@@ -11613,7 +11690,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "84c9c718-843b-504a-b455-b9d902e425ef")
-		(property "Reference" "#PWR064"
+		(property "Reference" "#PWR080"
 			(at 464.82 222.25 0)
 			(effects
 				(font
@@ -11658,12 +11735,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2696fc81-563b-5af4-bc03-f28e1a7e95dc")
+			(uuid "f1f683be-0afd-59bf-a58b-c7f4b2f8f1ee")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR064")
+					(reference "#PWR080")
 					(unit 1)
 				)
 			)
@@ -11678,7 +11755,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "4734c4e5-9951-5177-aac2-2fc8792b2dc6")
-		(property "Reference" "#PWR065"
+		(property "Reference" "#PWR081"
 			(at 375.92 262.89 0)
 			(effects
 				(font
@@ -11723,12 +11800,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "e3197e9e-745e-52c0-9023-06c9cb0cfe1a")
+			(uuid "ae96d564-0b17-5008-b2f3-ecd1f5032125")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR065")
+					(reference "#PWR081")
 					(unit 1)
 				)
 			)
@@ -11743,7 +11820,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "b8dc0414-ef6f-5a4c-bb4a-431388c2382f")
-		(property "Reference" "#PWR066"
+		(property "Reference" "#PWR082"
 			(at 381 267.97 0)
 			(effects
 				(font
@@ -11788,12 +11865,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "d55a6af7-985f-52f7-9a7d-0b1c213ebda1")
+			(uuid "adcafe84-0c0e-5fb6-a0fd-c2b1d224727e")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR066")
+					(reference "#PWR082")
 					(unit 1)
 				)
 			)
@@ -11808,7 +11885,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "14d16d27-9ee3-5212-9432-25aad9ad122e")
-		(property "Reference" "#PWR067"
+		(property "Reference" "#PWR083"
 			(at 271.78 181.61 90)
 			(effects
 				(font
@@ -11853,12 +11930,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "916925be-afa6-5706-b0b7-c8069d8ce1a1")
+			(uuid "5431bd07-232e-5a98-9f4e-3092a8584d8f")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR067")
+					(reference "#PWR083")
 					(unit 1)
 				)
 			)
@@ -11873,7 +11950,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "c45fa892-bb63-5cd3-9e2f-0d28a1d513a1")
-		(property "Reference" "#PWR068"
+		(property "Reference" "#PWR084"
 			(at 287.02 204.47 0)
 			(effects
 				(font
@@ -11918,12 +11995,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5130d305-a329-57a6-bbae-53aac436c368")
+			(uuid "b7bca0c6-09ad-5260-b8a2-d7929d3a5a4b")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR068")
+					(reference "#PWR084")
 					(unit 1)
 				)
 			)
@@ -11938,7 +12015,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "d02939fe-09fb-5dab-95f5-382b720a2635")
-		(property "Reference" "#PWR069"
+		(property "Reference" "#PWR085"
 			(at 408.94 135.89 0)
 			(effects
 				(font
@@ -11983,12 +12060,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0d9911ba-7493-56a5-a587-9429ec40e16f")
+			(uuid "210eb8db-5878-58b2-a6a1-dfe589ac5333")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR069")
+					(reference "#PWR085")
 					(unit 1)
 				)
 			)
@@ -12003,7 +12080,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "e8e41f84-03dd-508d-9b8b-0a2d82566330")
-		(property "Reference" "#PWR070"
+		(property "Reference" "#PWR086"
 			(at 436.88 275.59 0)
 			(effects
 				(font
@@ -12048,12 +12125,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3b292261-e5db-51cc-a410-b3b7fe99e5ae")
+			(uuid "7e4e65f0-a15e-5743-ae87-9e2ae9be727e")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR070")
+					(reference "#PWR086")
 					(unit 1)
 				)
 			)
@@ -12068,7 +12145,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "2a2f5786-424b-58a9-ae7b-4c116a7ac8f8")
-		(property "Reference" "#PWR071"
+		(property "Reference" "#PWR087"
 			(at 444.5 275.59 0)
 			(effects
 				(font
@@ -12113,12 +12190,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1acf9618-172a-51a6-89ac-acaf1fe94767")
+			(uuid "54a265eb-e648-5461-80d9-16a0536b1d64")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR071")
+					(reference "#PWR087")
 					(unit 1)
 				)
 			)
@@ -12133,7 +12210,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "eb144fbe-23ba-57b7-916a-e9826b7bad85")
-		(property "Reference" "#PWR072"
+		(property "Reference" "#PWR088"
 			(at 299.72 158.75 0)
 			(effects
 				(font
@@ -12178,12 +12255,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "252c280e-4004-519a-83ae-58a632752e24")
+			(uuid "70a98057-3f92-542d-8a62-a07cd2a4dcdd")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR072")
+					(reference "#PWR088")
 					(unit 1)
 				)
 			)
@@ -12198,7 +12275,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "f1b17de6-64d1-5309-9d6a-45cdab9cbbc6")
-		(property "Reference" "#PWR073"
+		(property "Reference" "#PWR089"
 			(at 436.88 140.97 0)
 			(effects
 				(font
@@ -12243,12 +12320,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3552a9a4-f850-58aa-b408-7cc1b3de3b24")
+			(uuid "20ecef73-1a6f-5751-a909-6a6ef67c51fb")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR073")
+					(reference "#PWR089")
 					(unit 1)
 				)
 			)
@@ -12263,7 +12340,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "6644ceb6-bd75-5e82-8eef-929d244df9f2")
-		(property "Reference" "#PWR074"
+		(property "Reference" "#PWR090"
 			(at 449.58 138.43 0)
 			(effects
 				(font
@@ -12308,12 +12385,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3e2baf76-cdaa-53dd-9ee3-27b5442bf58b")
+			(uuid "bad37778-e121-5000-a98a-2e49a511ed1b")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR074")
+					(reference "#PWR090")
 					(unit 1)
 				)
 			)
@@ -12328,7 +12405,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "4a0347c7-2966-5b95-bbb5-9bd52e29fbce")
-		(property "Reference" "#PWR075"
+		(property "Reference" "#PWR091"
 			(at 462.28 166.37 0)
 			(effects
 				(font
@@ -12373,12 +12450,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "57fab2b0-8d07-52af-8d51-f66e809d660c")
+			(uuid "10e80e57-70df-575b-abac-932287fefe25")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR075")
+					(reference "#PWR091")
 					(unit 1)
 				)
 			)
@@ -12393,7 +12470,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "3c8457d0-9f95-5748-9430-d332389b72f0")
-		(property "Reference" "#PWR076"
+		(property "Reference" "#PWR092"
 			(at 477.52 140.97 0)
 			(effects
 				(font
@@ -12438,12 +12515,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2385e176-0644-5360-9693-636d913913c1")
+			(uuid "2750af54-bd8a-5183-a0a4-a8d8a5932287")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR076")
+					(reference "#PWR092")
 					(unit 1)
 				)
 			)
@@ -12458,7 +12535,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "a1670fd3-d529-57c2-90bd-492e750fc463")
-		(property "Reference" "#PWR077"
+		(property "Reference" "#PWR093"
 			(at 477.52 161.29 0)
 			(effects
 				(font
@@ -12503,12 +12580,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7649cd6d-e7a1-582d-ae7a-e15628d8f212")
+			(uuid "ab6e1c68-2c45-5418-95bc-5b37d4ae6700")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR077")
+					(reference "#PWR093")
 					(unit 1)
 				)
 			)
@@ -12523,7 +12600,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "468f6c82-2886-594b-99cc-45e0dcf4c2f1")
-		(property "Reference" "#PWR078"
+		(property "Reference" "#PWR094"
 			(at 317.5 102.87 0)
 			(effects
 				(font
@@ -12568,12 +12645,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1b6f16a0-1c19-518a-93c4-6e9886724e48")
+			(uuid "09c3f3f8-5d47-584b-a950-38c0bbf9a0c1")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR078")
+					(reference "#PWR094")
 					(unit 1)
 				)
 			)
@@ -12588,7 +12665,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "b728eea1-a294-5c7e-9a74-5cea72dcf84a")
-		(property "Reference" "#PWR079"
+		(property "Reference" "#PWR095"
 			(at 373.38 120.65 0)
 			(effects
 				(font
@@ -12633,12 +12710,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f6ce03b3-7e56-5143-8bf5-271d985210ac")
+			(uuid "4a62c9c8-4723-513f-876a-b26c0f1a5ffc")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR079")
+					(reference "#PWR095")
 					(unit 1)
 				)
 			)
@@ -12653,7 +12730,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "0fe1d355-10c0-504d-a139-72c7681cc319")
-		(property "Reference" "#PWR080"
+		(property "Reference" "#PWR096"
 			(at 351.79 283.21 0)
 			(effects
 				(font
@@ -12698,12 +12775,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f1f683be-0afd-59bf-a58b-c7f4b2f8f1ee")
+			(uuid "af625859-e3aa-52cd-9321-3fa13eaae488")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR080")
+					(reference "#PWR096")
 					(unit 1)
 				)
 			)
@@ -12718,7 +12795,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "429a7617-e2f8-5200-9162-f5aaeeecc5bc")
-		(property "Reference" "#PWR081"
+		(property "Reference" "#PWR097"
 			(at 345.44 290.83 0)
 			(effects
 				(font
@@ -12763,12 +12840,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ae96d564-0b17-5008-b2f3-ecd1f5032125")
+			(uuid "4bc7a0d9-4b94-5f2d-9505-25116be8dfac")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR081")
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)
@@ -12783,7 +12860,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "4a942e6d-1e69-547b-a71e-b892a41ce69e")
-		(property "Reference" "#PWR082"
+		(property "Reference" "#PWR098"
 			(at 358.14 290.83 0)
 			(effects
 				(font
@@ -12828,12 +12905,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "adcafe84-0c0e-5fb6-a0fd-c2b1d224727e")
+			(uuid "178cfd25-1856-54e6-97ff-de0202141511")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR082")
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
@@ -12848,7 +12925,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "3937c7c5-4416-5888-902c-8979da95afab")
-		(property "Reference" "#PWR083"
+		(property "Reference" "#PWR099"
 			(at 307.34 311.15 0)
 			(effects
 				(font
@@ -12893,12 +12970,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5431bd07-232e-5a98-9f4e-3092a8584d8f")
+			(uuid "2153da87-9dac-5888-a6ef-909181b744c4")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR083")
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)
@@ -12913,7 +12990,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "77f6d021-96fb-5e84-82fa-3e5edcd5cfaa")
-		(property "Reference" "#PWR084"
+		(property "Reference" "#PWR100"
 			(at 454.66 262.89 0)
 			(effects
 				(font
@@ -12958,12 +13035,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b7bca0c6-09ad-5260-b8a2-d7929d3a5a4b")
+			(uuid "a641fa88-ffe1-5aba-bf99-38dd0649b775")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR084")
+					(reference "#PWR100")
 					(unit 1)
 				)
 			)
@@ -12978,7 +13055,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "065cdae3-d10e-5acf-90a6-22f6679d5c72")
-		(property "Reference" "#PWR085"
+		(property "Reference" "#PWR101"
 			(at 487.68 308.61 0)
 			(effects
 				(font
@@ -13023,12 +13100,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "210eb8db-5878-58b2-a6a1-dfe589ac5333")
+			(uuid "bc730cad-b42a-50dd-9a96-20fbdc082e80")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR085")
+					(reference "#PWR101")
 					(unit 1)
 				)
 			)
@@ -13043,7 +13120,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "c5516895-d731-5831-9162-676587810c1a")
-		(property "Reference" "#PWR086"
+		(property "Reference" "#PWR102"
 			(at 129.54 240.03 90)
 			(effects
 				(font
@@ -13088,12 +13165,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "7e4e65f0-a15e-5743-ae87-9e2ae9be727e")
+			(uuid "31a15160-2910-5aa3-a92a-8404c97631cf")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR086")
+					(reference "#PWR102")
 					(unit 1)
 				)
 			)
@@ -13108,7 +13185,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "04acd95c-56b3-5772-8da9-4ab8bc020513")
-		(property "Reference" "#PWR087"
+		(property "Reference" "#PWR103"
 			(at 129.54 245.11 90)
 			(effects
 				(font
@@ -13153,12 +13230,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "54a265eb-e648-5461-80d9-16a0536b1d64")
+			(uuid "c42cc14e-527b-5bab-bcb4-84e9a0aecbf7")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR087")
+					(reference "#PWR103")
 					(unit 1)
 				)
 			)
@@ -13173,7 +13250,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "3d547e3a-d097-5b96-9ed4-8dcfea9f46a5")
-		(property "Reference" "#PWR088"
+		(property "Reference" "#PWR104"
 			(at 129.54 250.19 90)
 			(effects
 				(font
@@ -13218,12 +13295,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "70a98057-3f92-542d-8a62-a07cd2a4dcdd")
+			(uuid "2e44ecc3-bc7d-53e1-adc1-14909a664422")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR088")
+					(reference "#PWR104")
 					(unit 1)
 				)
 			)
@@ -13238,7 +13315,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "52a4408a-a2eb-5748-a07e-ff8360223959")
-		(property "Reference" "#PWR089"
+		(property "Reference" "#PWR105"
 			(at 129.54 255.27 90)
 			(effects
 				(font
@@ -13283,12 +13360,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "20ecef73-1a6f-5751-a909-6a6ef67c51fb")
+			(uuid "4be808e4-19b1-541c-a75f-275a40a02ccd")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR089")
+					(reference "#PWR105")
 					(unit 1)
 				)
 			)
@@ -13303,7 +13380,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "b31fc387-b338-5104-aed8-fcd11bf4fc7e")
-		(property "Reference" "#PWR090"
+		(property "Reference" "#PWR106"
 			(at 129.54 260.35 90)
 			(effects
 				(font
@@ -13348,12 +13425,77 @@
 			)
 		)
 		(pin "1"
-			(uuid "bad37778-e121-5000-a98a-2e49a511ed1b")
+			(uuid "66c272e4-da9c-50c3-b106-c21cc4cf663a")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR090")
+					(reference "#PWR106")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 63.5 261.62 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "8cf5c639-2a09-58bb-ac49-e56894bc85f4")
+		(property "Reference" "#PWR107"
+			(at 63.5 267.97 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 58.4855 261.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 63.5 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 63.5 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 63.5 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "50c91d70-d53f-5797-8ced-9bf3a88648bf")
+		)
+		(instances
+			(project "FujiNet-PCjr-Rev0"
+				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
+					(reference "#PWR107")
 					(unit 1)
 				)
 			)
@@ -13368,7 +13510,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "dcc342b4-7dfb-5657-a331-36f3e82e2be6")
-		(property "Reference" "#PWR091"
+		(property "Reference" "#PWR108"
 			(at 63.5 265.43 90)
 			(effects
 				(font
@@ -13413,12 +13555,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "10e80e57-70df-575b-abac-932287fefe25")
+			(uuid "393b2cec-5b01-51f9-8105-9869e78de671")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR091")
+					(reference "#PWR108")
 					(unit 1)
 				)
 			)
@@ -13433,7 +13575,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "346a903a-e676-59dd-82ef-84982c5cdc0f")
-		(property "Reference" "#PWR092"
+		(property "Reference" "#PWR109"
 			(at 63.5 262.89 90)
 			(effects
 				(font
@@ -13478,12 +13620,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2750af54-bd8a-5183-a0a4-a8d8a5932287")
+			(uuid "fa86fee7-1e6a-5f52-823d-43ebb7276a92")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR092")
+					(reference "#PWR109")
 					(unit 1)
 				)
 			)
@@ -13498,7 +13640,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "525450c5-bb56-5af1-aa9e-75971a7176f6")
-		(property "Reference" "#PWR093"
+		(property "Reference" "#PWR110"
 			(at 63.5 260.35 90)
 			(effects
 				(font
@@ -13543,12 +13685,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ab6e1c68-2c45-5418-95bc-5b37d4ae6700")
+			(uuid "7028ba09-bda2-52c8-9764-886f84e68042")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR093")
+					(reference "#PWR110")
 					(unit 1)
 				)
 			)
@@ -13563,7 +13705,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "92baef8c-1396-5df4-a87d-3030195078d7")
-		(property "Reference" "#PWR094"
+		(property "Reference" "#PWR111"
 			(at 63.5 257.81 90)
 			(effects
 				(font
@@ -13608,12 +13750,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "09c3f3f8-5d47-584b-a950-38c0bbf9a0c1")
+			(uuid "6855fd13-4fbd-5ebb-bccb-7da80c415093")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR094")
+					(reference "#PWR111")
 					(unit 1)
 				)
 			)
@@ -13628,7 +13770,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "869ed293-6d44-5330-81ec-045574757a94")
-		(property "Reference" "#PWR095"
+		(property "Reference" "#PWR112"
 			(at 63.5 255.27 90)
 			(effects
 				(font
@@ -13673,12 +13815,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4a62c9c8-4723-513f-876a-b26c0f1a5ffc")
+			(uuid "ed26b22f-036b-566a-a7c2-42c55cfb54d4")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR095")
+					(reference "#PWR112")
 					(unit 1)
 				)
 			)
@@ -13693,7 +13835,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "a7e61786-90f3-5875-a1f3-68ee691e2eb7")
-		(property "Reference" "#PWR096"
+		(property "Reference" "#PWR113"
 			(at 223.52 255.27 90)
 			(effects
 				(font
@@ -13738,12 +13880,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "af625859-e3aa-52cd-9321-3fa13eaae488")
+			(uuid "d018e0e7-682d-5d14-bfda-3f623b3da139")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR096")
+					(reference "#PWR113")
 					(unit 1)
 				)
 			)
@@ -13758,7 +13900,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "6c8374a8-a029-5880-96a5-de7bbf70ac3c")
-		(property "Reference" "#PWR097"
+		(property "Reference" "#PWR114"
 			(at 243.84 270.51 0)
 			(effects
 				(font
@@ -13803,12 +13945,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "4bc7a0d9-4b94-5f2d-9505-25116be8dfac")
+			(uuid "b5027f6a-5be2-5d85-8545-0bb43be6a42a")
 		)
 		(instances
 			(project "FujiNet-PCjr-Rev0"
 				(path "/12be2d53-4c9a-5165-8a86-7616b1984118/c90048d1-15bc-5e6d-ab78-f55338b0b4c1"
-					(reference "#PWR097")
+					(reference "#PWR114")
 					(unit 1)
 				)
 			)
@@ -15343,6 +15485,17 @@
 	)
 	(wire
 		(pts
+			(xy 66.04 261.62)
+			(xy 63.5 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "767832e7-937b-55da-b95b-fa0632d4b09a")
+	)
+	(wire
+		(pts
 			(xy 66.04 259.08)
 			(xy 63.5 259.08)
 		)
@@ -15395,6 +15548,28 @@
 			(type default)
 		)
 		(uuid "60cb1878-ccaa-5766-8cf1-4f181dc43e7b")
+	)
+	(wire
+		(pts
+			(xy 81.28 261.62)
+			(xy 86.36 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8361e094-328a-524c-b37d-5f9af7321693")
+	)
+	(wire
+		(pts
+			(xy 86.36 261.62)
+			(xy 86.36 274.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0929f56-aef1-53e2-8b0b-e0e06739aadd")
 	)
 	(wire
 		(pts
@@ -16711,6 +16886,28 @@
 			(justify left bottom)
 		)
 		(uuid "5ca2ab3f-b1b9-510d-ab2f-22799fcf5252")
+	)
+	(label "RAM_EN_N"
+		(at 82.55 261.62 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ad487a74-a18b-5c98-9d65-a03a7266eb2c")
+	)
+	(hierarchical_label "RAM_EN_N"
+		(shape output)
+		(at 86.36 274.32 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b86f9e43-1968-5cdc-b667-52e948a72dd0")
 	)
 	(label "RP_SEL"
 		(at 204.47 256.54 0)

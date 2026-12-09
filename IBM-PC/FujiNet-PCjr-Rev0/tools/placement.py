@@ -12,6 +12,7 @@ are named by their design.py key, so a reference change never moves a part.
   north-east    the ESP32-S3-WROOM-1, its antenna flush with the top edge over a copper-free band
   east edge     USB-C and the microSD (mouths at the case wall, toward the PCjr's back), the USB bridge
   west edge     the status LED (lens toward the user), the DIP switch, the buttons along the top
+  west, middle  the expansion RAM: the SRAM (pins north / south) and its 74HCT151 east of it, under the DIP switch
   east, middle  the power block: the fuses, the TPS2116 mux, the RP's LDO, the buck
 """
 import math
@@ -55,6 +56,12 @@ RP_ISLAND = [(X0, 48.0), (122.0, 48.0), (122.0, 62.0 + DY), (135.4, 62.0 + DY), 
              (X0, 89.5 + DY)]
 # +5V (the mux's output, the buck's and the LDO's input): the power block
 P5_ISLAND = [(135.8, 58.4 + DY), (147.8, 58.4 + DY), (147.8, 77.2 + DY), (135.8, 77.2 + DY)]
+# PCJR_5V (the PCjr's +5V, ahead of the fuse): the expansion RAM's supply, under the west block and along the
+# connector to pin A6, whose plated hole joins it on In2; over the +3V3_RP island (higher priority).  The notch
+# north-east keeps clear of R_DIP5's via, the step south of the RAM of the A0-A7 switch's and C_SWL's VCC vias;
+# the south edge stays 0.5 mm off the B row's pads
+RAM5V_ISLAND = [(X0, 62.0), (80.3, 62.0), (80.3, 62.4 + DY), (86.4, 62.4 + DY), (86.4, 75.4 + DY), (76.6, 75.4 + DY),
+                (76.6, 89.5 + DY), (89.3, 89.5 + DY), (89.3, 99.7), (X0, 99.7)]
 
 # The RP2354B macro (FujiNet-StudioII / O2 / C1P / ISA Rev0's), relative to the RP centre, for the RP at rotation 90
 RP_MACRO = [
@@ -136,7 +143,7 @@ def do_placement(place_at):
     # gen_pcb.graft_parts() from tools/rpi_core_graft.sexpr, relative to U_RP
 
     # ---------------- north-west: the DIP switch; the CLK strap, the LED and the pads north of the RP ----------
-    place('SW_DIP', 74.0, 56.0, 0)
+    place('SW_DIP', 73.9, 57.27, 270)             # EasyEDA's frame turned into a column: pins 1-5 where the 5-way's were
     place('RN_DIP', 82.0, 54.0, 90)
     place('R_DIP5', 82.0, 59.4, 90)
     place('R_CLK', 106.6, 51.0, 0)            # GP33 is the north side's east end: its strap north, past the band
@@ -168,11 +175,12 @@ def do_placement(place_at):
     place('C_EN', 133.6 + ES, 53.4, 90)
 
     # ---------------- the west edge: the status LED (lens toward the user) and its buffer ----------------
-    place('D_WS', X0 + 0.9, 82.0, 270)
-    place('R_WS', 55.4, 82.0, 90)
-    place('C_WS', 55.4, 78.2, 0)
-    place('U_LEDBUF', 59.4, 82.6, 0)
-    place('C_LEDBUF', 59.4, 86.0, 0)
+    # south of the RAM's fan-in, west of the connector's peg; +5V and the data line come along the bottom edge
+    place('D_WS', X0 + 0.9, 93.0, 270)
+    place('R_WS', 55.4, 93.0, 90)
+    place('C_WS', 55.4, 89.2, 0)
+    place('U_LEDBUF', 59.4, 93.6, 0)
+    place('C_LEDBUF', 59.4, 97.0, 0)
 
     # ---------------- the east edge: USB-C, microSD ----------------
     place('J_USB', X1 - 3.2, 57.0, 90)
@@ -216,6 +224,14 @@ def do_placement(place_at):
     place('C_LDOOUT', 123.6 + ES, 64.8, 0)
     place('TP_3V3', 120.4 + ES, 72.6, 0)
 
+    # ---------------- west, middle: the expansion RAM, on the PCjr side (its lines tap the slot's copper) ----------
+    place('U_RAM', 63.0, 68.5, 90)                # pins 1-16 south, 17-32 north
+    place('C_RAM', 53.5, 60.3, 0)                 # by VCC (pin 32, the north row's west end)
+    place('C_RAMBULK', 56.5, 60.3, 0)
+    place('U_RAMDEC', 79.0, 70.0, 270)            # the selects (A17-A19) south-west, E* and Y* north toward the DIP / SRAM
+    place('C_RAMDEC', 85.4, 71.2, 90)             # east of VCC (pin 16): the slot's A0/A1 lines run south of it
+    place('R_RAMEN', 75.5, 63.6, 0)               # E*'s pull-up, between the DIP's RAM switch and the '151
+
     # layout experiments: PLACEMENT_OVERRIDES='{"KEY": [x, y, rot], ...}' moves parts after the table above
     import json, os
     for key, (x, y, r) in json.loads(os.environ.get('PLACEMENT_OVERRIDES', '{}')).items():
@@ -231,4 +247,4 @@ def place_of(key):
 
 # JLCPCB's order number: none (JLCPCB stopped printing order numbers in May 2026; no "JLCJLCJLCJLC" text).
 JLC_ORDER = None
-FIDUCIALS = [('FID1', 62.0, 64.0 + DY), ('FID2', 170.0 + E, 92.0 + DY), ('FID3', 54.0, 92.0 + DY)]
+FIDUCIALS = [('FID1', 57.0, 57.0), ('FID2', 170.0 + E, 92.0 + DY), ('FID3', 53.0, 97.6 + DY)]   # FID1 west of the DIP

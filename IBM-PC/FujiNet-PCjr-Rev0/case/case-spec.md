@@ -11,7 +11,7 @@ the next sidecar, the bottom edge sits on the desk.
   PCjr. The pin shroud stands out of a window in the front and takes the next sidecar.
 - **USB-C and the microSD are in the east wall** (toward the PCjr's back), **the status LED's lens in the west wall**
   (toward the user).
-- **The DIP switch** (I/O base, ROM base, FD4) has a window in the front plate. **The four buttons** (RESET, BOOTSEL,
+- **The DIP switch** (I/O base, ROM base, FD4, RAM) has a window in the front plate. **The four buttons** (RESET, BOOTSEL,
   S3 EN, S3 BOOT) sit under 2.4 mm poke holes; with a sidecar fitted after this one, both are under it.
 
 **Nothing was measured for this shell:** no PCjr, no AMP connector, no printed shell.

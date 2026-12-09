@@ -245,6 +245,22 @@ def cb3t_symbol():
     return sym
 
 
+# The CY62148E (datasheet Figure 1; EasyEDA's C2947424 agrees, verify_pin_tables) by function: the address on the left in
+# the chip's own order; OE* / WE* over the data on the right, CE* under it; VCC / VSS underneath
+def sram_symbol():
+    num = {nm: pin for pin, nm in D.SRAM_PIN.items()}
+    et = lambda nm: 'power_in' if nm in ('VCC', 'VSS') else 'bidirectional' if nm.startswith('IO') else 'input'
+    shown = lambda nm: {'CE': '~{CE}', 'OE': '~{OE}', 'WE': '~{WE}'}.get(nm, nm.replace('IO', 'I/O'))
+    pin = lambda nm: (str(num[nm]), shown(nm), et(nm))
+    left = [pin('A%d' % k) for k in range(19)]
+    right = [pin('OE'), pin('WE'), None] + [pin('IO%d' % k) for k in range(8)] + [None, pin('CE')]
+    sym, pl = _box('CY62148E', 'CY62148ELL-45ZSXI', 'TSOP-II-32_21.0x10.2mm_P1.27mm', D.BY_KEY['U_RAM'].ds,
+                   '512K x 8 static RAM, 4.5-5.5 V, 45 ns (Infineon / Cypress CY62148E, 32-pin TSOP II)', left, right,
+                   [pin('VCC'), None, pin('VSS')], w=20.32, pitch=2.54)
+    assert {str(find(p, 'number')[1]) for p in pl} == {str(n) for n in D.SRAM_PIN}
+    return sym
+
+
 # The SK6812SIDE-A-RVS (datasheet: 1 DIN, 2 VDD, 3 DOUT, 4 GND; EasyEDA's C2890037 agrees): DIN left, DOUT
 # right, VDD on top, GND under
 def sk6812side_symbol():
@@ -390,7 +406,8 @@ def project_symbols(stock=None):
     sw = cb3t_symbol()
     led = sk6812side_symbol()
     la = probe_symbol(stock['Connector_Generic:Conn_02x10_Odd_Even'])
-    mine = [hdr, sd, rpx, s3, usbc, sw, led, la]
+    ram = sram_symbol()
+    mine = [hdr, sd, rpx, s3, usbc, sw, led, la, ram]
     lib = ['kicad_symbol_lib', ['version', 20241209], ['generator', Q('fujinet_gen')],
            ['generator_version', Q('1.0')]] + mine
     open(os.path.join(PRJ, D.LIB + '.kicad_sym'), 'w').write(dump(lib) + '\n')
@@ -455,10 +472,12 @@ def verify_pin_tables(syms):
     for pin, nm in ((1, 'GND'), (2, 'VOUT'), (3, 'VIN1'), (4, 'PR1'), (5, 'MODE'), (6, 'VIN2'), (7, 'VOUT'), (8, 'ST')):
         if mux[str(pin)] != nm:                  # TPS2116 datasheet 5 (pin functions)
             raise SystemExit('TPS2116DRL pin %d is %r, want %s' % (pin, mux[str(pin)], nm))
-    # the two hand-made symbols against EasyEDA's pin names for the parts JLCPCB places (the cached
-    # component data tools/audit/jlc/measure_rotations.py fetched)
+    # the hand-made symbols (and the stock '151, drawn under the 74LS151's names) against EasyEDA's pin names for the
+    # parts JLCPCB places (the cached component data tools/audit/jlc/measure_rotations.py fetched)
     for lcsc, sym, alias in (('C15298', D.LIB + ':SN74CB3T3245', {'~{OE}': 'OE#'}),
-                             ('C2890037', D.LIB + ':SK6812SIDE', {})):
+                             ('C2890037', D.LIB + ':SK6812SIDE', {}),
+                             ('C2947424', D.LIB + ':CY62148E', {'~{CE}': 'CE#', '~{OE}': 'OE#', '~{WE}': 'WE#'}),
+                             ('C547364', '74xx:74LS151', {'Z': 'Y', '~{Z}': '#Y', '~{E}': '#E'})):
         ee = easyeda_pin_names(lcsc)
         mine = {num: alias.get(nm, nm) for num, nm in pin_names(syms[sym]).items()}
         if ee and mine != ee:

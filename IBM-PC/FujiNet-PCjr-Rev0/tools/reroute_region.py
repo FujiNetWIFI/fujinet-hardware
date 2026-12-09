@@ -4,8 +4,9 @@ vias (stitch_gnd.py puts them back), drop every unlocked track and via of the na
 neighbours walling them in), route just those nets with Freerouting against everything else (tools/fr_subset.py:
 the rest is fixed copper), then the finisher, the tidy-up, the stitching, the fills and DRC as route_board.sh ends.
 
-Usage: python3 tools/reroute_region.py NET[,NET...] [--passes N] [--no-route] [--locked-too]
-       (net names as the board has them, e.g. /RP_A10,/rp-core/RUN)
+Usage: python3 tools/reroute_region.py NET[,NET...] [--passes N] [--no-route] [--locked-too] [--keepout x,y;...[|x,y;...]]
+       (net names as the board has them, e.g. /RP_A10,/rp-core/RUN; --keepout: polygons (mm, '|' between them)
+       Freerouting keeps these nets out of; the finisher does not see it, since a rule area binds every net's copper)
 """
 import argparse, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,6 +40,7 @@ def main():
     ap.add_argument('--no-route', action='store_true', help='skip Freerouting: drop the nets\' copper, then finish')
     ap.add_argument('--locked-too', action='store_true', help='drop the nets\' locked copper as well (an earlier '
                     'fr_subset run locks what it drew; signal nets only: gen_pcb locks plane fan-out)')
+    ap.add_argument('--keepout', default='', help='x,y;x,y;...[|x,y;...] (mm): regions the re-routed nets stay out of')
     a = ap.parse_args()
     nets = a.nets.split(',')
     stitch = {str(G.uid('stitch', i)) for i in range(4000)}
@@ -62,7 +64,8 @@ def main():
     print('reroute_region: dropped %d stitching vias, %d items on %d nets' % (dropped['stitch'], dropped['copper'],
                                                                              len(nets)))
     if not a.no_route:
-        run('python3', 'tools/fr_subset.py', ','.join(nets), '--passes', a.passes)
+        run('python3', 'tools/fr_subset.py', ','.join(nets), '--passes', a.passes,
+            *(['--keepout', a.keepout] if a.keepout else []))
     restore_pours()
     run('python3', 'tools/drc_fix.py')
     run('python3', 'tools/finish_route.py')

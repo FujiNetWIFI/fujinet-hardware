@@ -23,6 +23,13 @@ is at 5 V while the card's rails ramp; every line reaches the RP through an SN74
 Hooks for later firmware (both ship OPEN): GP36 through a spare channel and JP_RDY to READY; GP38 through a spare
 channel to HOOK_IRQ and two solder jumpers to IRQ2 / IRQ7.
 
+Expansion RAM (the memory sheet), independent of the RP: a 512K x 8 SRAM straight on the PCjr side of the channel at
+20000h-9FFFFh (128K-640K), as BackBit's IBM-PCjr-512KB sidecar: a 74HCT151 looks A19..A17 up (inputs 1-4 high) and
+drives the SRAM's CE*, -MEMR is its OE*, -MEMW its WE*; A0-A18 to its address pins (in the layout's order), so
+80000h-9FFFFh takes the cells 00000h-1FFFFh would, which the '151 never selects.  The DIP switch's sixth position (RAM, ON = enabled) is the '151's E*.  Powered from the PCjr's +5V
+ahead of the card's fuse (the 0.5 A PTC's 0.7 ohm would sag a 4.5 V-minimum SRAM in a WiFi burst), so it lives only
+while the PCjr is on; no READY (zero wait states) and no -CARD SLCTD (README).
+
 PCjr I/O channel (IBM PCjr Technical Reference p.2-22; jr-IDE and BackBit agree; tools/audit/edge_pinout.py):
   A1 D0, A2 +12V, A3 D3, A4 D5, A5 D6, A6 +5V, A7 A1, A8 A3, A9 A4, A10 GND, A11 A7, A12 A9, A13 A10, A14 DRQ0,
   A15 A13, A16 A14, A17 A16, A18 GND, A19 A18, A20 -IOR, A21 -IOW, A22 GND, A23 HLDA, A24 CLK, A25 RESET, A26 +5V,
@@ -44,10 +51,11 @@ NC = None  # explicit no-connect
 
 SHEETS = [  # (file stem, title, page) -- in signal-flow order, the bus side first
     ('pcjr-bus', 'PCjr I/O channel: pass-through, bus switches, hooks', 2),
-    ('rp-core', 'RP2354B: GPIO, core, RUN, SWD', 3),
-    ('fujinet', 'FujiNet (ESP32-S3), microSD', 4),
-    ('usb', 'USB-C + CP2102N', 5),
-    ('power', 'Power: USB / PCjr mux, S3 buck, RP LDO', 6),
+    ('memory', 'Expansion RAM: 512K at 20000h-9FFFFh', 3),
+    ('rp-core', 'RP2354B: GPIO, core, RUN, SWD', 4),
+    ('fujinet', 'FujiNet (ESP32-S3), microSD', 5),
+    ('usb', 'USB-C + CP2102N', 6),
+    ('power', 'Power: USB / PCjr mux, S3 buck, RP LDO', 7),
 ]
 SHEET_ORDER = [s[0] for s in SHEETS]
 
@@ -64,6 +72,7 @@ RP_RAIL = '+3V3_RP'   # IOVDD x8, QSPI_IOVDD, USB_OTP_VDD, ADC_AVDD, VREG_VIN, t
 RP_IO_RAIL = RP_CORE_RAIL = RP_RAIL
 S3_RAIL = '+3V3'      # the TLV62569 buck: ESP32-S3, CP2102N, microSD
 EDGE_5V = 'PCJR_5V'   # the PCjr's +5V (A6, A26), before its fuse
+RAM_RAIL = EDGE_5V      # the expansion RAM's supply: the PCjr's +5V ahead of the card's fuse
 
 # ---- the PCjr I/O channel -----------------------------------------------------------------------------
 # pad -> net (NC = not connected on this card).  Pads are named A1-A30 / B1-B30 (footprint and symbol).
@@ -188,7 +197,8 @@ MFR = {'RP2354B': 'Raspberry Pi', 'CC0603KRX7R9BB104': 'YAGEO', 'CL10A106KP8NNNC
        'CP2102N-A02-GQFN28R': 'Silicon Labs', 'UMH3N': 'Jiangsu Changjing (JSCJ)',
        'USBLC6-2SC6': 'STMicroelectronics', 'BAT54C,215': 'Nexperia', 'SWPA4030S2R2MT': 'Sunlord',
        'SN74CB3T3245PWR': 'Texas Instruments', 'TPS2116DRLR': 'Texas Instruments',
-       'SMD1206B110TFT': 'Brightking', 'SMD1206B050TF': 'Brightking', '2.54-5P TPGT': 'SHOU HAN', 'SN74AHCT1G125DBVR': 'Texas Instruments'}
+       'SMD1206B110TFT': 'Brightking', 'SMD1206B050TF': 'Brightking', '2.54-6P TPGT': 'SHOU HAN', 'SN74AHCT1G125DBVR': 'Texas Instruments',
+       'CY62148ELL-45ZSXI': 'Infineon (Cypress)', '74HCT151D,653': 'Nexperia'}
 for _v in list(RES.values()) + list(RES0402.values()):
     MFR.setdefault(_v[0], 'UNI-ROYAL')
 
@@ -330,12 +340,13 @@ LA_NETS = []
 
 # =========================================================================
 sheet('rp-core')
-# -- the J3 jumpers as a 5-way DIP switch: ON = fitted (to GND); 10k pull-ups beside the RP's own
-add('SW', 'Switch:SW_DIP_x05', 'IO0 IO1 ROM0 ROM1 FD4', FP('SW_DIP_SPSTx05_SMD_P2.54mm_HX'),
-    {1: 'JMP_IO0', 2: 'JMP_IO1', 3: 'JMP_ROM0', 4: 'JMP_ROM1', 5: 'JMP_FD4',
-     6: 'GND', 7: 'GND', 8: 'GND', 9: 'GND', 10: 'GND'},
-    mpn='2.54-5P TPGT', lcsc='C6331175', desc='I/O base, ROM segment, FD4 (ON = fitted; all OFF = 2C0h, CC00h)',
-    key='SW_DIP')
+# -- the J3 jumpers as the first five positions of a 6-way DIP switch: ON = fitted (to GND); 10k pull-ups beside the
+# RP's own.  The sixth (RAM) enables the expansion RAM: its pull-up is on the memory sheet, on the RAM's rail
+add('SW', 'Switch:SW_DIP_x06', 'IO0 IO1 ROM0 ROM1 FD4 RAM', FP('SW_DIP_SPSTx06_SMD_P2.54mm_HX'),
+    {1: 'JMP_IO0', 2: 'JMP_IO1', 3: 'JMP_ROM0', 4: 'JMP_ROM1', 5: 'JMP_FD4', 6: 'RAM_EN_N',
+     7: 'GND', 8: 'GND', 9: 'GND', 10: 'GND', 11: 'GND', 12: 'GND'},
+    mpn='2.54-6P TPGT', lcsc='C6331172',
+    desc='I/O base, ROM segment, FD4, expansion RAM (ON = fitted; all OFF = 2C0h, CC00h, no RAM)', key='SW_DIP')
 RN('4x10k', JUMPERS[:4], RP_RAIL, desc='DIP pull-ups', key='RN_DIP')
 R('10k', RP_RAIL, 'JMP_FD4', desc='DIP pull-up (FD4)', key='R_DIP5')
 
@@ -506,6 +517,45 @@ TP('VBUS', 'VBUS', desc='bring-up pad: USB VBUS', key='TP_VBUS')
 TP('+5V', '+5V', desc='bring-up pad: +5V (the mux output)', key='TP_5V')
 TP(RP_RAIL, '+3V3_RP', desc='bring-up pad: +3V3_RP (RP LDO)', key='TP_3V3')
 TP('+3V3', '+3V3', desc='bring-up pad: +3V3 (buck: S3 side)', key='TP_3V3S3')
+
+# =========================================================================
+sheet('memory')
+# -- 512K at 20000h-9FFFFh.  CY62148E pins (datasheet Figure 1, 32-pin TSOP II; the JEDEC 512K x 8 pinout, A17 / A18
+# named the other way round from the AS6C4008's).  An SRAM's address and data lines are interchangeable, so the chip's
+# own names need not match the bus's: SRAM_ADDR / SRAM_DATA say which bus line each chip pin takes.
+SRAM_PIN = {1: 'A17', 2: 'A16', 3: 'A14', 4: 'A12', 5: 'A7', 6: 'A6', 7: 'A5', 8: 'A4', 9: 'A3', 10: 'A2', 11: 'A1',
+            12: 'A0', 13: 'IO0', 14: 'IO1', 15: 'IO2', 16: 'VSS', 17: 'IO3', 18: 'IO4', 19: 'IO5', 20: 'IO6',
+            21: 'IO7', 22: 'CE', 23: 'A10', 24: 'OE', 25: 'A11', 26: 'A9', 27: 'A8', 28: 'A13', 29: 'WE', 30: 'A18',
+            31: 'A15', 32: 'VCC'}
+# chip A<k> <- JR_A<SRAM_ADDR[k]>, IO<k> <-> JR_D<SRAM_DATA[k]>: the order the taps reach the chip from the connector
+# (west along its south side, north up the channel west of pin 1).  On F.Cu A0-A16 arrive west to east from the
+# connector's east end and fan into the south row and, through its gaps, the north row's address pins, then D2 up
+# the channel's east edge and D0 / D1 from the data lines' bend east of it; on B.Cu -MEMW, -MEMR, A18, A19, A17,
+# D7-D3 run under the chip to vias at WE*, OE*, pins 11 / 12 (on to the '151's selects) and IO7-IO3
+SRAM_ADDR = {0: 17, 1: 18, 2: 0, 3: 2, 4: 3, 5: 5, 6: 7, 7: 9, 8: 8, 9: 6, 10: 1, 11: 4, 12: 11, 13: 10, 14: 12,
+             15: 15, 16: 14, 17: 16, 18: 13}
+SRAM_DATA = {0: 2, 1: 0, 2: 1, 3: 3, 4: 4, 5: 5, 6: 6, 7: 7}
+assert sorted(SRAM_ADDR.values()) == list(range(19)) and sorted(SRAM_DATA.values()) == list(range(8))
+_sram_net = {'VSS': 'GND', 'VCC': RAM_RAIL, 'CE': 'RAM_CE_N', 'OE': 'JR_MEMR_N', 'WE': 'JR_MEMW_N'}
+_sram_net.update({'A%d' % k: 'JR_A%d' % v for k, v in SRAM_ADDR.items()})
+_sram_net.update({'IO%d' % k: 'JR_D%d' % v for k, v in SRAM_DATA.items()})
+add('U', '%s:CY62148E' % LIB, 'CY62148ELL-45ZSXI', FP('TSOP-II-32_21.0x10.2mm_P1.27mm'),
+    {pin: _sram_net[name] for pin, name in SRAM_PIN.items()}, mpn='CY62148ELL-45ZSXI', lcsc='C2947424',
+    desc='512K x 8 SRAM, 4.5-5.5 V, 45 ns: the expansion RAM (20000h-9FFFFh)', key='U_RAM',
+    ds='https://www.infineon.com/dgdl/Infineon-CY62148E_MoBL_4-Mbit_(512K_x_8)_Static_RAM-DataSheet-v14_00-EN.pdf')
+# -- the decoder: a 74HCT151 as a lookup table on A19..A17 (S2..S0): I1-I4 (20000h-9FFFFh) high, I0 (the PCjr's own
+# 128K) and I5-I7 (A0000h up) low; Y* is the SRAM's CE*.  E* = the DIP's RAM position: OFF (pulled up) holds Y* high
+DEC_IN = {0: 'GND', 1: RAM_RAIL, 2: RAM_RAIL, 3: RAM_RAIL, 4: RAM_RAIL, 5: 'GND', 6: 'GND', 7: 'GND'}
+_i151 = {0: 4, 1: 3, 2: 2, 3: 1, 4: 15, 5: 14, 6: 13, 7: 12}            # input -> pin (Nexperia 74HCT151 Table 2)
+dec = {_i151[k]: net for k, net in DEC_IN.items()}
+dec.update({5: NC, 6: 'RAM_CE_N', 7: 'RAM_EN_N', 8: 'GND', 9: 'JR_A19', 10: 'JR_A18', 11: 'JR_A17', 16: RAM_RAIL})
+add('U', '74xx:74LS151', '74HCT151', FP('SOIC-16_3.9x9.9mm_P1.27mm'), dec, mpn='74HCT151D,653', lcsc='C547364',
+    desc='expansion RAM decoder: A19..A17 -> CE* (20000h-9FFFFh), E* = the DIP\'s RAM switch', key='U_RAMDEC',
+    ds='https://assets.nexperia.com/documents/data-sheet/74HC_HCT151.pdf')
+R('10k', RAM_RAIL, 'RAM_EN_N', desc='RAM switch pull-up: OFF = the RAM disabled', key='R_RAMEN')
+C('100nF', RAM_RAIL, desc='SRAM decoupling', key='C_RAM')
+C('100nF', RAM_RAIL, desc='74HCT151 decoupling', key='C_RAMDEC')
+C('4.7uF', RAM_RAIL, desc='expansion RAM bulk (PCJR_5V)', key='C_RAMBULK')
 
 # PWR_FLAGs: nets whose drivers are passive pins (the edge, the connector, the fuses, the inductor)
 PWR_FLAG_NETS = ['GND', EDGE_5V, 'PCJR_5V_F', 'VBUS', 'VBUS_F', '+3V3', 'DVDD', 'VREG_AVDD']

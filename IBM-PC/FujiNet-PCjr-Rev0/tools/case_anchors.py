@@ -24,7 +24,8 @@ HEIGHT = {
     'SOT-583-8': 0.6, 'L_Sunlord_SWPA4030S': 3.0, 'ESP32-S3-WROOM-1': 3.25,   # 3.1 +- 0.15 (the module's datasheet)
     'USB_C_Receptacle_HRO_TYPE-C-31-M-12': 3.26, 'TF-SMD_TF-015': 1.85, 'SW_SPST_TS-1187A': 1.5,
     'LED_SK6812SIDE-A_4x1.6mm': 2.0,                       # 4.0 x 1.6 on the board, 2.0 tall (the lens at 1.0)
-    'SW_DIP_SPSTx05_SMD_P2.54mm_HX': 4.0,                  # under its own window in the front plate
+    'SW_DIP_SPSTx06_SMD_P2.54mm_HX': 4.0,                  # under its own window in the front plate
+    'TSOP-II-32_21.0x10.2mm_P1.27mm': 1.2, 'SOIC-16_3.9x9.9mm_P1.27mm': 1.75,
     'SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm': 0.05, 'TestPoint_Pad_D1.5mm': 0.05,
 }
 SHROUD_H = 8.9      # AMP 532773-2 pin shroud above F.Cu: VERIFY (the PCjr adapter's stand-in)

@@ -1,6 +1,6 @@
 """Plane fan-out for gen_pcb.py (FujiNet-PCjr Rev0).
 
-Every SMD pad on a plane net (GND -> In1.Cu; +5V, +3V3, +3V3_RP, DVDD -> the
+Every SMD pad on a plane net (GND -> In1.Cu; +5V, +3V3, +3V3_RP, DVDD, PCJR_5V -> the
 In2 plane and its islands, where gen_pcb.py has checked the island
 under the pad carries that net) gets a short stub and a via, placed here
 geometrically with explicit clearance checks, and written LOCKED so the
@@ -9,7 +9,7 @@ then left with signal nets only -- it is poor at plane fan-out on its own.
 """
 import math
 
-PLANE_NETS = ('GND', '+5V', '+3V3', '+3V3_RP', 'DVDD')
+PLANE_NETS = ('GND', '+5V', '+3V3', '+3V3_RP', 'DVDD', 'PCJR_5V')
 VIA_D, VIA_DRILL = 0.6, 0.3
 STUB_W = 0.3
 CLR = 0.16          # copper clearance kept by the fan-out (rules say 0.15)

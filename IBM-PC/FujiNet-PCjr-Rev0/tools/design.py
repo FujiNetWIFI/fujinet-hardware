@@ -313,6 +313,12 @@ add('J', '%s:PCjr_IO_Channel' % LIB, 'PCjr I/O channel', FP(EDGE_FP), {p: n for 
     mpn='532771-2', desc='PCjr I/O channel, 2 x 30 at 2.54 mm: AMP 532771-2 receptacle (B side, to the PCjr) + '
     'AMP 532773-2 shroud (F side, the next sidecar), pressed through; hand-fitted', bom=False, key='J_ISA',
     ds=PCJR_DS)
+# JLCPCB fits the pair as consigned parts (bought from Connector People, shipped to JLCPCB's warehouse): one
+# JLC BOM / CPL row per part, both on J1's pins, matched by MPN (no LCSC code). PCBWay leaves J1 to the customer.
+CONSIGNED = [   # (suffix to J1's reference, MPN, side, what it is)
+    ('A', '532771-2', 'Bottom', 'receptacle, toward the PCjr'),
+    ('B', '532773-2', 'Top', 'pin shroud, toward the next sidecar'),
+]
 
 # -- the five bus switches: A = the PCjr, B = the RP; OE* low (always on), VCC = +3V3_RP
 for key, chans in SWITCHES:

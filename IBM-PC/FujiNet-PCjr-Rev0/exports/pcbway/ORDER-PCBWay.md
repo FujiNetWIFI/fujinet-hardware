@@ -18,6 +18,9 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
    inductor L1, AOTA-B201610S3R3-101-T (C42411119), swings between in stock and none; its alternate is TDK
    VLS201610HBX-3R3M-1 (C695624). The bus switches U2, U3, U4, U5, U6, SN74CB3T3245PWR (C15298): five per card.
 3. **The hooks** JP1, JP2, JP3 are solder jumpers that ship OPEN: leave them open (the firmware drives neither).
+4. **The AMP pair's names.** The Connector People lists 532771-2 as "box w/actn pin shroud" and 532773-2 as
+   "stacking box 60 pos assy", the reverse of the receptacle / shroud roles given here: check TE's drawings, and
+   fit one pair to a PCjr and the case, before buying more.
 
 ## Board options
 

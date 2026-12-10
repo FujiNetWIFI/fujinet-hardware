@@ -166,7 +166,9 @@ memory reads only in its ROM window and drops every MEMW sample.
 Every assembled part is JLCPCB-assemblable. `docs/sourcing.md` (2026-12-08: 50 lines, none short at JLCPCB for 5
 boards, about USD 30.17 of parts per board).
 - **The I/O channel pair, AMP 532771-2 + 532773-2,** is obsolete: State Electronics / connectorpeople.com stock (the
-  jr-IDE's source). Hand-solder it after assembly, the receptacle on the back.
+  jr-IDE's source). JLCPCB fits it as consigned parts, two rows in its BOM / CPL (J1A, the receptacle on the
+  bottom; J1B, the shroud on the top; `exports/jlcpcb/ORDER-JLCPCB.md`); at PCBWay or by hand it goes on after
+  assembly, the receptacle on the back.
 - **Against the ISA card:** ESP32-S3-WROOM-1-N16R8 (C2913202) for the 1U, a 0.5 A PTC (C269115) on the PCjr's +5V.
 - **The expansion RAM:** CY62148ELL-45ZSXI (C2947424) and 74HCT151D (C547364); the DIP switch is the 6-way sibling
   of the ISA card's 5-way (C6331172). The SRAM is thin at JLC (15 on 2026-12-08): C2952831 is the same part on tape

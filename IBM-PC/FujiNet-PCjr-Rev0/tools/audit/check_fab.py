@@ -2,13 +2,16 @@
 """Gate on the JLCPCB package tools/export.py writes, against the board and design.py:
 
   1. designators: JLC BOM = JLC CPL = PCBWay BOM = PCBWay centroid = the board's assembled parts (every
-     footprint design.py puts in the BOM and does not mark DNP), each exactly once
-  2. JLC BOM: every line has an LCSC code, the one design.py gives its parts
+     footprint design.py puts in the BOM and does not mark DNP), each exactly once; the JLC files add the
+     consigned J1 pair (design.CONSIGNED: J1A, J1B), once each
+  2. JLC BOM: every line has an LCSC code, the one design.py gives its parts; a consigned line has its MPN as
+     the Comment and no LCSC code
   3. the full BOM (FujiNet-PCjr-Rev0-BOM.csv) and the PCBWay BOM: every assembled line has an MPN and a
      manufacturer, design.py's; the PCBWay centroid is KiCad's own centres and rotations, unmodified
   4. JLC CPL: every row has a measured rotation / origin entry (tools/audit/jlc/jlc_rotations.json)
      and sits at the footprint's centre plus that origin offset, turned with the footprint, at its
-     rotation plus the correction; every part on the top side
+     rotation plus the correction; every part on the top side.  A consigned row sits at the centre of J1's
+     pins, at J1's rotation, on design.CONSIGNED's side
   5. drills: the zip's Excellon hit count equals the board's vias + plated and unplated holes
   6. no order-number text: JLCPCB stopped printing order numbers in May 2026 (placement.JLC_ORDER is None),
      so the JLC zip matches PCBWay's file for file
@@ -82,19 +85,26 @@ def main():
     fb = list(csv.DictReader(open(os.path.join(PRJ, D.PROJECT + '-BOM.csv'))))
     wb = list(csv.DictReader(open(os.path.join(W, 'BOM-PCBWay.csv'))))
     wc = list(csv.DictReader(open(os.path.join(W, 'Centroid-PCBWay.csv'))))
-    sets = {'JLC BOM': [r for row in jb for r in refs_of(row['Designator'])],
-            'JLC CPL': [row['Designator'] for row in jc],
-            'PCBWay BOM': [r for row in wb for r in refs_of(row['Designator'])],
-            'PCBWay centroid': [row['Designator'] for row in wc]}
+    edge = D.BY_KEY['J_ISA']
+    cons = {edge.ref + suffix: (mpn, side) for suffix, mpn, side, _ in D.CONSIGNED}
+    want_jlc = sorted(want + list(cons))
+    sets = {'JLC BOM': ([r for row in jb for r in refs_of(row['Designator'])], want_jlc),
+            'JLC CPL': ([row['Designator'] for row in jc], want_jlc),
+            'PCBWay BOM': ([r for row in wb for r in refs_of(row['Designator'])], want),
+            'PCBWay centroid': ([row['Designator'] for row in wc], want)}
     on_board = sorted(r for r in want if r in fps)
     check(on_board == want, '1. every assembled design.py part is on the board (%d)' % len(want))
-    for name, lst in sets.items():
-        check(sorted(lst) == want and len(lst) == len(set(lst)),
-              '1. %s designators = the assembled parts, once each (%d)' % (name, len(lst)))
+    for name, (lst, expect) in sets.items():
+        check(sorted(lst) == expect and len(lst) == len(set(lst)),
+              '1. %s designators = the assembled parts%s, once each (%d)'
+              % (name, ' + the consigned ' + '/'.join(sorted(cons)) if expect is want_jlc else '', len(lst)))
     # ---- 2. / 3. BOM sourcing columns ---------------------------------------------------------------
-    bad = [row['Designator'] for row in jb
-           if any(D.BY_REF[r].lcsc != row['LCSC Part #'] or not row['LCSC Part #'] for r in refs_of(row['Designator']))]
+    bad = [row['Designator'] for row in jb if row['Designator'] not in cons and
+           any(D.BY_REF[r].lcsc != row['LCSC Part #'] or not row['LCSC Part #'] for r in refs_of(row['Designator']))]
     check(not bad, '2. JLC BOM: every line carries its parts\' LCSC code%s' % (' (bad: %s)' % bad if bad else ''))
+    bad = [row['Designator'] for row in jb if row['Designator'] in cons and
+           (row['Comment'] != cons[row['Designator']][0] or row['LCSC Part #'])]
+    check(not bad, '2. JLC BOM: the consigned lines carry their MPN and no LCSC code%s' % (' (bad: %s)' % bad if bad else ''))
     bad = [row['References'] for row in fb if not row['Notes'] and
            (not row['MPN'] or not row['Manufacturer'] or
             any((D.BY_REF[r].mpn, D.BY_REF[r].mfr) != (row['MPN'], row['Manufacturer'])
@@ -113,8 +123,20 @@ def main():
     # ---- 4. JLC CPL ------------------------------------------------------------------------------------
     rot = {(e['footprint'], e['lcsc']): e for e in json.load(open(os.path.join(HERE, 'jlc', 'jlc_rotations.json')))}
     errs = []
+    edge_fp = fps[edge.ref]
+    pins = [pad for pad in edge_fp['pads'] if pad[0] in edge.pins]
+    mid_x = (min(pad[1] for pad in pins) + max(pad[1] for pad in pins)) / 2
+    mid_y = -(min(pad[2] for pad in pins) + max(pad[2] for pad in pins)) / 2
     for row in jc:
         r = row['Designator']
+        if r in cons:
+            if len(pins) != len(edge.pins):
+                errs.append('%s: %d of %d pins on the board' % (edge.ref, len(pins), len(edge.pins)))
+            if abs(mm(row['Mid X']) - mid_x) > 0.002 or abs(mm(row['Mid Y']) - mid_y) > 0.002:
+                errs.append('%s: at (%s, %s), want J1\'s pin centre (%.4f, %.4f)' % (r, row['Mid X'], row['Mid Y'], mid_x, mid_y))
+            if row['Layer'] != cons[r][1] or abs((float(row['Rotation']) - edge_fp['rot'] + 180) % 360 - 180) > 0.01:
+                errs.append('%s: %s %s, want %s %g' % (r, row['Layer'], row['Rotation'], cons[r][1], edge_fp['rot']))
+            continue
         p, f = D.BY_REF[r], fps[r]
         e = rot.get((p.footprint.split(':')[1], p.lcsc))
         if e is None:

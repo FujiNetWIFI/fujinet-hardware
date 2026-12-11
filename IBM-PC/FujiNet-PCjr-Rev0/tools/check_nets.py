@@ -14,7 +14,10 @@ and checks every one of them, plus the PCjr I/O channel's pinout (its own copy, 
 *functions* the netlist reports (GPIOn on the RP2354B, IOn on the S3, the bus switches' A / B pins): each line must
 reach exactly its GPIO through exactly one SN74CB3T3245 channel (-CARD SLCTD to AEN_PIN, which the firmware drives
 in PCjr mode), every switch on the RP's rail with OE* low, CLK_PIN held low through 1k (PCjr mode), the hooks only
-through their (open) solder jumpers, the strobes pulled up.
+through their (open) solder jumpers, the strobes pulled up.  The expansion RAM, which no firmware touches, is checked
+against the PCjr's memory map instead: its address and data pins on the slot's A0-A18 / D0-D7 (in any order: an SRAM's
+lines are interchangeable), OE* / WE* on -MEMR / -MEMW, the '151's straps selecting exactly 20000h-9FFFFh, its enable
+on the DIP switch's sixth position, the RAM on the PCjr's fused +5V and nowhere near the RP.
 
 Firmware that does not yet match this board is reported as NOTE lines, not failures: the README lists the
 changes.
@@ -125,8 +128,8 @@ def main():
     s3_ref = by_value('ESP32-S3-WROOM-1-N16R8')[0]
     edge = by_value('PCjr I/O channel')[0]
     switches = by_value('SN74CB3T3245')
-    dip = by_value('IO0 IO1 ROM0 ROM1 FD4')
-    chk('five SN74CB3T3245 bus switches, one 5-way DIP switch', (len(switches), len(dip)) == (5, 1))
+    dip = by_value('IO0 IO1 ROM0 ROM1 FD4 RAM')
+    chk('five SN74CB3T3245 bus switches, one 6-way DIP switch', (len(switches), len(dip)) == (5, 1))
 
     def rp(gpio):
         for (ref, fnc), net in func_net.items():
@@ -231,12 +234,47 @@ def main():
         net = rp(gpio)
         on_dip = [pin for (ref, pin, _) in nets.get(net, []) if ref in dip]
         chk('%s (GP%d) -> DIP switch %d' % (name, gpio, k + 1), on_dip == [str(k + 1)])
-        chk('DIP switch %d\'s other side on GND' % (k + 1), dip and node_net.get((dip[0], str(10 - k))) == 'GND')
+        chk('DIP switch %d\'s other side on GND' % (k + 1), dip and node_net.get((dip[0], str(12 - k))) == 'GND')
         pulled = any(node_net.get((r, '1')) == rp_rail and node_net.get((r, '2')) == net for r in parts
                      if r.startswith('R') and not r.startswith('RN')) or \
             any(node_net.get((r, str(j))) == net and node_net.get((r, str(9 - j))) == rp_rail
                 for r in parts if r.startswith('RN') for j in range(1, 5))
         chk('%s pulled up (10k) besides the RP\'s own pull-up' % name, pulled)
+    # ---- the expansion RAM: 512K at 20000h-9FFFFh, on the slot side, its own decoder -----------------
+    sram, dec = by_value('CY62148ELL-45ZSXI'), by_value('74HCT151')
+    chk('one CY62148E SRAM and one 74HCT151 decoder', (len(sram), len(dec)) == (1, 1))
+    if sram and dec:
+        sram, dec = sram[0], dec[0]
+        slot = lambda sig: node_net.get((edge, pad_of[sig]))
+        ram = lambda f: func_net.get((sram, f))
+        de = lambda f: func_net.get((dec, f))
+        chk('SRAM A0-A18 on the slot\'s A0-A18 (one each, any order)',
+            sorted(ram('A%d' % k) or '' for k in range(19)) == sorted(slot('A%d' % k) for k in range(19)))
+        chk('SRAM I/O0-7 on the slot\'s D0-D7 (one each, any order)',
+            sorted(ram('I/O%d' % k) or '' for k in range(8)) == sorted(slot('D%d' % k) for k in range(8)))
+        chk('SRAM OE* on -MEMR, WE* on -MEMW', (ram('~{OE}'), ram('~{WE}')) == (slot('-MEMR'), slot('-MEMW')))
+        chk('decoder S0 / S1 / S2 on the slot\'s A17 / A18 / A19',
+            (de('S0'), de('S1'), de('S2')) == (slot('A17'), slot('A18'), slot('A19')))
+        ram_rail = ram('VCC')
+        chk('SRAM and decoder on the slot\'s +5V (PCJR_5V, ahead of the card\'s fuse), VSS / GND on GND',
+            ram_rail == slot('+5V') == 'PCJR_5V' and de('VCC') == ram_rail and (ram('VSS'), de('GND')) == ('GND', 'GND'))
+        sel = {k for k in range(8) if de('I%d' % k) == ram_rail}
+        chk('decoder inputs: high exactly for A19..A17 = 1-4 (20000h-9FFFFh), the rest on GND',
+            sel == {1, 2, 3, 4} and all(de('I%d' % k) == 'GND' for k in set(range(8)) - sel))
+        chk('decoder Y* -> SRAM CE*, nothing else on it; Y open',
+            de('~{Z}') == ram('~{CE}') and {r for r, _, _ in nets.get(ram('~{CE}'), [])} == {sram, dec} and
+            unconnected(de('Z')))
+        en = de('~{E}')
+        on_dip = [pin for (ref, pin, _) in nets.get(en, []) if ref in dip]
+        chk('decoder E* on DIP switch 6, its other side on GND', on_dip == ['6'] and
+            node_net.get((dip[0], '7')) == 'GND')
+        chk('decoder E* pulled up (10k) to the RAM\'s rail: switch 6 OFF = the RAM disabled',
+            any(parts[r][0] == '10k' and {node_net.get((r, '1')), node_net.get((r, '2'))} == {ram_rail, en}
+                for r in parts if r.startswith('R') and not r.startswith('RN')))
+        rp_side = {n for (r, p), n in node_net.items() if r == rp_ref}
+        rp_side |= {func_net.get((sw, 'B%d' % k)) for sw in switches for k in range(1, 9)}
+        chk('the RAM touches no RP-side net (it is on the slot side of the switches)',
+            not ({n for (r, p), n in node_net.items() if r in (sram, dec)} & (rp_side - {'GND'})))
     # ---- LED, the select side-set, the diagnostic UART ----------------------------------------------
     led = pio_define('LED_PIN')
     chk('LED_PIN GP%d -> a resistor -> an LED' % led,

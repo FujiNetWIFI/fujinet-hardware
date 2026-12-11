@@ -15,7 +15,9 @@
      USBLC6's flow-through pins joined; no loop in any USB line's copper
   7. the I/O channel: every line reaches its bus switch (or its hook jumper) on copper from its pin (at most 45 mm,
      55 for D0-D7, and 4 vias); the ten GND pins joined to the In1 GND plane by its fill (thermal spokes); the +5V pins (A6, A26)
-     joined on copper to the PCjr fuse; every bus switch's 100 nF within 6 mm of its VCC pin (check 2)
+     joined on copper to the PCjr fuse; every bus switch's 100 nF within 6 mm of its VCC pin (check 2); the expansion
+     RAM: every SRAM / decoder bus pin on copper to its channel pin, and each line's whole copper short enough that
+     the card's parts plus its copper (~1 pF/cm over the In1 plane) stay inside the drivers' 45 pF (margins.py)
   8. the ESP32-S3: its antenna band (the module's antenna end to the top edge, 4 mm beyond each side) empty of
      tracks, vias, fills and parts on every layer; the antenna end flush with the top edge; USB-C and the microSD
      at the east edge, the status LED's lens at the west edge
@@ -245,7 +247,8 @@ for key, ukey, upin in (('C_UART', 'U_UART', '6'), ('C_S3', 'U_S3', '2'), ('C_BI
                         ('C_LDOIN', 'U_LDO', '1'), ('C_LDOOUT', 'U_LDO', '5'), ('C_WS', 'D_WS', '4'),
                         ('C_SWD', 'U_SWD', '20'), ('C_SWC', 'U_SWC', '20'), ('C_SWH', 'U_SWH', '20'),
                         ('C_SWM', 'U_SWM', '20'), ('C_SWL', 'U_SWL', '20'), ('C_LEDBUF', 'U_LEDBUF', '5'),
-                        ('C_MUX1', 'U_MUX', '3'), ('C_MUX2', 'U_MUX', '6')):
+                        ('C_MUX1', 'U_MUX', '3'), ('C_MUX2', 'U_MUX', '6'), ('C_RAM', 'U_RAM', '32'),
+                        ('C_RAMDEC', 'U_RAMDEC', '16')):
     a, c = pad(ukey, upin), pad(key, '1')
     dist = math.dist((a.cx, a.cy), (c.cx, c.cy))
     # the bridge's 100 nF: 7.1 mm, both ends on the +3V3 island; the side LED's: behind R_WS, the lens at the west edge
@@ -299,6 +302,24 @@ for pad_name, net in D.EDGE_NET.items():
         worst, longest = max(worst, nv), max(longest, d)
 check(not bad, '7. every I/O channel line reaches its switch / jumper on copper: longest %.1f mm, at most %d vias%s'
       % (longest, worst, ' -- ' + ', '.join(bad) if bad else ''))
+# the expansion RAM's taps: SRAM / decoder pin -> the channel pin, and each line's copper against the 45 pF budget.
+# The copper budget binds; 115 mm only catches a runaway detour (D7 reaches the SRAM from its switch pad: the
+# PCJR_5V feed under the switch row and the D lines walling J1's west end leave no shorter way, ~0.8 ns)
+ram_bad, ram_worst, ram_longest, copper_max = [], 0, 0.0, (0.0, '')
+ram_parts = {K['U_RAM'], K['U_RAMDEC']}
+for q in [q for q in PADS if q.ref in ram_parts and C(q.net).startswith('JR_')]:
+    edge_pad = next(p for p, n in D.EDGE_NET.items() if n == C(q.net))
+    d, nv = path(C(q.net), pad('J_ISA', edge_pad), q)
+    if d is None or nv > 6 or d > 115.0:
+        ram_bad.append('%s.%s %s(%s)' % (q.ref, q.num, C(q.net), 'open' if d is None else '%.1f mm, %d vias' % (d, nv)))
+    else:
+        ram_worst, ram_longest = max(ram_worst, nv), max(ram_longest, d)
+    copper_max = max(copper_max, (net_length(C(q.net)), C(q.net)))
+check(not ram_bad, '7. every RAM bus pin reaches its I/O channel pin on copper: longest %.1f mm, at most %d vias%s'
+      % (ram_longest, ram_worst, ' -- ' + ', '.join(ram_bad) if ram_bad else ''))
+parts_pf = 13 + 5 + 10 + 3.5                     # switch + RP pad + SRAM + '151 (A17 / A18; margins.py)
+check(parts_pf + copper_max[0] / 10.0 <= 45.0, '7. the longest RAM line\'s copper: %s %.0f mm (~%.0f pF) + %.1f pF of parts '
+      '<= 45 pF' % (copper_max[1], copper_max[0], copper_max[0] / 10.0, parts_pf))
 gnd_in1 = fills('GND_plane', 'In1.Cu')
 for pad_name in sorted(p for p, n in D.EDGE_NET.items() if n == 'GND'):
     q = pad('J_ISA', pad_name)

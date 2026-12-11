@@ -33,7 +33,8 @@ STOCK = {
     'Power_Management': ['TPS2116DRL'],
     'Regulator_Linear': ['AP2112K-3.3'],
     'Regulator_Switching': ['TLV62569DBV'],
-    'Switch': ['SW_Push', 'SW_DIP_x05'],
+    'Switch': ['SW_Push', 'SW_DIP_x06'],
+    '74xx': ['74LS151'],
     'Transistor_BJT': ['UMH3N'],
     'Power_Protection': ['USBLC6-2SC6'],
     'power': ['GND', '+5V', '+3V3', '+1V1', 'VBUS', 'PWR_FLAG'],   # rail symbols (Value = net name)

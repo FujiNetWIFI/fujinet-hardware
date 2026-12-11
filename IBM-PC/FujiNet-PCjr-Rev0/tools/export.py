@@ -3,12 +3,14 @@
 
 Always (from the schematic / design.py):
   FujiNet-PCjr-Rev0-BOM.csv            full BOM with MPN, manufacturer, LCSC and description (DNP flagged)
-  exports/jlcpcb/BOM-JLCPCB.csv                Comment,Designator,Footprint,LCSC Part # (no DNP / no-BOM parts)
+  exports/jlcpcb/BOM-JLCPCB.csv                Comment,Designator,Footprint,LCSC Part # (no DNP / no-BOM parts;
+                                               the consigned J1 pair by MPN)
   exports/pcbway/BOM-PCBWay.csv                Line#,Qty,Designator,MPN,Manufacturer,Description,Package,Type
   docs/FujiNet-PCjr-Rev0-schematic.pdf
 
 Once FujiNet-PCjr-Rev0.kicad_pcb exists:
-  exports/jlcpcb/CPL-JLCPCB.csv                Designator,Mid X,Mid Y,Layer,Rotation (JLC-corrected)
+  exports/jlcpcb/CPL-JLCPCB.csv                Designator,Mid X,Mid Y,Layer,Rotation (JLC-corrected;
+                                               the consigned J1 pair at J1's pins)
   exports/jlcpcb/FujiNet-PCjr-Rev0-gerbers.zip   gerbers + Excellon (no order-number text: JLCPCB dropped it in May 2026)
   exports/jlcpcb/ORDER-JLCPCB.md               the order, step by step, numbers from the board
   exports/pcbway/Centroid-PCBWay.csv           Designator,Mid X,Mid Y,Layer,Rotation (KiCad's own)
@@ -87,6 +89,10 @@ def boms():
             if not lcsc:
                 raise SystemExit('no LCSC code for ' + ps[0].ref)
             w.writerow([val, ','.join(sorted((p.ref for p in ps), key=ref_key)), fp.split(':')[-1], lcsc])
+        # the consigned J1 pair: JLCPCB matches these by MPN (the Comment), there is no LCSC code
+        edge = D.BY_KEY['J_ISA']
+        for suffix, mpn, side, what in D.CONSIGNED:
+            w.writerow([mpn, edge.ref + suffix, edge.footprint.split(':')[-1], ''])
     with open(os.path.join(POUT, 'BOM-PCBWay.csv'), 'w', newline='') as f:
         w = csv.writer(f)
         w.writerow(['Line#', 'Qty', 'Designator', 'MPN', 'Manufacturer', 'Description', 'Package', 'Type',
@@ -156,6 +162,33 @@ BUY = """## Not assembled: fit or buy these
 | Case | `case/` (two printed halves, M3 x 8 screws) | JLC3DP / any FDM printer |
 """
 
+BUY_JLC = """## Not assembled: buy these
+
+| Part | What | Notes |
+|---|---|---|
+| Case | `case/` (two printed halves, M3 x 8 screws) | JLC3DP / any FDM printer |
+
+## Consigned: %(edge)s, the I/O channel
+
+JLCPCB stocks neither AMP part (both obsolete), but it fits them if you send them (a consignment, JLCPCB's
+[overseas consignment guide](https://jlcpcb.com/help/article/How-to-consign-parts-to-JLCPCB)). The BOM and CPL
+carry them as two rows on %(edge)s's 60 pins:
+
+| Row | Part | Side |
+|---|---|---|
+%(rows)s
+1. **Buy** six of each from The Connector People (connectorpeople.com): 532771-2 sells in sixes, and JLCPCB wants
+   spares for attrition. Ask them to ship straight to the address JLCPCB gives in step 2 (their listing does not
+   say whether they ship abroad).
+2. **Consign:** JLCPCB, My Parts Lib, Consign Parts. JLCPCB approves the shipment, then shows its Hong Kong
+   warehouse address; enter the tracking number. Fees: 2%% handling (USD 10 minimum per shipment); the import duty
+   and VAT are a deposit, refunded once the parts are used. Order the PCBA after both parts show In Warehouse.
+3. **BOM step:** %(cons)s have no LCSC code: match each to its consigned part by MPN (the Comment column).
+4. **Order remark:** "%(cons)s are one AMP pass-through pair at %(edge)s, consigned: the 532771-2 receptacle on the
+   bottom side, its key toward the bottom edge; the 532773-2 shroud on the top side, pressed onto the receptacle's
+   pins through the board; hand-soldered."
+"""
+
 
 def order_docs():
     """exports/jlcpcb/ORDER-JLCPCB.md and exports/pcbway/ORDER-PCBWay.md: the order, step by step, with the
@@ -185,6 +218,9 @@ def order_docs():
    inductor %(l)s, AOTA-B201610S3R3-101-T (C42411119), swings between in stock and none; its alternate is TDK
    VLS201610HBX-3R3M-1 (C695624). The bus switches %(sw)s, SN74CB3T3245PWR (C15298): five per card.
 3. **The hooks** %(jp)s are solder jumpers that ship OPEN: leave them open (the firmware drives neither).
+4. **The AMP pair's names.** The Connector People lists 532771-2 as "box w/actn pin shroud" and 532773-2 as
+   "stacking box 60 pos assy", the reverse of the receptacle / shroud roles given here: check TE's drawings, and
+   fit one pair to a PCjr and the case, before buying more.
 
 ## Board options
 
@@ -200,13 +236,17 @@ def order_docs():
 | Solder mask / silkscreen | any colour; white silk on green or black |
 | Edge rails | if the fab adds them: on the bottom edge only, never on the top (the antenna) or the east / west edges |
 
-""" % v + BUY + "\n"
+""" % v
+    cons_rows = consigned()
+    v['cons'] = ' and '.join(row['ref'] for row in cons_rows)
+    v['rows'] = ''.join('| %s | AMP %s, %s | %s |\n' % (row['ref'], row['mpn'], row['what'], row['side'])
+                        for row in cons_rows)
     look = """   - %(rp)s (RP2354B, QFN-80), %(sw)s (SN74CB3T3245, TSSOP-20, pin 1 to the lower left: the A side faces the
      I/O channel), %(s3)s (ESP32-S3-WROOM-1: the antenna at the top edge), %(mux)s (TPS2116, SOT-583), %(ldo)s
      (AP2112K, SOT-23-5), %(buck)s (TLV62569, SOT-23-5), %(lbuf)s (74AHCT1G125, SOT-23-5), %(uart)s (CP2102N,
      QFN-28), %(esd)s (USBLC6, SOT-23-6), %(auto)s (UMH3N), %(rst)s (BAT54C), %(usb)s (USB-C, its mouth at the
-     east edge), %(sd)s (microSD: the card slot at the east edge), %(dip)s (5-way DIP switch: its ON mark
-     east, toward pins 6-10), %(y)s (crystal): pin 1 / orientation against the silkscreen.
+     east edge), %(sd)s (microSD: the card slot at the east edge), %(dip)s (6-way DIP switch: its ON mark
+     east, toward pins 7-12), %(y)s (crystal): pin 1 / orientation against the silkscreen.
    - %(led)s (red LED), %(ws)s (SK6812SIDE-A: the lens flush with the west edge): polarity / pin 1.
    - The regulator corner beside the RP2354B: %(l)s (AOTA 2016), %(corner)s (0402, Raspberry Pi's
      minimal-design land pattern).""" % v
@@ -221,19 +261,22 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
 - `CPL-JLCPCB.csv`: positions and rotations corrected to each LCSC part's EasyEDA footprint
   (`tools/audit/jlc/`, measured pad by pad).
 
-""" % v + common + """## Assembly
+""" % v + common + BUY_JLC % v + """
+## Assembly
 
-Top side only, SMD only. %(n)d parts per board. %(edge)s, the AMP pass-through pair, is fitted by hand (above). The
-%(ntp)d test pads and the three solder jumpers are bare copper. (No logic-analyser header: probe the bus at the
-pass-through shroud.)
+Top side SMD: %(n)d parts per board. Plus %(edge)s, the AMP pass-through pair, consigned and hand-soldered as
+%(cons)s (above). The %(ntp)d test pads and the three solder jumpers are bare copper. (No logic-analyser header:
+probe the bus at the pass-through shroud.)
 
 1. Upload the zip; set the options above.
 2. **PCB Assembly: Standard** (Economic PCBA stops at 0.5 mm pitch; the RP2354B is 0.4 mm), top side. 2 or 5 of
-   the 5 boards.
-3. Upload `BOM-JLCPCB.csv` and `CPL-JLCPCB.csv`. Every line should match its LCSC part; the extended
-   parts add JLC's per-part loading fee.
+   the 5 boards. The CPL's one Bottom row is the hand-soldered receptacle, not bottom-side SMT: if the page asks
+   for double-sided assembly because of it, keep top side and say so in the remark.
+3. Upload `BOM-JLCPCB.csv` and `CPL-JLCPCB.csv`. Every line should match its LCSC part, and %(cons)s their
+   consigned parts; the extended parts add JLC's per-part loading fee.
 4. **Placement preview, before paying:**
 """ % v + look + """
+   - %(cons)s have no EasyEDA footprint, so the preview shows nothing there: the remark places them.
 5. DFM: the USB-C shell and the side LED's lens reach the board edge on purpose.
 """ % v
     pcbway = ('' if EG.VERIFIED else DO_NOT_ORDER) + """# Ordering at PCBWay
@@ -247,7 +290,7 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
   the assembly drawing; never the JLC-corrected CPL).
 - `Assembly-top.pdf`: references and pin-1 marks on the outline.
 
-""" % v + common + """### PCBWay specifics
+""" % v + common + BUY + "\n" + """### PCBWay specifics
 
 1. PCB: the options above.
 2. Assembly: **turnkey**, top side, SMD only, the quantity you need. PCBWay sources every line by MPN. Leave %(edge)s
@@ -266,6 +309,27 @@ def positions():
     run('kicad-cli', 'pcb', 'export', 'pos', '--format', 'csv', '--units', 'mm', '--side', 'both',
         '--exclude-dnp', '-o', pos, PCB)
     return list(csv.DictReader(open(pos)))
+
+
+def consigned():
+    """design.CONSIGNED as JLC CPL rows: J1's reference plus the suffix, at the centre of J1's 60 pins in the .pos
+    frame (y up), at J1's rotation, on the part's side."""
+    from sexpr import parse, find, findall
+    edge = D.BY_KEY['J_ISA']
+    node = next(item for item in findall(parse(open(PCB).read()), 'footprint')
+                if any(str(prop[1]) == 'Reference' and str(prop[2]) == edge.ref for prop in findall(item, 'property')))
+    anchor = find(node, 'at')
+    origin_x, origin_y = float(anchor[1]), float(anchor[2])
+    rot = float(anchor[3]) if len(anchor) > 3 else 0.0
+    turn = math.radians(-rot)
+    spots = [find(pad, 'at') for pad in findall(node, 'pad') if str(pad[1]) in edge.pins]
+    if len(spots) != len(edge.pins):
+        raise SystemExit('%s: %d of its %d pins found on the board' % (edge.ref, len(spots), len(edge.pins)))
+    pin_xs = [origin_x + float(spot[1]) * math.cos(turn) - float(spot[2]) * math.sin(turn) for spot in spots]
+    pin_ys = [origin_y + float(spot[1]) * math.sin(turn) + float(spot[2]) * math.cos(turn) for spot in spots]
+    mid_x, mid_y = (min(pin_xs) + max(pin_xs)) / 2, (min(pin_ys) + max(pin_ys)) / 2
+    return [dict(ref=edge.ref + suffix, mpn=mpn, side=side, what=what, x=mid_x, y=-mid_y, rot=rot)
+            for suffix, mpn, side, what in D.CONSIGNED]
 
 
 def cpl(bom_refs, rows):
@@ -293,6 +357,10 @@ def cpl(bom_refs, rows):
             y = float(r['PosY']) + dx * math.sin(t) - dy * math.cos(t)
             w.writerow([ref, '%.4fmm' % x, '%.4fmm' % y, 'Top', '%g' % ((rot + corr) % 360)])
             seen.add(ref)
+        # the consigned J1 pair: no EasyEDA footprint to correct to, so the centre of J1's pins, J1's rotation
+        for row in consigned():
+            w.writerow([row['ref'], '%.4fmm' % row['x'], '%.4fmm' % row['y'], row['side'], '%g' % row['rot']])
+            seen.add(row['ref'])
     missing = bom_refs - seen
     if missing:
         raise SystemExit('BOM parts missing from the placement file: ' + ' '.join(sorted(missing)))

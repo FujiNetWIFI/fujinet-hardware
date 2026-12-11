@@ -7,7 +7,7 @@ For the W25Q16's QSPI (placement.FR_FIRST): its corner west of the RP is crossed
 in the full run, which walls one of the six lines out; routed first, they take the corner and the rest
 go round.  --keepout steers a subset away from a region for its own run only.
 
-Usage: python3 tools/fr_subset.py NET[,NET...] [--passes N] [--keepout x,y;x,y;...]
+Usage: python3 tools/fr_subset.py NET[,NET...] [--passes N] [--keepout x,y;x,y;...[|x,y;...]]
 """
 import argparse, os, re, subprocess, sys
 import pcbnew
@@ -20,8 +20,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('nets')
     ap.add_argument('--passes', type=int, default=20)
-    ap.add_argument('--keepout', default='', help='x,y;x,y;... (mm, board frame): a polygon the subset may not '
-                    'cross on F.Cu or B.Cu, for this run only')
+    ap.add_argument('--keepout', default='', help='x,y;x,y;...[|x,y;...] (mm, board frame): polygons the subset '
+                    'may not cross on F.Cu or B.Cu, for this run only')
     ap.add_argument('--jar', default=os.path.expanduser('~/.local/share/freerouting/freerouting-2.4.1.jar'))
     a = ap.parse_args()
     want = a.nets.split(',')
@@ -42,9 +42,11 @@ def main():
     txt = re.sub(r'\(net ("[^"]+"|\S+)\s+\(pins[^)]*\)', keep_or_empty, txt)
     assert sorted(kept) == sorted(want), 'fr_subset: nets not found: %s' % sorted(set(want) - set(kept))
     if a.keepout:
-        pts = [tuple(float(v) for v in p.split(',')) for p in a.keepout.split(';')]
-        poly = '  '.join('%d %d' % (round(x * 1000), round(-y * 1000)) for x, y in pts + pts[:1])
-        ko = ''.join('    (keepout "subset" (polygon %s 0  %s))\n' % (L, poly) for L in ('F.Cu', 'B.Cu'))
+        ko = ''
+        for spec in a.keepout.split('|'):
+            pts = [tuple(float(v) for v in p.split(',')) for p in spec.split(';')]
+            poly = '  '.join('%d %d' % (round(x * 1000), round(-y * 1000)) for x, y in pts + pts[:1])
+            ko += ''.join('    (keepout "subset" (polygon %s 0  %s))\n' % (L, poly) for L in ('F.Cu', 'B.Cu'))
         k = txt.index('    (keepout ')
         txt = txt[:k] + ko + txt[k:]
     open(dsn, 'w').write(txt)

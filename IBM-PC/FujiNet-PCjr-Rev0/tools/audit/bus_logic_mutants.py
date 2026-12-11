@@ -4,6 +4,10 @@
   oe_high     the data switch's OE* on +3V3_RP (the bus never reaches D0-D7)
   vcc_s3      a switch's VCC on +3V3 (the S3's rail: it would pass 5 V to an unpowered RP)
   rdy_bridged the READY hook's switch channel wired straight to READY (no jumper: the hook on the bus)
+  dec_i0      the RAM decoder's input 0 high (the RAM answers over the PCjr's own 128K)
+  dec_i5      the RAM decoder's input 5 high (the RAM answers at A0000h-BFFFFh: video)
+  ram_on_5v   the SRAM's VCC on +5V (the mux output: powered from USB with the PCjr off)
+  ram_oe_we   the SRAM's OE* and WE* swapped (-MEMW on OE*: it answers writes)
 
 Usage: python3 tools/audit/bus_logic_mutants.py      exit 1 unless every mutant fails the gate
 """
@@ -46,9 +50,21 @@ def main():
                    for nd in net.iter('node') if nd.get('ref') in sw)
     rdy = next((nd.get('ref'), nd.get('pin')) for net in tree.getroot().iter('net')
                if net.get('name').endswith('/HOOK_RDY') for nd in net.iter('node') if nd.get('ref') in sw)
+    ram = next(r for r, v in comps.items() if v == 'CY62148ELL-45ZSXI')
+    dec = next(r for r, v in comps.items() if v == '74HCT151')
+    fn_pin = lambda ref, fnc: next(nd.get('pin') for net in tree.getroot().iter('net') for nd in net.iter('node')
+                                   if nd.get('ref') == ref and (nd.get('pinfunction') or '').split('_')[0] == fnc)
+
+    def swap_oe_we(t):
+        move_node(t, ram, fn_pin(ram, '~{OE}'), 'JR_MEMW_N')
+        move_node(t, ram, fn_pin(ram, '~{WE}'), 'JR_MEMR_N')
     mutants = {'oe_high': lambda t: move_node(t, data_sw, '19', '+3V3_RP'),
                'vcc_s3': lambda t: move_node(t, sw[0], '20', '+3V3'),
-               'rdy_bridged': lambda t: move_node(t, rdy[0], rdy[1], 'JR_READY')}
+               'rdy_bridged': lambda t: move_node(t, rdy[0], rdy[1], 'JR_READY'),
+               'dec_i0': lambda t: move_node(t, dec, fn_pin(dec, 'I0'), 'PCJR_5V'),
+               'dec_i5': lambda t: move_node(t, dec, fn_pin(dec, 'I5'), 'PCJR_5V'),
+               'ram_on_5v': lambda t: move_node(t, ram, fn_pin(ram, 'VCC'), '+5V'),
+               'ram_oe_we': swap_oe_we}
     bad = 0
     for name, fn in mutants.items():
         path = os.path.join(work, name + '.xml')

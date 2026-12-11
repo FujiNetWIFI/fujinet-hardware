@@ -18,6 +18,8 @@ BOARDS = (2, 5)
 # second sources for lines JLC / LCSC are short of (filled in when a line is short)
 ALTERNATES = {
     'AOTA-B201610S3R3-101-T': [('VLS201610HBX-3R3M-1', 'TDK', 'C695624')],
+    'CY62148ELL-45ZSXI': [('CY62148ELL-45ZSXIT', 'Infineon (Cypress)', 'C2952831'),
+                          ('AS6C4008-55ZIN', 'Alliance Memory', 'C1350078')],
 }
 DISTRIBUTORS = ''
 UA = {'User-Agent': 'Mozilla/5.0 (FujiNet hardware sourcing check)'}

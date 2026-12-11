@@ -18,7 +18,7 @@ import sch_draft
 from sch_draw import Sheet, Pt, snap
 
 DRAW = {}
-PAPER = {'pcjr-bus': 'A1', 'rp-core': 'A2', 'fujinet': 'A3', 'usb': 'A3', 'power': 'A3'}
+PAPER = {'pcjr-bus': 'A1', 'memory': 'A3', 'rp-core': 'A2', 'fujinet': 'A3', 'usb': 'A3', 'power': 'A3'}
 G = 2.54
 
 # ---- pcjr-bus rows (2.54 mm each), one block per bus switch, every line on an even row so its pull-up /
@@ -388,6 +388,17 @@ def pcjr_bus(sh):
             if net_b in PROBE_UNIT:
                 side_probe(sh, PROBE_UNIT[net_b], (x_pr, y), show=net_b == 'RP_MEMR_N')
         foot(sh, key)
+    # ---- the expansion RAM's taps (the memory sheet): the A and D buses leave on the left by name, beside the
+    # edge units that carry their first members; -MEMR / -MEMW off their lines, each into the odd row above it
+    for bname, net in (('JR_A[0..19]', 'JR_A0'), ('JR_D[0..7]', 'JR_D0')):
+        y = sh.P(J, D.EDGE_PIN[net])[1]
+        sh.bus((snap(x_e0 - 12 * G), y), (snap(x_e0 - 8 * G), y))
+        sh.hlabel(Pt(snap(x_e0 - 12 * G), y, -1, 0), bname, 'L', 'output' if bname.startswith('JR_A') else 'bidirectional')
+    for net in ('JR_MEMR_N', 'JR_MEMW_N'):
+        y = sh.P(J, D.EDGE_PIN[net])[1]
+        t = (snap(x_e0 + 8 * G), y)
+        sh.wire(t, (t[0], snap(y - G)), (snap(t[0] + G), snap(y - G)))
+        sh.hlabel(Pt(snap(t[0] + G), snap(y - G), 1, 0), net, 'R', 'output')
     # ---- the RP buses out to the right ---------------------------------------------------------------
     for bname, pts in rp_pts.items():
         top = min(p[1] for p in pts)
@@ -412,6 +423,7 @@ def pcjr_bus(sh):
             'In PCjr mode (CLK strapped low on rp-core) the firmware pulls -CARD SLCTD (GP32) low, open drain, in each\n'
             'answer, and drives D0-D7 straight from its GPIOs.  The strobes are pulled up (RP side) off the PCjr.\n'
             'Hooks, open as shipped: GP36 to READY through JP_RDY; GP38 to IRQ2 or IRQ7 through its jumper.\n'
+            'The expansion RAM (the memory sheet) takes A0-A19, D0-D7, -MEMR and -MEMW on the PCjr side of the switches.\n'
             'Not used: +12V, CLK, DRQ0 / -DACK0, HLDA / -HRQ, IO/-M, IRQ1, AUDIO IN, the reserved pin.', 1.27)
     return sh
 
@@ -431,6 +443,110 @@ def foot(sh, key):
     sh.gnd(sh.P(key, 10))
     sh.nc(sh.P(key, 1))
     foot_supply(sh, sh.P(key, 20), 'C_' + key[2:], side=-1)
+
+
+# =========================================================================
+def rail_foot(sh, pin, net, caps, side=-1):
+    """A supply pin pointing down to `net`: a stub down, the rail symbol beside it, its capacitors on tees further
+    along (side -1 = left), each hanging from the line with its ground under it."""
+    y = snap(pin[1] + 2 * G)
+    xr = snap(pin[0] + side * 2 * G)
+    xs = [snap(pin[0] + side * (4 + 5 * k) * G) for k in range(len(caps))]
+    sh.wire(pin, (pin[0], y), (xr, y), *[(x, y) for x in xs])
+    sh.wire((xr, y), (xr, snap(y - G)))
+    sh.rail((xr, snap(y - G)), net, 0)
+    for x, cap in zip(xs, caps):
+        fit(sh, cap, 1, (x, snap(y + G)), {1: U_}, fields='right' if side > 0 else 'left')
+        sh.wire((x, y), sh.P(cap, 1))
+        sh.gnd(sh.P(cap, 2))
+
+
+@sheet('memory')
+def memory(sh):
+    """The expansion RAM, from the address bus on the left: the CY62148E's A pins on the bus, its OE* / WE* and data
+    out to the right (-MEMR, -MEMW, the D bus); under it the 74HCT151, its selects on the same bus (A17-A19), its
+    inputs tied high (1-4) or low, its Y* up the right into the SRAM's CE*; its E* (the DIP's RAM switch, from rp-core)
+    pulled up to the RAM's rail and out under it.  No crossings."""
+    sh.wired = True
+    sh.crossing_budget = 0
+    rail = D.RAM_RAIL
+    num = {nm: pin for pin, nm in D.SRAM_PIN.items()}
+    x_sa, y_a0 = 127.0, 50.8                     # the SRAM's address pin ends, chip A0's row
+    x_b = snap(x_sa - 6 * G)                     # the A bus
+    x_l = snap(x_b - 12 * G)                     # its hierarchical label
+    d = pin_place(sh, 'U_RAM', 1, num['A0'], (x_sa, y_a0), fields='abovebelow')
+    b = d['body']
+    d['fields'] = [(b[0], snap(b[1] - 4.318), 'left'), (b[0], snap(b[1] - 1.778), 'left')]
+    x_sr = sh.P('U_RAM', num['OE'])[0]           # the SRAM's right pin ends
+    x_db = snap(x_sr + 6 * G)                    # the D bus
+    x_ce = snap(x_sr + 2 * G)                    # CE*'s run up from the '151
+    x_r = snap(x_sr + 20 * G)                    # the right-hand hierarchical labels
+    # ---- the '151 under it, its I0 on the SRAM's left pin column
+    y_d = snap(y_a0 + 101.6)
+    dd = pin_place(sh, 'U_RAMDEC', 1, 4, (x_sa, snap(y_d - 15.24)), fields='abovebelow')
+    db = dd['body']
+    dd['fields'] = [dd['fields'][0], (snap(db[2] + 1.27), snap(db[3] - 1.27), 'left')]   # the value clear of GND's pin
+    assert sh.P('U_RAMDEC', 6)[0] == x_sr, (sh.P('U_RAMDEC', 6), x_sr)
+    # ---- the address bus: the SRAM's A pins, then the '151's selects
+    pts = [sh.entry(sh.P('U_RAM', num['A%d' % k]), sh.parts[D.KEY['U_RAM']].pins[str(num['A%d' % k])], x_b)
+           for k in range(19)]
+    pts += [sh.entry(sh.P('U_RAMDEC', p), sh.parts[D.KEY['U_RAMDEC']].pins[str(p)], x_b) for p in (11, 10, 9)]
+    top = min(p[1] for p in pts)
+    sh.bus((x_b, max(p[1] for p in pts)), (x_b, top), (x_l, top))
+    sh.hlabel(Pt(x_l, top, -1, 0), 'JR_A[0..19]', 'L', 'input')
+    # ---- OE* / WE* out to the right; the data down the D bus
+    for nm, net in (('OE', 'JR_MEMR_N'), ('WE', 'JR_MEMW_N')):
+        p = sh.P('U_RAM', num[nm])
+        sh.wire(p, (x_r, p[1]))
+        sh.label((snap(p[0] + 1.27), p[1]), net, 'R')
+        sh.hlabel(Pt(x_r, p[1], 1, 0), net, 'R', 'input')
+    dpts = [sh.entry(sh.P('U_RAM', num['IO%d' % k]), sh.parts[D.KEY['U_RAM']].pins[str(num['IO%d' % k])], x_db)
+            for k in range(8)]
+    dtop = min(p[1] for p in dpts)
+    sh.bus((x_db, max(p[1] for p in dpts)), (x_db, dtop), (x_r, dtop))
+    sh.hlabel(Pt(x_r, dtop, 1, 0), 'JR_D[0..7]', 'R', 'bidirectional')
+    # ---- the SRAM's supply: VCC to the RAM's rail with its 100 nF and the bulk, VSS to ground
+    rail_foot(sh, sh.P('U_RAM', num['VCC']), rail, ['C_RAM', 'C_RAMBULK'])
+    sh.gnd(sh.P('U_RAM', num['VSS']))
+    # ---- the '151: inputs 1-4 high (20000h-9FFFFh), 0 and 5-7 low; Y* up into CE*; Y open
+    for k, pin in enumerate((4, 3, 2, 1, 15, 14, 13, 12)):
+        p = sh.P('U_RAMDEC', pin)
+        if D.DEC_IN[k] == 'GND':
+            sh.gnd(p, G, rot=270)
+        else:
+            sh.sup(p, rail, G, rot=90)
+    sh.nc(sh.P('U_RAMDEC', 5))
+    yz = sh.P('U_RAMDEC', 6)
+    ce = sh.P('U_RAM', num['CE'])
+    sh.wire(yz, (x_ce, yz[1]), (x_ce, ce[1]), ce)
+    sh.label((snap(yz[0] + 1.27), yz[1]), 'RAM_CE_N', 'R')
+    vcc = sh.P('U_RAMDEC', 16)
+    y = snap(vcc[1] - 4 * G)
+    xr, xc = snap(vcc[0] + 2 * G), snap(vcc[0] + 4 * G)
+    sh.wire(vcc, (vcc[0], y), (xr, y), (xc, y))
+    sh.rail((xr, y), rail, 0)
+    fit(sh, 'C_RAMDEC', 1, (xc, snap(y + G)), {1: U_}, fields='left')
+    sh.wire((xc, y), sh.P('C_RAMDEC', 1))
+    sh.gnd(sh.P('C_RAMDEC', 2))
+    sh.gnd(sh.P('U_RAMDEC', 8))
+    # ---- E*: the DIP's RAM switch, pulled up here (OFF = the RAM disabled), in from the right under the '151
+    e = sh.P('U_RAMDEC', 7)
+    y_en = snap(y_d + 33.02)
+    x_e = snap(e[0] - 2 * G)
+    x_pu = snap(x_sr + 6 * G)
+    sh.wire(e, (x_e, e[1]), (x_e, y_en), (x_pu, y_en), (x_r, y_en))
+    sh.label((snap(x_e + 1.27), y_en), 'RAM_EN_N', 'R')
+    sh.hlabel(Pt(x_r, y_en, 1, 0), 'RAM_EN_N', 'R', 'input')
+    side_r(sh, 'R_RAMEN', (x_pu, y_en), rail, up=False)
+    sh.text((x_sa - 10 * G, 20.32),
+            'Expansion RAM: 512K at 20000h-9FFFFh (128K-640K), on the PCjr side of the bus switches, independent of the\n'
+            'RP2354B.  The 74HCT151 looks A19..A17 up: inputs 1-4 (20000h-9FFFFh) are high, so its Y* (CE*) falls for them;\n'
+            'A0-A18 go to the chip straight, so 80000h-9FFFFh lands on its 00000h-1FFFFh.  -MEMR is OE*, -MEMW WE*.\n'
+            'No READY (the RAM answers at zero wait states) and no -CARD SLCTD (only bus expansion uses it).  The DIP\n'
+            'switch\'s RAM position (rp-core) is the \'151\'s E*: OFF (pulled up) disables the RAM, for a PCjr that\n'
+            'already has memory at 128K-640K.  Powered from PCJR_5V ahead of the card\'s 0.5 A fuse (its 0.7 ohm would sag\n'
+            'the 4.5 V-minimum SRAM in a WiFi burst): the RAM lives only while the PCjr is on.', 1.27)
+    return sh
 
 
 # =========================================================================
@@ -627,8 +743,8 @@ def rp_gpio(sh):
 
 
 def dip_rp(sh, x6, y6):
-    """RP unit 6: the J3 jumpers as a 5-way DIP switch into GP41-45 (each pulled up), the select pad (and the
-    probe header on pcjr-bus), the LED, the diagnostic UART's pad and the spare pads."""
+    """RP unit 6: the J3 jumpers as the first five positions of a 6-way DIP switch into GP41-45 (each pulled up); the
+    sixth (RAM) down to the memory sheet; the select pad, the LED, the diagnostic UART's pad and the spare pads."""
     U = 'U_RP'
     unit = D.RP_REST_UNIT
     pin_place(sh, U, unit, D.RP_GPIO_PIN[41], (x6, y6), fields='abovebelow')
@@ -656,8 +772,14 @@ def dip_rp(sh, x6, y6):
             side_res(sh, 'RN_DIP', i + 1, (snap(x6 - 18 * G), gps[i][1]), D.RP_RAIL, up=True, show=i == 0)
         else:
             side_r(sh, 'R_DIP5', (snap(x6 - 18 * G), gps[i][1]), D.RP_RAIL)
-    for p in (6, 7, 8, 9, 10):
+    for p in (7, 8, 9, 10, 11, 12):
         sh.gnd(sh.P('SW_DIP', p), G, rot=270)
+    # the sixth position (RAM): out under the switch, the memory sheet's '151 enable (its pull-up is there, on 5 V)
+    a = sh.P('SW_DIP', 6)
+    xr = snap(x_sw + 2 * G)
+    sh.wire(a, (xr, a[1]), (xr, snap(a[1] + 5 * G)))
+    sh.label((snap(a[0] + 1.27), a[1]), 'RAM_EN_N', 'R')
+    sh.hlabel(Pt(xr, snap(a[1] + 5 * G), 0, 1), 'RAM_EN_N', 'D', 'output')
     gp = lambda g: sh.P(U, D.RP_GPIO_PIN[g], unit)
     # GP37: the PC-mode select side-set (idle on a PCjr): a pad
     p = gp(37)
@@ -1160,8 +1282,10 @@ pulling -CARD SLCTD in each answer.  Every line reaches the RP through an SN74CB
 both ways, the RP never sees more than its own 3.3 V, powered or not.
 
   pcjr-bus   the I/O channel (AMP 532771-2 receptacle + 532773-2 shroud, pass-through), the five bus switches, the
-             strobes' pull-ups, the READY and IRQ hooks (solder jumpers, open as shipped), the logic-analyser header
-  rp-core    the RP2354B: its GPIOs (the buses from pcjr-bus), the DIP switch (the J3 jumpers), the CLK strap, LED and
+             strobes' pull-ups, the READY and IRQ hooks (solder jumpers, open as shipped)
+  memory     the expansion RAM: a 512K SRAM at 20000h-9FFFFh on the PCjr side of the switches, its 74HCT151 decoder,
+             enabled by the DIP switch's RAM position; on the PCjr's +5V, ahead of the card's fuse
+  rp-core    the RP2354B: its GPIOs (the buses from pcjr-bus), the DIP switch (the J3 jumpers + RAM), the CLK strap, LED and
              pads; its supplies, core regulator, crystal, SWD, RUN / BOOTSEL / RESET, its USB out to the S3
   fujinet    the ESP32-S3-WROOM-1 (the FujiNet, the RP's USB host; its antenna at the top edge), microSD, the
              side-emitting status LED
@@ -1177,6 +1301,7 @@ and SD card detect on IO42 (README: firmware changes)."""
 
 POWER_NOTE = """Rails, joined by their power symbols on every sheet (GND, PCJR_5V, VBUS, +5V, +3V3, +3V3_RP, DVDD):
 VBUS (USB-C) -> fuse -> TPS2116 VIN1 (priority) / PCJR_5V -> fuse -> VIN2; VOUT = +5V (status LED)
+PCJR_5V, ahead of the fuse -> the expansion RAM (memory sheet)
 +5V -> TLV62569 buck -> +3V3 (ESP32-S3, CP2102N, microSD)
 +5V -> AP2112K LDO -> +3V3_RP (RP2354B, the bus switches) -> the RP's core regulator -> DVDD"""
 
@@ -1184,20 +1309,25 @@ VBUS (USB-C) -> fuse -> TPS2116 VIN1 (priority) / PCJR_5V -> fuse -> VIN2; VOUT 
 BUS_RP = [('RP_D[0..7]', 'bidirectional'), None, ('RP_A[0..19]', 'output'), ('RP_IOR_N', 'output'),
           ('RP_IOW_N', 'output'), ('RP_MEMR_N', 'output'), ('RP_MEMW_N', 'output'), None, ('RP_IRQ', 'input'),
           ('RP_ALE', 'output'), ('RP_RESET', 'output'), ('RP_RDY', 'input'), ('RP_SLCTD', 'bidirectional')]
+# under them on pcjr-bus's right: the expansion RAM's taps, down to the memory sheet
+BUS_RAM = [None, ('JR_D[0..7]', 'bidirectional'), ('JR_MEMR_N', 'output'), ('JR_MEMW_N', 'output')]
 
 
 def root(sh, sheets):
     """The block diagram in signal-flow order, left to right: pcjr-bus (the connector and the bus switches) into
-    rp-core (the RP2354B), then the FujiNet half -- fujinet with usb under it; power above.  Every signal
+    rp-core (the RP2354B), memory (the expansion RAM) under pcjr-bus on the same channel, then the FujiNet half --
+    fujinet with usb under it; power above.  Every signal
     between sheets wired without a crossing: the bus side of the RP straight across (two buses, eleven
     lines); the RP's controls and USB straight across to the S3; S3_EN, S3_IO0 and the UART down nested
     channels to the USB bridge, S3_EN tapped by the RP's RESET on the way."""
     b, i, o = 'bidirectional', 'input', 'output'
     flip = {i: o, o: i, b: b}
     sh.block('power', 30.48, 33.02, 63.5, 20.32)
-    cb = sh.block('pcjr-bus', 30.48, 76.2, 40.64, 50.8, right=BUS_RP)
+    cb = sh.block('pcjr-bus', 30.48, 76.2, 40.64, 50.8, left=[('JR_A[0..19]', o)], right=BUS_RP + BUS_RAM)
+    mem = sh.block('memory', 30.48, 137.16, 40.64, 20.32, left=[('JR_A[0..19]', i)],
+                   right=[('JR_MEMW_N', i), ('JR_MEMR_N', i), ('JR_D[0..7]', b), None, ('RAM_EN_N', i)])
     rp = sh.block('rp-core', 106.68, 76.2, 63.5, 81.28,
-                  left=[(e[0], flip[e[1]]) if e else None for e in BUS_RP],
+                  left=[(e[0], flip[e[1]]) if e else None for e in BUS_RP] + [None] * 15 + [('RAM_EN_N', o)],
                   right=[('USB_DP', b), ('USB_DM', b), ('RUN_CTL', i), ('BOOTSEL_CTL', i)] + [None] * 14 +
                   [('S3_EN', b)])
     fj = sh.block('fujinet', 208.28, 33.02, 30.48, 99.06,
@@ -1215,6 +1345,19 @@ def root(sh, sheets):
         else:
             sh.wire(cb[n], rp[n])
         sh.label((snap(cb[n][0] + 2.54), cb[n][1]), n)
+    # the expansion RAM's taps, nested so none crosses: the A bus round the left of pcjr-bus, the D bus and the two
+    # strobes down the channel between pcjr-bus and rp-core (the outermost from the top pin to the bottom one), the
+    # DIP's RAM line straight across under them
+    a = cb['JR_A[0..19]']
+    sh.bus(a, (snap(a[0] - 3 * G), a[1]), (snap(a[0] - 3 * G), mem['JR_A[0..19]'][1]), mem['JR_A[0..19]'])
+    sh.label((snap(a[0] - 3 * G), snap(mem['JR_A[0..19]'][1] - 5.08)), 'JR_A[0..19]', 'U')
+    for k, n in enumerate(('JR_D[0..7]', 'JR_MEMR_N', 'JR_MEMW_N')):
+        x = snap(cb[n][0] + (6 - 2 * k) * G)
+        (sh.bus if '[' in n else sh.wire)(cb[n], (x, cb[n][1]), (x, mem[n][1]), mem[n])
+        sh.label((x, snap(mem[n][1] - 5.08)), n, 'U')
+    assert rp['RAM_EN_N'][1] == mem['RAM_EN_N'][1], (rp['RAM_EN_N'], mem['RAM_EN_N'])
+    sh.wire(rp['RAM_EN_N'], mem['RAM_EN_N'])
+    sh.label((snap(mem['RAM_EN_N'][0] + 2.54), mem['RAM_EN_N'][1]), 'RAM_EN_N')
     for n in ('USB_DP', 'USB_DM', 'RUN_CTL', 'BOOTSEL_CTL'):
         assert rp[n][1] == fj[n][1], (n, rp[n], fj[n])
         sh.wire(rp[n], fj[n])

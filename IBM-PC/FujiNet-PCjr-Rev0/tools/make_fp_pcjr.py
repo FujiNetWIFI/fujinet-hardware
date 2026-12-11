@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the footprints FujiNet-PCjr Rev0 adds to the C1P's library, into FujiNet-PCjr.pretty:
 
-  SW_DIP_SPSTx05_SMD_P2.54mm_HX      SHOU HAN 2.54-5P TPGT (LCSC C6331175), a 5-way SMD DIP switch
+  SW_DIP_SPSTx06_SMD_P2.54mm_HX      SHOU HAN 2.54-6P TPGT (LCSC C6331172), a 6-way SMD DIP switch
   LED_SK6812SIDE-A_4x1.6mm           OPSCO SK6812SIDE-A-RVS (LCSC C2890037), side-emitting RGB LED
   SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm   KiCad's open solder jumper, drawn here (the stock library
                                      is not installed on the build machine)
@@ -66,24 +66,24 @@ def model(fname, off, rot):
             ['rotate', ['xyz', *rot]]]
 
 
-def dip5():
-    name = 'SW_DIP_SPSTx05_SMD_P2.54mm_HX'
-    pads = easyeda('C6331175')
-    assert sorted(int(p['num']) for p in pads) == list(range(1, 11))
-    fpr = head(name, 'SHOU HAN 2.54-5P TPGT (LCSC C6331175) 5-way SMD DIP switch, 2.54 mm; switch k joins pins k and '
-               '11-k (pads from the EasyEDA footprint); ON toward pins 6-10 (the numbered side is pins 1-5: '
-               'the datasheet and EasyEDA\'s silk)', (0, -7.6), (0, 7.6), ['smd'])
-    fpr.append(rect((-3.1, -6.29), (3.1, 6.29), 'F.Fab', 0.1))
-    fpr.append(rect((-3.22, -6.41), (3.22, 6.41), 'F.SilkS', 0.12))
-    fpr.append(['fp_text', 'user', Q('ON'), ['at', 2.5, -7.2, 0], ['layer', Q('F.SilkS')], font(0.8)])
-    fpr.append(['fp_text', 'user', Q('1'), ['at', -2.5, -7.2, 0], ['layer', Q('F.SilkS')], font(0.8)])
-    fpr.append(rect((-5.8, -6.9), (5.8, 6.9), 'F.CrtYd', 0.05))      # the 2.0 mm lands reach x +-5.5
+def dip6():
+    name = 'SW_DIP_SPSTx06_SMD_P2.54mm_HX'
+    pads = easyeda('C6331172')
+    assert sorted(int(p['num']) for p in pads) == list(range(1, 13))
+    # EasyEDA's own frame (JLCPCB rotation 0): pins 1-6 along the bottom row left to right, 7-12 back along the top;
+    # the board turns it into a column (tools/placement.py)
+    fpr = head(name, 'SHOU HAN 2.54-6P TPGT (LCSC C6331172) 6-way SMD DIP switch, 2.54 mm; switch k joins pins k and '
+               '13-k (pads from the EasyEDA footprint); ON toward pins 7-12 (the numbered side is pins 1-6: '
+               'the datasheet and EasyEDA\'s silk)', (0, -6.6), (0, 6.6), ['smd'])
+    fpr.append(rect((-7.62, -3.1), (7.62, 3.1), 'F.Fab', 0.1))
+    fpr.append(rect((-7.74, -3.22), (7.74, 3.22), 'F.SilkS', 0.12))
+    fpr.append(['fp_text', 'user', Q('ON'), ['at', -9.3, -4.4, 0], ['layer', Q('F.SilkS')], font(0.8)])
+    fpr.append(['fp_text', 'user', Q('1'), ['at', -8.6, 4.4, 0], ['layer', Q('F.SilkS')], font(0.8)])
+    fpr.append(rect((-8.0, -5.8), (8.0, 5.8), 'F.CrtYd', 0.05))      # the 2.2 mm lands reach y +-5.5
     for pad in sorted(pads, key=lambda p: int(p['num'])):
         fpr.append(['pad', Q(pad['num']), 'smd', 'rect', ['at', pad['x'], pad['y']], ['size', pad['w'], pad['h']],
                     ['layers', Q('F.Cu'), Q('F.Paste'), Q('F.Mask')]])
-    # KiCad's SW_DIP_SPSTx05_Slide_6.7x14.26mm_W8.61mm_P2.54mm_LowProfile lies along x, centred: turned -90 onto the
-    # columns (the C1P / TRS-80 cards' placement of the 2- and 3-way)
-    fpr.append(model('SW_DIP_SPSTx05_Slide_6.7x14.26mm_W8.61mm_P2.54mm_LowProfile.step', (0, 0, 0), (0, 0, -90)))
+    fpr.append(model('SW_DIP_SPSTx06_Slide_6.7x16.8mm_W8.61mm_P2.54mm_LowProfile.step', (0, 0, 0), (0, 0, 0)))
     fpr.append(['embedded_fonts', 'no'])
     return name, fpr
 
@@ -134,6 +134,6 @@ def sot583():
 
 
 if __name__ == '__main__':
-    for name, fpr in (dip5(), sk6812side(), solder_jumper(), sot583()):
+    for name, fpr in (dip6(), sk6812side(), solder_jumper(), sot583()):
         open(os.path.join(LIB, name + '.kicad_mod'), 'w').write(dump(fpr) + '\n')
         print('wrote', name)

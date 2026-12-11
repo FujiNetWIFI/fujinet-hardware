@@ -7,7 +7,8 @@ the AMP receptacle on B.Cu, the shroud on F.Cu).  1.6 mm, 4 copper layers (JLC04
   F.Cu  signals + GND pour
   In1   GND plane
   In2   +3V3 plane (the S3's buck), with a +3V3_RP island under the RP2354B, the bus switches and the LDO, and a
-        +5V island (the mux's output) under the power block
+        +5V island (the mux's output) under the power block, and a PCJR_5V island (the PCjr's +5V, ahead of the
+        fuse) under the expansion RAM, running along the connector to pin A6
   B.Cu  signals + GND pour
 The ESP32-S3 antenna (the module's north end) sits flush with the top edge over a band that is copper-free on every
 layer.
@@ -340,7 +341,9 @@ def footprint_of(board, ref):
 # ---- the In2 plane and its islands -----------------------------------------------------------
 def plane_net_at(x, y):
     """Which net the In2 plane carries at (x, y)."""
-    from placement import RP_ISLAND, P5_ISLAND
+    from placement import RP_ISLAND, P5_ISLAND, RAM5V_ISLAND
+    if point_in_poly(x, y, RAM5V_ISLAND):
+        return D.RAM_RAIL
     if point_in_poly(x, y, RP_ISLAND):
         return D.RP_RAIL
     if point_in_poly(x, y, P5_ISLAND):
@@ -575,7 +578,7 @@ def add_fanout(board, extra):
         return p.cx, p.cy
     skip = set(served)
     for p in pads:
-        if p.net in (NET('+5V'), NET('+3V3'), NET(D.RP_RAIL)) and NET(plane_net_at(*via_spot(p))) != p.net:
+        if p.net in (NET('+5V'), NET('+3V3'), NET(D.RP_RAIL), NET(D.RAM_RAIL)) and NET(plane_net_at(*via_spot(p))) != p.net:
             skip.add(id(p))
         if p.net == NET('DVDD') or p.net == NET('VBUS'):
             skip.add(id(p))                    # DVDD rides the rings / graft, VBUS is routed
@@ -682,10 +685,11 @@ def configure_project():
         '\t(condition "A.NetName == \'GND\' && (%s)")\n'
         '\t(constraint zone_connection solid))\n'
         # the I/O channel: its GND pins sit between signal tracks; one F.Cu / B.Cu spoke is enough (they join the
-        # In1 GND plane through the barrel)
+        # In1 GND plane through the barrel).  The +5V pin A6 meets the RAM's In2 island from the north only (its
+        # neighbours leave no room for side spokes)
         '(rule "connector_gnd_spokes"\n'
-        '\t(condition "A.memberOfFootprint(\'%s\') && A.NetName == \'GND\'")\n'
-        '\t(constraint min_resolved_spokes 1))\n' % (solid, K['J_ISA']))
+        '\t(condition "A.memberOfFootprint(\'%s\') && (A.NetName == \'GND\' || A.NetName == \'%s\')")\n'
+        '\t(constraint min_resolved_spokes 1))\n' % (solid, K['J_ISA'], D.RAM_RAIL))
 
 
 FIDUCIALS = PL.FIDUCIALS
@@ -725,6 +729,8 @@ def silk_texts():
             text('DIP: IO1 IO0  off off 2C0  off ON 2A0  ON off 280  ON ON 300', sx, sy, 'B.SilkS', 0.8, mirror=True),
             text('ROM1 ROM0  off off CC00  off ON C800  (a stock PCjr: these two only)', sx, sy + 1.4, 'B.SilkS', 0.8,
                  mirror=True),
+            text('FD4 ON: four floppy units beside a hard disk   RAM ON: 512K at 128K-640K', sx, sy + 2.8, 'B.SilkS',
+                 0.8, mirror=True),
             text('HOOKS: OPEN AS SHIPPED', 150.0, 88.0, 'F.SilkS', 0.8),   # under the jumpers (DY moved them to 86)
             text('NEXT SIDECAR', ex + 36.83, Y1 - 2.2, 'F.SilkS', 0.9),
             text('TO THE PCjr: receptacle on this side', ex + 36.83, Y1 - 2.2, 'B.SilkS', 0.9, mirror=True),
@@ -807,11 +813,12 @@ def main():
             board.append(zone('hole_%d_%s' % (i, L.split('.')[0]), None, L, circle_pts(x, y, HOLE_CU), keepout={}))
     board.append(zone('GND_plane', 'GND', 'In1.Cu', BODY))
     board.append(zone('3V3_plane', '+3V3', PWR_LAYER, BODY))
-    from placement import RP_ISLAND, P5_ISLAND
+    from placement import RP_ISLAND, P5_ISLAND, RAM5V_ISLAND
     board.append(zone('p5v_island', '+5V', PWR_LAYER, P5_ISLAND, priority=2))
     for name, x, y in FIDUCIALS:            # fiducials: 1 mm copper in a clear 3 mm field
         board.append(zone('fid_' + name, None, 'F.Cu', circle_pts(x, y, 1.6), keepout={}))
     board.append(zone('rp_io_island', D.RP_RAIL, PWR_LAYER, RP_ISLAND, priority=3))
+    board.append(zone('ram5v_island', D.RAM_RAIL, PWR_LAYER, RAM5V_ISLAND, priority=4))
     board += silk_texts()
     board.append(['embedded_fonts', 'no'])
     open(PCB, 'w').write(dump(board) + '\n')

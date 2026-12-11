@@ -1,4 +1,4 @@
-The three STL files Atari-2600-Front-Shell.stl, Atari-2600-Rear-Shell.stl, and Atari-2600-PCB-Holder.stl provide a production-ready case for the Fujiversal Atari 2600 Rev1 board.
+The three STL files Atari-2600-Front-Shell.stl, Atari-2600-Rear-Shell.stl, and Atari-2600-PCB-Holder.stl create a production-ready case for the Fujiversal Atari 2600 Rev1 board.
 
 This version has been updated from the original design to provide proper board placement, as well as access to both the SD card and USB port.
 Pinhole access is provided to the four push-buttons on the PCB.

@@ -16,6 +16,8 @@ A complete cartridge consists of three pieces:
   * **Atari-2600-Light-Pipe-to-Print-Separately.stl** provides a light pipe to be printed with clear filament and used with the rear shell listed above. Test show that, for best results, print with at least 2 vertical and 2 horizontal shells with 100% rectilinear infill.
 * **Atari-2600-Rear-Shell-and-LightPipe-MultiFilament.3mf** provides a rear shell and light pipe with not gaps in the proper print orientation. This requires a FDM printer capable of multi filament printing.
 
+Step files are provided to facilitate customizations.
+
 # Light Pipe Using 1.75mm Clear Filament
 The print file Shell-Atari-2600-Rear-Shell.stl includes two holes close to the top of the cartridge that provide viewing of the two status LEDs. They are designed to be filled with 1.75mm clear filament which is used as a light pipe. Place the case face down on a flat surface. Insert the filament into the hole and cut it so a small amount is left above the surface on the inside. Use a soldering iron at around 250C to melt the filament until it's flush against the case. Demonstration of this process on the Apple II case is available on [Youtube](https://youtu.be/darUmb1zTk4).
 

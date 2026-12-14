@@ -29,8 +29,7 @@ To assemble the case, place the rear shell on a flat surface. Insert the PCB com
 
 Use four M3x12 screws to fasten the case together.
 
-# Illustration - Installing Filament Light Pipes
-![Installing the light pipes](Atari-2600-Filament-Light-Pipe.jpg)
+![Installing the light pipes](Atari-2600-Filiament-Light-Pipe.jpg)
 
 ![Installing the separately printed light pipes](Atari-2600-Separate-Light-Pipe.jpg)
 

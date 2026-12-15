@@ -1,0 +1,44 @@
+Source: Sinclair ZX Spectrum +3 manual, chapter 10 (https://worldofspectrum.org/ZXSpectrum128+3Manual/chapter10.html),
+fetched 2026-12-14; the EXPANSION I/O socket table as published (its pins 1-27 skip the key slot; an overbar is the
+line of underscores above a name).
+
+PIN	UPPER ROW (U)	LOWER ROW (L)
+
+1	A15		A14
+2	A13		A12
+3	D7    __	+5V
+4	ROM 1 OE	not used
+5	D0		GND
+6	D1		GND
+7	D2		CK
+8	D6		A0
+9	D5		A1
+10	D3		A2
+11	D4		A3
+	___
+12	INT		not used
+	___
+13	NMI		GND
+	____		      __
+14	HALT		ROM 2 OE
+	____		     __
+15	MREQ		DISK RD
+        ____		     __
+16	IORQ		DISK WR
+	__		________
+17	RD		MOTOR ON
+	__		_____
+18	WR		BUSRQ
+			_____
+19	not used	RESET
+	____
+20	WAIT		A7
+21	+12V		A6
+22	-12V		A5
+	__
+23	M1		A4
+	____
+24	RFSH		not used
+25	A8		BUSACK
+26	A10		A9
+27	RESET		A11

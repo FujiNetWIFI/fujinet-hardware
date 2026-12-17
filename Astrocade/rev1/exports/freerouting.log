@@ -1,0 +1,160 @@
+2026-12-17 01:01:39.556 INFO   Freerouting v2.4.1 (build-date: 2026-09-03)
+WARNING: Final field userProfileSettings in class app.freerouting.settings.GlobalSettings has been mutated reflectively by class com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$2 in unnamed module @481a15ff (file:/home/thomc/.local/share/freerouting/freerouting-2.4.1.jar)
+WARNING: Use --enable-final-field-mutation=ALL-UNNAMED to avoid a warning
+WARNING: Mutating final fields will be blocked in a future release unless final field mutation is enabled
+2026-12-17 01:01:40.946 INFO   [5A1689\14433E] Loading board file 'FujiNet-Astrocade-Rev1.dsn'...
+2026-12-17 01:01:41.052 INFO   New version available: v2.6.0
+2026-12-17 01:01:41.065 WARN   DSN file 'FujiNet-Astrocade-Rev1.dsn' was loaded with 1 warning(s).
+2026-12-17 01:01:41.072 WARN   Power-plane validation failed:
+- Dedicated power layer 'In4.Cu' has overlapping conduction areas: Area (ID 15, Net(s): [+3V3_RP]) and Area (ID 14, Net(s): [DVDD]) overlap.
+- Dedicated power layer 'In4.Cu' has overlapping conduction areas: Area (ID 15, Net(s): [+3V3_RP]) and Area (ID 13, Net(s): [+3V3]) overlap.
+- Dedicated power layer 'In4.Cu' has overlapping conduction areas: Area (ID 14, Net(s): [DVDD]) and Area (ID 13, Net(s): [+3V3]) overlap.
+
+Proper Definition and Best Practices for Power Planes:
+1. What Belongs on a Power Plane:
+   - Solid Copper Pours: A single, uninterrupted sheet of copper assigned to one voltage (e.g., +3.3V).
+   - Split Planes: Multiple distinct voltage zones divided by thin isolation gaps (puzzle pieces).
+   - Vias and Anti-Pads: Plated holes passing through the board, surrounded by circular voids (anti-pads) to prevent shorting.
+   - Thermal Reliefs: Spoked connections for vias or pins that connect to the plane, facilitating soldering.
+2. Why Signal Wires/Traces are Banned:
+   - Destroyed Return Paths: High-speed signals on adjacent layers couple to the solid plane below/above as return paths. Crossing a trace gap detours return currents, causing severe EMI and signal integrity issues.
+   - Compromised Power Delivery: Power planes should provide the lowest impedance path. Routing traces chops up the copper, creating bottleneck restrictions and voltage drops.
+
+2026-12-17 01:01:41.078 INFO   [5A1689\14433E] Job '5A1689\14433E' started at 2026-12-17T07:01:41.078565037Z.
+2026-12-17 01:01:41.477 INFO   [5A1689\14433E] Fanout stage started on board 'ebca781171c7089277167e9eb6b9c633' with 233 of 411 SMD pins needing fanout (175 already connected, 3 netless).
+2026-12-17 01:01:43.216 INFO   [5A1689\14433E] Fanout pass #1 on board '47049f76d0fa08c5ae5b311040a142f6' completed in 1.45 seconds with 28 SMD pins fanouted, 61 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=100).
+2026-12-17 01:01:44.472 INFO   [5A1689\14433E] Fanout pass #2 on board 'c59428e5d5beda0aa58d82684892b495' completed in 1.24 seconds with 22 SMD pins fanouted, 61 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=200).
+2026-12-17 01:01:45.730 INFO   [5A1689\14433E] Fanout pass #3 on board '0e697c10554027504ec197e399368d35' completed in 1.24 seconds with 21 SMD pins fanouted, 61 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=300).
+2026-12-17 01:01:46.949 INFO   [5A1689\14433E] Fanout pass #4 on board 'cd9cdb6aa57103a0ed4b26892fb9740a' completed in 1.20 seconds with 21 SMD pins fanouted, 61 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=400).
+2026-12-17 01:01:48.181 INFO   [5A1689\14433E] Fanout pass #5 on board '20718b7fd743f346f5e4243cae365101' completed in 1.21 seconds with 21 SMD pins fanouted, 61 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=500).
+2026-12-17 01:01:49.408 INFO   [5A1689\14433E] Fanout pass #6 on board '67da2b66db48d25f6ddf7c1ac718e30e' completed in 1.21 seconds with 21 SMD pins fanouted, 61 not routed, 0 insert errors, +0 extra vias (0 SMD pins still to check in pass, ripup costs=600).
+2026-12-17 01:01:49.408 INFO   Fanout stopped after 6 passes: no progress for 3 consecutive passes.
+2026-12-17 01:01:49.691 INFO   [5A1689\14433E] Fanout stage completed: started with 408 total SMD pins, completed in 7.94 seconds, escaped pins: 293/408 (71.8%), using 8.41 total CPU seconds, 72.54 GB total allocated, and 3797.1 MB peak heap usage.
+2026-12-17 01:01:49.718 INFO   [5A1689\14433E] Auto-routing stage started on board '67da2b66db48d25f6ddf7c1ac718e30e' for 70 unrouted items.
+2026-12-17 01:02:51.657 WARN   Polyline: must contain at least 2 different points
+2026-12-17 01:02:52.935 INFO   [5A1689\14433E] Auto-routing pass #1 on board '67da2b66db48d25f6ddf7c1ac718e30e' was completed in 62.56 seconds with score 733.52 (66 unrouted and 123 violations), using 70.28 CPU seconds and the job allocated 461.43 GB of memory so far.
+2026-12-17 01:03:55.204 INFO   [5A1689\14433E] Auto-routing pass #2 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 61.61 seconds with score 733.52 (66 unrouted and 123 violations), using 132.53 CPU seconds and the job allocated 860.65 GB of memory so far.
+2026-12-17 01:04:57.225 INFO   [5A1689\14433E] Auto-routing pass #3 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 61.68 seconds with score 733.52 (66 unrouted and 123 violations), using 193.73 CPU seconds and the job allocated 1249.61 GB of memory so far.
+2026-12-17 01:05:59.276 INFO   [5A1689\14433E] Auto-routing pass #4 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 61.70 seconds with score 733.52 (66 unrouted and 123 violations), using 254.93 CPU seconds and the job allocated 1638.27 GB of memory so far.
+2026-12-17 01:07:01.586 INFO   [5A1689\14433E] Auto-routing pass #5 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 61.97 seconds with score 733.52 (66 unrouted and 123 violations), using 316.12 CPU seconds and the job allocated 2024.59 GB of memory so far.
+2026-12-17 01:08:04.080 INFO   [5A1689\14433E] Auto-routing pass #6 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 62.14 seconds with score 733.52 (66 unrouted and 123 violations), using 377.32 CPU seconds and the job allocated 2408.16 GB of memory so far.
+2026-12-17 01:09:05.841 INFO   [5A1689\14433E] Auto-routing pass #7 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 61.43 seconds with score 733.52 (66 unrouted and 123 violations), using 438.51 CPU seconds and the job allocated 2800.55 GB of memory so far.
+2026-12-17 01:10:08.320 INFO   [5A1689\14433E] Auto-routing pass #8 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 62.14 seconds with score 733.52 (66 unrouted and 123 violations), using 500.68 CPU seconds and the job allocated 3194.39 GB of memory so far.
+2026-12-17 01:11:10.968 INFO   [5A1689\14433E] Auto-routing pass #9 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 62.30 seconds with score 733.52 (66 unrouted and 123 violations), using 561.86 CPU seconds and the job allocated 3577.19 GB of memory so far.
+2026-12-17 01:12:13.077 INFO   [5A1689\14433E] Auto-routing pass #10 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 61.76 seconds with score 733.52 (66 unrouted and 123 violations), using 623.05 CPU seconds and the job allocated 3964.93 GB of memory so far.
+2026-12-17 01:13:14.857 INFO   [5A1689\14433E] Auto-routing pass #11 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 61.44 seconds with score 733.52 (66 unrouted and 123 violations), using 684.24 CPU seconds and the job allocated 4356.79 GB of memory so far.
+2026-12-17 01:14:16.703 INFO   [5A1689\14433E] Auto-routing pass #12 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 61.20 seconds with score 733.52 (66 unrouted and 123 violations), using 745.45 CPU seconds and the job allocated 4750.28 GB of memory so far.
+2026-12-17 01:15:18.550 INFO   [5A1689\14433E] Auto-routing pass #13 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 61.50 seconds with score 733.52 (66 unrouted and 123 violations), using 806.63 CPU seconds and the job allocated 5140.83 GB of memory so far.
+2026-12-17 01:16:20.279 INFO   [5A1689\14433E] Auto-routing pass #14 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 61.39 seconds with score 733.52 (66 unrouted and 123 violations), using 867.83 CPU seconds and the job allocated 5532.33 GB of memory so far.
+2026-12-17 01:17:21.847 INFO   [5A1689\14433E] Auto-routing pass #15 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 61.22 seconds with score 733.52 (66 unrouted and 123 violations), using 928.05 CPU seconds and the job allocated 5916.17 GB of memory so far.
+2026-12-17 01:18:23.780 INFO   [5A1689\14433E] Auto-routing pass #16 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 61.59 seconds with score 733.52 (66 unrouted and 123 violations), using 989.24 CPU seconds and the job allocated 6305.91 GB of memory so far.
+2026-12-17 01:19:25.738 INFO   [5A1689\14433E] Auto-routing pass #17 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 61.61 seconds with score 733.52 (66 unrouted and 123 violations), using 1050.44 CPU seconds and the job allocated 6695.44 GB of memory so far.
+2026-12-17 01:20:27.839 INFO   [5A1689\14433E] Auto-routing pass #18 on board '41219df4e5cd2c385fc9f7979a0000ef' was completed in 61.76 seconds with score 733.52 (66 unrouted and 123 violations), using 1111.63 CPU seconds and the job allocated 7083.67 GB of memory so far.
+2026-12-17 01:20:27.891 INFO   [5A1689\14433E] The router's best score (733.52) has not improved by more than 0.5 points since pass #8. Stopping the auto-router after 18 passes (66 items still unconnected).
+The following connections could not be routed -- please review your design (e.g. check pad clearances, trace width rules, and available routing space):
+  Net '+3V3_RP' (3 unrouted connections):
+    - U1-53  ->  U1-54
+    - C7-1  ->  via
+    - U1-45  ->  conductionarea
+  Net 'DVDD' (1 unrouted connection):
+    - U1-50  ->  conductionarea
+  Net 'GND' (7 unrouted connections):
+    - J1-26@2  ->  J1-26@1
+    - J1-13@2  ->  J1-13@1
+    - J1-1@1  ->  J1-1@2
+    - U2-40  ->  conductionarea
+    - J1-26@1  ->  J1-26
+    - J1-13@1  ->  J1-13
+    - J1-1@1  ->  J1-1
+  Net '/S3_EN' (1 unrouted connection):
+    - U2-3  ->  U4-6
+  Net '/rp-core/VREG_AVDD' (2 unrouted connections):
+    - C16-1  ->  R1-2
+    - C16-1  ->  U1-46
+  Net 'CONS_5V' (2 unrouted connections):
+    - J1-25@2  ->  J1-25@1
+    - J1-25@1  ->  J1-25
+  Net '/rp-core/QSPI_SS' (1 unrouted connection):
+    - via  ->  R4-2
+  Net '/usb/UART_RTS' (1 unrouted connection):
+    - U4-1  ->  U4-5
+  Net '/rp-core/RP_USB_DM' (1 unrouted connection):
+    - R12-2  ->  U1-51
+  Net '/rp-core/RP_USB_DP' (1 unrouted connection):
+    - R11-2  ->  U1-52
+  Net '/cart-bus/CA0' (3 unrouted connections):
+    - J1-9@1  ->  J1-9@2
+    - J1-9@1  ->  J1-9
+    - U1-2  ->  J1-9@2
+  Net '/cart-bus/CA1' (2 unrouted connections):
+    - J1-8@1  ->  J1-8@2
+    - J1-8  ->  J1-8@1
+  Net '/cart-bus/CA2' (2 unrouted connections):
+    - J1-7@1  ->  J1-7@2
+    - J1-7@1  ->  J1-7
+  Net '/cart-bus/CA3' (2 unrouted connections):
+    - J1-6@1  ->  J1-6@2
+    - J1-6@1  ->  J1-6
+  Net '/cart-bus/CA4' (2 unrouted connections):
+    - J1-5@1  ->  J1-5@2
+    - J1-5@1  ->  J1-5
+  Net '/cart-bus/CA5' (3 unrouted connections):
+    - J1-4@1  ->  J1-4@2
+    - J1-4  ->  J1-4@1
+    - U1-8  ->  J1-4@2
+  Net '/cart-bus/CA6' (2 unrouted connections):
+    - J1-3@2  ->  J1-3@1
+    - J1-3@1  ->  J1-3
+  Net '/cart-bus/CA7' (2 unrouted connections):
+    - J1-2@1  ->  J1-2@2
+    - J1-2  ->  J1-2@1
+  Net '/cart-bus/CA8' (2 unrouted connections):
+    - J1-24@1  ->  J1-24@2
+    - J1-24@1  ->  J1-24
+  Net '/cart-bus/CA9' (2 unrouted connections):
+    - J1-23@1  ->  J1-23@2
+    - J1-23@1  ->  J1-23
+  Net '/cart-bus/CA10' (2 unrouted connections):
+    - J1-20@1  ->  J1-20@2
+    - J1-20@1  ->  J1-20
+  Net '/cart-bus/CA11' (2 unrouted connections):
+    - J1-19@1  ->  J1-19@2
+    - J1-19  ->  J1-19@1
+  Net '/cart-bus/CA12' (2 unrouted connections):
+    - J1-22@1  ->  J1-22@2
+    - J1-22  ->  J1-22@1
+  Net '/cart-bus/CCS_N' (2 unrouted connections):
+    - J1-21@1  ->  J1-21@2
+    - J1-21@1  ->  J1-21
+  Net '/cart-bus/CD0' (2 unrouted connections):
+    - J1-10@1  ->  J1-10@2
+    - J1-10@1  ->  J1-10
+  Net '/cart-bus/CD1' (2 unrouted connections):
+    - J1-11@1  ->  J1-11@2
+    - J1-11@1  ->  J1-11
+  Net '/cart-bus/CD2' (2 unrouted connections):
+    - J1-12@1  ->  J1-12@2
+    - J1-12@1  ->  J1-12
+  Net '/cart-bus/CD3' (2 unrouted connections):
+    - J1-14@1  ->  J1-14@2
+    - J1-14  ->  J1-14@1
+  Net '/cart-bus/CD4' (2 unrouted connections):
+    - J1-15@1  ->  J1-15@2
+    - J1-15  ->  J1-15@1
+  Net '/cart-bus/CD5' (2 unrouted connections):
+    - J1-16@1  ->  J1-16@2
+    - J1-16@1  ->  J1-16
+  Net '/cart-bus/CD6' (2 unrouted connections):
+    - J1-17@1  ->  J1-17@2
+    - J1-17  ->  J1-17@1
+  Net '/cart-bus/CD7' (2 unrouted connections):
+    - J1-18@1  ->  J1-18@2
+    - J1-18@1  ->  J1-18
+2026-12-17 01:20:28.525 INFO   [5A1689\14433E] Auto-routing stage completed: started with 76 unrouted nets, completed in 1127.09 seconds, final score: 733.52 (66 unrouted and 123 violations), using 1112.62 total CPU seconds, 7092.97 GB total allocated, and 3797.1 MB peak heap usage.
+2026-12-17 01:20:28.850 INFO   [5A1689\14433E] Optimization stage started on board '41219df4e5cd2c385fc9f7979a0000ef' with score 733.52 (66 unrouted and 123 violations).
+2026-12-17 01:20:36.715 INFO   [5A1689\14433E] Optimizer pass #1 on board '53dd934caac369a874fd8ff25d4cd7e6' was completed in 6.86 seconds with the score of 733.52 (66 unrouted and 123 violations).
+2026-12-17 01:20:37.028 INFO   [5A1689\14433E] Stopping optimizer because the improvement in this pass (0.0000%) is below the threshold (1.00%).
+2026-12-17 01:20:37.347 INFO   [5A1689\14433E] Optimization stage completed: started with score 733.52 (66 unrouted and 123 violations), completed in 8.18 seconds, final score: 733.52 (66 unrouted and 123 violations), using 8.09 total CPU seconds, 78.09 GB total allocated, and 1369.4 MB peak heap usage.
+2026-12-17 01:20:37.365 INFO   [5A1689\14433E] Job '5A1689\14433E' finished with state: COMPLETED (elapsed: 18 minutes 56.29 seconds, finished at UTC: 2026-12-17T07:20:37.364587690Z).
+2026-12-17 01:20:37.420 INFO   Saving output file '/home/thomc/Workspace/fujinet-hardware-astrocade/Astrocade/rev1/exports/FujiNet-Astrocade-Rev1.ses' (SES)...
+2026-12-17 01:20:37.421 INFO   Successfully saved output file '/home/thomc/Workspace/fujinet-hardware-astrocade/Astrocade/rev1/exports/FujiNet-Astrocade-Rev1.ses' (98534 bytes).

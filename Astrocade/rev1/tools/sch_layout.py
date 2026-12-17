@@ -753,7 +753,10 @@ def power(sh):
     fit(sh, 'D_VBUS', 1, (x_v, snap(yd - 7.62)), {1: U_, 2: D_}, fields='right')
     sh.wire((x_v, y5), sh.P('D_VBUS', 1))
     a = sh.P('D_VBUS', 2)
-    sh.wire(a, (a[0], yd), (snap(a[0] + 15.24), yd))
+    x_pd = snap(a[0] + 7.62)                           # the VBUS pull-down against the SS34's leakage
+    sh.wire(a, (a[0], yd), (x_pd, yd))
+    tee_cap(sh, 'R_VBPD', (x_pd, yd))
+    sh.wire((x_pd, yd), (snap(a[0] + 15.24), yd))
     sh.rail((snap(a[0] + 15.24), yd), 'VBUS', 0)
     # ---- PWR_FLAGs: the rails driven only through passive parts --------------------------------
     for k_, net in enumerate(('GND', 'CONS_5V', '+5V', 'VBUS', '+3V3')):
@@ -781,7 +784,7 @@ def power(sh):
 
 
 # =========================================================================
-ROOT_NOTES = """FujiNet for the Bally Astrocade, Rev0: RP2354A on the cart bus + ESP32-S3.
+ROOT_NOTES = """FujiNet for the Bally Astrocade, Rev1: RP2354A on the cart bus + ESP32-S3.
 
 This page is the board seen from its component side, turned so that the edge (the 26
 contact lands) faces left (board south -> page left, north -> right, west -> top, east ->

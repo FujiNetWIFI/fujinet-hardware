@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cross-check the FujiNet-Astrocade Rev0 schematic netlist against the
+"""Cross-check the FujiNet-Astrocade Rev1 schematic netlist against the
 firmware that has to run on it -- independently of tools/design.py.
 
 Exports a fresh netlist with kicad-cli and reads, from fujinet-firmware
@@ -23,7 +23,7 @@ FW = os.environ.get('FUJINET_FIRMWARE') or next(
      if os.path.exists(os.path.join(p, 'pico/astrocade/firmware/boards/fujicade_rp2354.h'))),
     os.path.expanduser('~/Workspace/fujinet-firmware'))
 RP_RAIL = '+3V3_RP'     # the RP2354A's own LDO rail (IOVDD up before the console bus)
-SCH = os.path.join(PRJ, 'FujiNet-Astrocade-Rev0.kicad_sch')
+SCH = os.path.join(PRJ, 'FujiNet-Astrocade-Rev1.kicad_sch')
 
 EDGE = {1: 'GND', 2: 'A7', 3: 'A6', 4: 'A5', 5: 'A4', 6: 'A3', 7: 'A2', 8: 'A1', 9: 'A0',
         10: 'D0', 11: 'D1', 12: 'D2', 13: 'GND', 14: 'D3', 15: 'D4', 16: 'D5', 17: 'D6',

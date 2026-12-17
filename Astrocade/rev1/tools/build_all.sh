@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerate FujiNet-Astrocade Rev0: schematic + checks, then either the routed board's links
+# Regenerate FujiNet-Astrocade Rev1: schematic + checks, then either the routed board's links
 # (default) or, with LAYOUT=1, the whole board from scratch: placement, pre-routes, Freerouting,
 # finisher, tidy, GND stitching, DRC; then audits and fab outputs.
 # Needs KiCad 10, Python 3 (+ numpy), and for LAYOUT=1 Java 21 + Freerouting 2.4.1
@@ -8,7 +8,7 @@
 # ~/Workspace/fn-astrocade on fujinet-firmware branch astrocade-rp2354-board).
 # The copper stack-up is gen_pcb.STACKUP (4 or 6).  Never edit this file while it runs.
 # LAYOUT=1 re-routes: Freerouting is deterministic for the same inputs, but any change to them
-# (a net name, a part) gives a different board -- the routed Rev0 board is the one in git.
+# (a net name, a part) gives a different board -- the routed Rev1 board is the one in git.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export PYTHONDONTWRITEBYTECODE=1           # no __pycache__ in tools/
@@ -20,7 +20,7 @@ python3 tools/make_edge_fp.py                 # 26 contact lands on B.Cu
 python3 tools/make_fp_extra.py >/dev/null     # SOT-23-5, fiducial
 python3 tools/gen_sch.py                      # design.py + sch_layout.py -> root + 5 wired sheets; drawing checks,
                                               # board mirror, netlist parity with design.py, tools/nets.lock
-kicad-cli sch erc --severity-all --exit-code-violations FujiNet-Astrocade-Rev0.kicad_sch -o /dev/null
+kicad-cli sch erc --severity-all --exit-code-violations FujiNet-Astrocade-Rev1.kicad_sch -o /dev/null
 python3 tools/check_nets.py                   # netlist vs fujinet-firmware headers (independent of design.py)
 if [ "${LAYOUT:-0}" != 1 ]; then
     # the routed board stays: give it the schematic's net names and sheet links, nothing else
@@ -31,7 +31,7 @@ if [ "${LAYOUT:-0}" != 1 ]; then
     python3 tools/audit/edge_orientation.py
     python3 tools/fill_zones.py               # refill + save: the gerbers plot the SAVED fills (stitch_gnd adds vias after the last fill)
     kicad-cli pcb drc --schematic-parity --severity-error --exit-code-violations \
-        FujiNet-Astrocade-Rev0.kicad_pcb -o /dev/null
+        FujiNet-Astrocade-Rev1.kicad_pcb -o /dev/null
 else
     python3 tools/gen_pcb.py                  # placement, RPi regulator-corner graft, plane fan-out, zones
     python3 tools/audit/edge_orientation.py
@@ -49,7 +49,7 @@ else
     python3 tools/set_models.py
     python3 tools/fill_zones.py               # refill + save: the gerbers plot the SAVED fills (stitch_gnd adds vias after the last fill)
     kicad-cli pcb drc --schematic-parity --severity-error --exit-code-violations \
-        FujiNet-Astrocade-Rev0.kicad_pcb -o /dev/null
+        FujiNet-Astrocade-Rev1.kicad_pcb -o /dev/null
 fi
 python3 tools/export.py                       # BOM, JLCPCB BOM + CPL, gerbers, schematic PDF, SVGs, renders
 if compgen -G 'exports/*/*-gerbers.zip' >/dev/null; then

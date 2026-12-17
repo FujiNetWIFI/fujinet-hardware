@@ -46,9 +46,19 @@ def _seg_ok(x0, y0, x1, y1, pads, own, net, half):
     return True
 
 
-def plan(pads, keepouts, board_box, blade_y, holes, skip_refs=(), extra_segs=(), extra_vias=(), skip_pads=()):
+def plan(pads, keepouts, board_box, blade_y, holes, skip_refs=(), extra_segs=(), extra_vias=(), skip_pads=(),
+         no_cross=()):
     """Return (vias, segments, failed): new vias [(x, y, net)] and stubs
-    [(x0, y0, x1, y1, net, width)].  extra_* is existing copper to respect."""
+    [(x0, y0, x1, y1, net, width)].  extra_* is existing copper to respect; no stub crosses a
+    no_cross rectangle (board notches, with their edge clearance)."""
+    def crosses(beg_x, beg_y, end_x, end_y):
+        for (kx0, ky0, kx1, ky1) in no_cross:
+            for step in range(51):
+                frac = step / 50
+                at_x, at_y = beg_x + (end_x - beg_x) * frac, beg_y + (end_y - beg_y) * frac
+                if kx0 < at_x < kx1 and ky0 < at_y < ky1:
+                    return True
+        return False
     vias, segs = list(extra_vias), list(extra_segs)
     n_vias0, n_segs0 = len(vias), len(segs)
     X0, Y0, X1, Y1 = board_box
@@ -167,7 +177,7 @@ def plan(pads, keepouts, board_box, blade_y, holes, skip_refs=(), extra_segs=(),
                 vx, vy = round(p.cx + ux * dd, 3), round(p.cy + uy * dd, 3)
                 if not via_ok(vx, vy, p.net, own=p):
                     continue
-                if not _seg_ok(p.cx, p.cy, vx, vy, pads, p, p.net, sw / 2):
+                if not _seg_ok(p.cx, p.cy, vx, vy, pads, p, p.net, sw / 2) or crosses(p.cx, p.cy, vx, vy):
                     continue
                 if any(_pt_seg(ox, oy, p.cx, p.cy, vx, vy) < VIA_D / 2 + sw / 2 + CLR
                        for (ox, oy, on) in vias if on != p.net):
@@ -183,7 +193,7 @@ def plan(pads, keepouts, board_box, blade_y, holes, skip_refs=(), extra_segs=(),
                              and 'F.Cu' in q.layers), key=lambda q: math.hypot(q.cx - p.cx, q.cy - p.cy)):
                 if math.hypot(q.cx - p.cx, q.cy - p.cy) > 4.0:
                     break
-                if _seg_ok(p.cx, p.cy, q.cx, q.cy, pads, p, p.net, sw / 2) and not any(
+                if _seg_ok(p.cx, p.cy, q.cx, q.cy, pads, p, p.net, sw / 2) and not crosses(p.cx, p.cy, q.cx, q.cy) and not any(
                         _pt_seg(ox, oy, p.cx, p.cy, q.cx, q.cy) < VIA_D / 2 + sw / 2 + CLR
                         for (ox, oy, on) in vias if on != p.net):
                     segs.append((p.cx, p.cy, q.cx, q.cy, p.net, sw))

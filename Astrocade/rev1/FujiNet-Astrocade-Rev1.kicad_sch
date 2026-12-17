@@ -5,13 +5,13 @@
 	(uuid "16a46450-576a-5590-8e32-77c1aaabfa76")
 	(paper "A3")
 	(title_block
-		(title "FujiNet Astrocade Rev0")
-		(date "2026-10-09")
-		(rev "0")
+		(title "FujiNet Astrocade Rev1")
+		(date "2026-12-16")
+		(rev "1")
 		(company "FujiNet")
 		(comment 1 "Generated from tools/design.py + tools/sch_layout.py - edit those, not this file")
 		(comment 2 "CERN-OHL-W-2.0 (from INTV Rev0 / PiNTY CARD); RP2350 corner: Raspberry Pi, MIT")
-		(comment 3 "Rev0 audit 2026-10-02, redrawn wired 2026-10-09: see docs/design-review-rev0.md")
+		(comment 3 "Rev1 2026-12-16 (antenna inside the cart, DVDD 4.7 uF, VBUS pull-down): see docs/design-review-rev0.md")
 	)
 	(lib_symbols)
 	(sheet
@@ -50,7 +50,7 @@
 			)
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76"
 					(page "2")
 				)
@@ -93,7 +93,7 @@
 			)
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76"
 					(page "6")
 				)
@@ -186,7 +186,7 @@
 			)
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76"
 					(page "3")
 				)
@@ -309,7 +309,7 @@
 			)
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76"
 					(page "4")
 				)
@@ -392,7 +392,7 @@
 			)
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76"
 					(page "5")
 				)
@@ -683,7 +683,7 @@
 		)
 		(uuid "636380d3-dcc9-51e6-bdb8-9972476e07d1")
 	)
-	(text "FujiNet for the Bally Astrocade, Rev0: RP2354A on the cart bus + ESP32-S3.\n\nThis page is the board seen from its component side, turned so that the edge (the 26\ncontact lands) faces left (board south -> page left, north -> right, west -> top, east ->\nbottom), 2:1, each sheet's block where its circuit sits.  Every sheet is drawn the same\nway: its parts where they are on the board, every connection on it a wire, signals\nflowing left to right from the console to the USB-C.\n\n  cart-bus   the 26-land edge straight into the RP2354A's GPIOs (no buffers: its\n             5 V-tolerant pads), /CCS pull-up, the VSENSE divider, the activity LED,\n             the self-test and debug pads\n  rp-core    the RP2354A's supplies and decoupling ring, core regulator, crystal, SWD,\n             RUN / BOOTSEL / RESET, USB to the S3\n  fujinet    the ESP32-S3 (FujiNet), microSD, WS2812 status LED, S3 EN / BOOT\n  usb        USB-C, the CP2102N bridge and esptool's auto-program pair\n  power      +5V = console 5V OR USB VBUS (SS34s), the 3.3 V buck (+3V3), the RP's\n             LDO (+3V3_RP)\n\nBetween sheets: the nine signals wired here; the rails (GND, CONS_5V, VBUS, +5V, +3V3,\n+3V3_RP, DVDD) by their power symbols.\n\nStack-up: 1.6 mm, 6 layers.  F.Cu every part | In1 GND plane | In2, In3 signals | In4\npower: +3V3, a +3V3_RP island under the RP2354A, DVDD under its core | B.Cu the contact\nlands (the console blade wipes the south 16.5 mm of the underside).\n\nFirmware contract (tools/check_nets.py checks this netlist against it): fujinet-firmware\npico/astrocade astrocade_cart.h (A0-A12 GPIO0-12, /CCS GPIO13, D0-D7 GPIO14-21) and\nfujicade_rp2354.h (VSENSE GPIO26); ESP32-S3 pin map fujiversal-astrocade.h.\n\nNot verifiable in CAD (bring-up checklist, README): the console cold start (+3V3_RP vs\nCA* / CCS_N rise), /CCS-to-data timing against the Z80 read cycle, console 5 V headroom\nunder WiFi bursts, blade reach vs the land escape holes."
+	(text "FujiNet for the Bally Astrocade, Rev1: RP2354A on the cart bus + ESP32-S3.\n\nThis page is the board seen from its component side, turned so that the edge (the 26\ncontact lands) faces left (board south -> page left, north -> right, west -> top, east ->\nbottom), 2:1, each sheet's block where its circuit sits.  Every sheet is drawn the same\nway: its parts where they are on the board, every connection on it a wire, signals\nflowing left to right from the console to the USB-C.\n\n  cart-bus   the 26-land edge straight into the RP2354A's GPIOs (no buffers: its\n             5 V-tolerant pads), /CCS pull-up, the VSENSE divider, the activity LED,\n             the self-test and debug pads\n  rp-core    the RP2354A's supplies and decoupling ring, core regulator, crystal, SWD,\n             RUN / BOOTSEL / RESET, USB to the S3\n  fujinet    the ESP32-S3 (FujiNet), microSD, WS2812 status LED, S3 EN / BOOT\n  usb        USB-C, the CP2102N bridge and esptool's auto-program pair\n  power      +5V = console 5V OR USB VBUS (SS34s), the 3.3 V buck (+3V3), the RP's\n             LDO (+3V3_RP)\n\nBetween sheets: the nine signals wired here; the rails (GND, CONS_5V, VBUS, +5V, +3V3,\n+3V3_RP, DVDD) by their power symbols.\n\nStack-up: 1.6 mm, 6 layers.  F.Cu every part | In1 GND plane | In2, In3 signals | In4\npower: +3V3, a +3V3_RP island under the RP2354A, DVDD under its core | B.Cu the contact\nlands (the console blade wipes the south 16.5 mm of the underside).\n\nFirmware contract (tools/check_nets.py checks this netlist against it): fujinet-firmware\npico/astrocade astrocade_cart.h (A0-A12 GPIO0-12, /CCS GPIO13, D0-D7 GPIO14-21) and\nfujicade_rp2354.h (VSENSE GPIO26); ESP32-S3 pin map fujiversal-astrocade.h.\n\nNot verifiable in CAD (bring-up checklist, README): the console cold start (+3V3_RP vs\nCA* / CCS_N rise), /CCS-to-data timing against the Z80 read cycle, console 5 V headroom\nunder WiFi bursts, blade reach vs the land escape holes."
 		(exclude_from_sim no)
 		(at 172.72 25.4 0)
 		(effects
@@ -696,11 +696,15 @@
 	)
 	(polyline
 		(pts
-			(xy 141.4 25.4)
-			(xy 141.4 217.4)
+			(xy 132.2 25.4)
+			(xy 132.2 87.8)
+			(xy 145 87.8)
+			(xy 145 192.1)
+			(xy 132.2 192.1)
+			(xy 132.2 217.4)
 			(xy 25.4 217.4)
 			(xy 25.4 25.4)
-			(xy 141.4 25.4)
+			(xy 132.2 25.4)
 		)
 		(stroke
 			(width 0.254)

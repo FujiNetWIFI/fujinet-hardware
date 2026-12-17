@@ -1,4 +1,4 @@
-# FujiNet-Astrocade Rev0
+# FujiNet-Astrocade Rev1
 
 All-in-one **Bally Astrocade FujiNet cartridge**: one board in an Astrocade
 cassette shell carrying both halves of the Astrocade FujiNet stack.
@@ -27,10 +27,20 @@ cassette shell carrying both halves of the Astrocade FujiNet stack.
   pattern; pins 1-2 and 3-4 tied the same way). The TL3342F160QG ran out at JLC
   in 2026-11.
 
-This revision was audited with kicad-happy and the manufacturer datasheets,
-and then redone. The schematic, board and fabrication files are all generated
-from `tools/` (see *Regenerating*). The audit is
-[`docs/design-review-rev0.md`](docs/design-review-rev0.md).
+**Rev1** (2026-12-16) brings the ESP32-S3's antenna inside the cart. On the
+Rev0 pilot boards it overhung the trailing edge by 6.45 mm, under a shell hood
+that reached 67.85 mm, and that cart would not go into a real console's
+cassette well (a stock cart is about 63 deep). Rev0's shell also had no
+pockets for the console's two EJECT fingers, which hold a stock cart down by
+two openings in its trailing face. Rev1's shell has them, where Komb's working
+shell has them, and the cart is 63.0 mm deep, a stock cart's depth. The board's
+trailing corners are notched for them. Rev1 also takes the two Rev0 review
+fixes left for it: a 4.7 uF at the RP2354A's far DVDD pin and a 4.7k VBUS
+pull-down. Rev0 is in this repository's history (PR #78).
+
+The schematic, board and fabrication files are all generated from `tools/`
+(see *Regenerating*). The audits are
+[`docs/design-review-rev0.md`](docs/design-review-rev0.md); Part 5 is Rev1.
 
 ## Schematic
 
@@ -137,22 +147,25 @@ its dimension dossier. The leading section is a stock cart's: 100 mm wide,
 12.0 mm thick, with the blade slot, the blade-stop rib 12.86 mm in, and the
 board plane. These are measured from Lance F. Squire's printed cart shell
 (Thingiverse thing:173532, CC BY). Behind it the shell rises to 15.5 mm. The
-USB-C and microSD sit flush with the trailing face, and a hood covers the
-antenna. `case/board-anchors.scad` (from the placement) and
-`case/board-parts.scad` (from the routed board) feed it. Its `check` view
-proves that nothing touches the board, the parts, the plunger or the blade's
-room.
+USB-C and microSD sit flush with the trailing face, and nothing stands past
+it: the cart is 63.0 mm deep, as Komb's is. Two pockets in that face, 6.3 mm
+wide and centred 40 mm either side of the centre line, take the console's EJECT
+fingers, which hold the cart down against the blade's springs (Komb's geometry;
+a cassette's write-protect tabs would be there). `case/board-anchors.scad` (from
+the placement) and `case/board-parts.scad` (from the routed board) feed it. Its
+`check` view proves that nothing touches the board, the parts, the plunger, the
+blade's room or the latch pockets.
 
 **Board:**
 
 | | |
 |---|---|
-| Outline | 96 x 58 x 1.6 mm (x 52..148, y 30..88), 4x M3 NPTH for the shell posts |
+| Outline | 96 x 59.8 x 1.6 mm (x 52..148, y 28.2..88), 4x M3 NPTH for the shell posts, and two 6.4 mm deep notches in the trailing corners, with 0.5 mm inside corners: x 52..83.2 (the left latch pocket, then the ESP32-S3 antenna) and x 135.35..148 (the right latch pocket) |
 | Contact lands | 26 x (1.7 x 14 mm) on **B.Cu only**, 2.54 mm pitch, 63.5 mm span, centred; land 1 is **east** in top view |
 | Blade strip | B.Cu rule area over the south 16.5 mm (y >= 71.5): no tracks, vias or pour where the blade wipes |
 | Land escapes | Each land's footprint carries a 0.5 mm neck under solder mask to a 0.3/0.6 mm plated hole **17.4 mm** in from the edge, beyond the blade's reach |
 | Stack-up | **6 layers, 1.6 mm** (JLC06161H-2116 class): F.Cu signals + GND pour / In1.Cu **GND plane** / In2.Cu + In3.Cu signals / In4.Cu **power plane**: +3V3, a +3V3_RP island under the RP2354A region, a DVDD island under its core / B.Cu signals + GND pour (outside the blade strip). 4 layers was tried first and did not close (see *Status*) |
-| Trailing edge (y=30) | USB-C (shell face 0.45 mm past the edge, HRO's recommended PCB-edge position), microSD slot (face 0.05 mm inside), and the ESP32-S3 antenna overhanging about 6.4 mm (under the shell's antenna hood) |
+| Trailing edge (y=28.2) | USB-C (shell face 0.45 mm past the edge, HRO's recommended PCB-edge position), microSD slot (face 0.05 mm inside), and the ESP32-S3 antenna, which ends on the edge over the left notch: no copper under it on any layer (Espressif: hollow the base board out under the antenna) |
 | Top face | SW4 RESET, SW1 BOOTSEL pinhole, D3 WS2812 light pipe |
 | Assembly | 3 fiducials (FID1-3, 1 mm copper / 2 mm mask), all SMD parts on the top side |
 
@@ -190,7 +203,7 @@ firmware from `$FUJINET_FIRMWARE`. Its default is the worktree
 | | `check_nets.py` | The netlist against the firmware headers (independent of `design.py`) |
 | Board, default | `sync_pcb_nets.py`, `sync_pcb_sheets.py`, `gen_pcb.configure_project()` | The routed board gets the schematic's net names and sheet links; the copper is untouched (self-checked) |
 | | `check_vias.py`, `audit/edge_orientation.py`, KiCad DRC `--schematic-parity` | Must report 0 errors |
-| Board, `LAYOUT=1` | `gen_pcb.py` | Placement, the RPi regulator-corner graft, plane fan-out, zones, fiducials |
+| Board, `LAYOUT=1` | `gen_pcb.py` | Placement, the RPi regulator-corner graft, plane fan-out, zones, fiducials. Locked before the fan-out: Rev0's routed escapes from the RP2354A's signal pins (`tools/rp_escapes.sexpr`, written by `rp_escapes.py` from the Rev0 board in git), RUN and CD3 on Rev0's paths, and the DVDD pin 23 link |
 | | `finish_route.py --nets=XIN,XOUT,XOUT_Y,VBUS --lock` | Pre-routes the crystal and VBUS (the bus is left to Freerouting) |
 | | `route.py` | Freerouting |
 | | `drc_fix.py`, `finish_route.py` | Clean up router errors, then close whatever is still open (A* with rip-up) |
@@ -235,29 +248,33 @@ for DSN/SES and zone fills.
 
 ## Status
 
-Rev0 redo, generated 2026-10-02 from a clean `tools/build_all.sh` run. The schematic was redrawn wired on 2026-10-09, with the same netlist and the same routed board (design review Part 3). The 6-layer layout is **100 % routed** and the fabrication outputs are exported. The board has **not been built or tested** on hardware.
+**Rev1**, generated 2026-12-17 from a `LAYOUT=1` build, then a `LAYOUT=0` build for the gates (design review Part 5). The 6-layer layout is **100 % routed** and the fabrication outputs are exported. Freerouting left two links open, CA0 and CA5. Their locked escapes stopped 0.1 mm short of Rev0's vias, because of the 3 mm reach cut in `tools/rp_escapes.py`, which now keeps each escape to its via. The fixed escapes went into the routed board, and the finisher (`tools/finish_route.py`, which now starts an open stub from its own via) routed the two in place (Part 5). Rev1 has not been fabricated yet. Print its empty shell and seat it in a console before ordering (*Bring-up checklist* 1).
 
-A pre-pilot audit on 2026-12-03 (design review Part 4) re-ran every gate under KiCad 10.0.8 and kicad-happy, and reviewed each sheet against the datasheets and the hardware-verified FujiNet-5200 Rev0. It changed two things. The activity LED is now red (parts list only; the copper and the gerbers are unchanged). The shell now takes flush countersunk screws.
+Rev0, the 5 pilot boards, was generated 2026-10-02 and had its schematic redrawn wired on 2026-10-09 (Part 3). It did not fit a console (Part 5).
+
+On Rev0, a pre-pilot audit on 2026-12-03 (design review Part 4) re-ran every gate under KiCad 10.0.8 and kicad-happy, and reviewed each sheet against the datasheets and the hardware-verified FujiNet-5200 Rev0. It changed two things. The activity LED is now red (parts list only; the copper and the gerbers are unchanged). The shell now takes flush countersunk screws.
 
 | Check | Result |
 |---|---|
 | ERC (`--severity-all`) | 0 violations |
 | `gen_sch.py` | Every sheet wired and mirroring the board (tau 1.00); netlist parity 74 / 74 nets with `design.py`; `nets.lock` unchanged |
 | `check_nets.py` | 182 / 182 against the firmware headers (branch `astrocade-rp2354-board`), the Tilton edge map and the power tree |
-| DRC (`--refill-zones --schematic-parity`) | **0 errors, 0 unconnected, 0 parity.** 75 warnings under KiCad 10.0.8: silkscreen cosmetics (silk over pads is clipped by the mask in the gerbers; the ESP32 / microSD / USB-C silk runs off the trailing edge where those parts overhang) and 1 copper sliver |
-| `check_vias.py` | 379 vias, none touching a pad or a track of another net |
+| DRC (`--refill-zones --schematic-parity`) | **0 errors, 0 unconnected, 0 parity.** 81 warnings under KiCad 10.0.9, all silkscreen cosmetics: silk over pads is clipped by the mask in the gerbers, and the ESP32 / microSD silk runs off the trailing edge and the notch |
+| `check_vias.py` | 368 vias, none touching a pad or a track of another net |
 | Connector alignment (2026-10-13) | The USB-C (J3) moved 1.8 mm to HRO's recommended PCB-edge position (its face had sat 1.35 mm inside the board, where a plug's overmold meets the PCB edge), and the microSD / USB-C 3D models were re-seated on their footprints. DRC: no new findings, one silk warning fewer (design review, "Post-layout change") |
-| kicad-happy | Schematic + SPICE 16/16 pass; Deep Review 25/25 evidence-verified (Part 3 adds two datasheet deviations to decide: VSENSE vs RP2350-E9, DVDD decoupling); PCB / EMC / thermal (score 97) / gerbers dispositioned in `docs/design-review-rev0.md`. Re-run 2026-12-03: no new findings (Part 4) |
-| Firmware | `fujicade_rp2354` (fujinet-firmware `astrocade-rp2354-board`) is unchanged by the redo: same pin map, same RUN/BOOTSEL contract. On 2026-12-03 that branch is the only home of this board's firmware: master's `fujiversal-astrocade` doesn't embed the cart or declare RUN/BOOTSEL yet (fujinet-firmware #2534) |
-| `check_fab.py` | JLC BOM = CPL = board (82), LCSC codes, CPL against the measured rotations, 438 drill hits, 26 land openings in B.Mask, empty B.Paste, no drill in the land strip |
-| Shell (2026-12-03) | The `check` view renders empty (board, 92 part boxes, plunger, blade room against both halves). The screws are M3x12 countersunk, flush with the bottom. The bottom, top and plunger STLs are committed and 2-manifold. `tools/audit/shell_walls.py`: minimum walls 1.14 / 1.14 / 1.0 mm (rounded outer corners, the plunger's flange) |
+| kicad-happy | Schematic + SPICE 16/16 pass; Deep Review 25/25 evidence-verified (Part 3 adds two datasheet deviations to decide: VSENSE vs RP2350-E9, DVDD decoupling); PCB / EMC / thermal (score 97) / gerbers dispositioned in `docs/design-review-rev0.md`. Re-run 2026-12-03: no new findings (Part 4). Not re-run on Rev1 |
+| Firmware | `fujicade_rp2354` (fujinet-firmware `astrocade-rp2354-board`) is unchanged by the redo and by Rev1: same pin map, same RUN/BOOTSEL contract. On 2026-12-03 that branch is the only home of this board's firmware: master's `fujiversal-astrocade` doesn't embed the cart or declare RUN/BOOTSEL yet (fujinet-firmware #2534) |
+| `check_fab.py` | JLC BOM = CPL = board (83), LCSC codes, CPL against the measured rotations (R22's C23162 measured: 0 degrees), 427 drill hits, 26 land openings in B.Mask, empty B.Paste, no drill in the land strip |
+| `check_plane_shorts.py` | No plated hole inside an inner pour of another net |
+| `audit/dvdd_far_pin.py` | Pin 23, the DVDD pin furthest from VREG_LX (7.2 mm), has C13 (4.7 uF) 3.8 mm away |
+| Shell (2026-12-17) | The `check` view renders empty: the board, 93 part boxes, the plunger, the blade room, and the latch pockets (open, with nothing of the board in them), against both halves. The screws are M3x12 countersunk, flush with the bottom. The bottom, top and plunger STLs are committed, and each is a simple 2-manifold. `tools/audit/shell_walls.py` gives minimum walls of 1.14 / 1.14 / 1.0 mm, at the rounded outer corners and the plunger's flange |
 
-**Layer count.** 4 layers was tried first:
+**Layer count.** On Rev0, 4 layers was tried first:
 - F.Cu / In1 GND / In2 power / B.Cu, with B.Cu forbidden under the console blade.
 - After Freerouting, 7 links were left open around the RP2354A's 0.4 mm QFN.
 - The A* finisher only traded one open net for another (7, then 12) and never converged.
 
-The 6-layer stack closes completely.
+The 6-layer stack closes completely. On Rev1 it closes with Rev0's QFN escapes locked (Part 5).
 
 **Fab (JLCPCB):**
 - **Board:** 6-layer, 1.6 mm, ENIG (the contact lands want gold; hard gold optional), no edge bevel.
@@ -267,15 +284,18 @@ The 6-layer stack closes completely.
   - clearance: 0.15 mm, and 0.12 mm only in the Raspberry Pi regulator corner
   - drill: 0.25 mm minimum
   - vias: 0.45 / 0.25 mm (0.1 mm ring), on the USB-C pad ties and a few router vias. That is within JLC's multilayer minimum of 0.25 / 0.15 mm.
-- **Upload files:** `exports/jlcpcb/`: `FujiNet-Astrocade-Rev0-gerbers.zip`, `BOM-JLCPCB.csv`, `CPL-JLCPCB.csv`. 82 placed parts, every one with an LCSC code. Lands, test pads, mounting holes and fiducials are not assembled.
-- **Stock on 2026-12-03:** every line in JLC stock except U5 AP63203WU-7 (C780769): JLC and LCSC have none. The pilot run's U5s came through a JLC parts pre-order (7 pcs, in My Parts Lib). There is no drop-in fixed 3.3 V buck at JLC. The board has no order-number text, so choose "Remove" for the order number.
+- **Upload files:** `exports/jlcpcb/`: `FujiNet-Astrocade-Rev1-gerbers.zip`, `BOM-JLCPCB.csv`, `CPL-JLCPCB.csv`. 83 placed parts, every one with an LCSC code. Lands, test pads, mounting holes and fiducials are not assembled.
+- **Stock on 2026-12-17** (`tools/audit/stock_check.py`): every line in JLC stock except U5 AP63203WU-7 (C780769): JLC and LCSC have none. The pilot run's U5s came through a JLC parts pre-order (7 pcs, in My Parts Lib). There is no drop-in fixed 3.3 V buck at JLC. The board has no order-number text, so choose "Remove" for the order number.
 
 ## Bring-up checklist (not verifiable in CAD)
 
 1. **Console fit:** every VERIFY item in `case/case-spec.md`: mouth depth,
-   well length (the antenna hood) and rim, and the blade's contact force on
-   the lands. The shell's stop rib keeps the blade 6 mm short of the lands'
-   plated escapes.
+   well length and rim, the EJECT latch, and the blade's contact force on the
+   lands. Print the empty shell and seat it in a console before ordering
+   boards: push its leading end under the flap, press its rear down until the
+   EJECT fingers snap into the two pockets, then press EJECT and see it pop
+   out. The shell's stop rib keeps the blade 6 mm short of the lands' plated
+   escapes.
 2. **Power-up:** scope +3V3_RP, CONS_5V and CA0 at a console cold start.
    +3V3_RP must follow the console rail as it rises (AP2112K in dropout).
 3. **VSENSE gate:** the cart must stay silent on USB power with the console
@@ -292,18 +312,23 @@ The 6-layer stack closes completely.
    EasyEDA footprint (`tools/audit/jlc/`). Still check the placement preview,
    especially U2 (ESP32-S3) on its pads, pin 1 of U1 and U3, and the cathode
    band of D7 and D8.
-8. **WiFi RSSI** in the shell. The antenna overhangs the trailing edge, and
-   the microSD shell is about 2 mm from it.
+8. **WiFi RSSI** in the shell, in a console. The antenna ends on the
+   trailing edge, over the left notch, 0.35 mm from the left latch pocket's
+   plastic wall. The microSD's metal shell is about 2 mm from it, and the steel
+   M3 screw at H1 about 7.5 mm.
 9. **RESET plunger** travel: at rest its stem is 0.15 mm above the
    SKQGABE010's stem, and the switch travels 0.25 mm. See `case/case-spec.md`.
-10. **DVDD under load:** scope DVDD (at C15) with WiFi and the bus busy. None
-    of the DVDD pins has a capacitor close to it; the datasheet wants 4.7 uF at
-    pin 23 (design review Part 3, finding 2, a Rev1 change).
+10. **DVDD under load:** scope DVDD (at C13, the far pin's 4.7 uF, and at C15)
+    with WiFi and the bus busy.
 
-**Rev1 / ordering notes** (design review Parts 3 and 4):
-- 4.7 uF beside RP2354A DVDD pin 23 and 100 nF beside pins 6 and 39 (finding 2);
-- a 4.7k VBUS pull-down against SS34 reverse leakage faking a CP2102N USB
-  attach (finding 3);
+**Ordering notes** (design review Parts 3-5):
+- Rev1 added C13, a 4.7 uF for RP2354A DVDD pin 23 (Part 3 finding 2), fed
+  from the pin's via by a short B.Cu link. It sits 3.8 mm from the pin, where
+  Rev0's nearest DVDD cap was 9.1 mm away (`tools/audit/dvdd_far_pin.py`).
+  C12 and C14 (100 nF, pins 6 and 39) stay in the regulator corner: a cap
+  beside either pin walls in its 0.4 mm-pitch neighbours (Part 5);
+- Rev1 added R22, a 4.7k VBUS pull-down against SS34 reverse leakage faking a
+  CP2102N USB attach (finding 3);
 - the AOTA-B201610S3R3 core inductor: 291 left at JLC on 2026-10-09, 2,694 on
   2026-12-03 (finding 5);
 - the SWPA4030S6R8MT buck inductor: LCSC no longer lists it (JLC had 17,571 on
@@ -336,9 +361,9 @@ The red activity LED of finding 4 went in on 2026-12-03.
 
 | Path | Contents |
 |---|---|
-| `FujiNet-Astrocade-Rev0.kicad_pro/.kicad_sch/.kicad_pcb` | KiCad 10 project: root plus `cart-bus`, `rp-core`, `fujinet`, `usb`, `power` sheets. It uses only the project libraries `FujiNet-Astrocade.kicad_sym`, `FujiNet-Astrocade.pretty/` and `3d/` |
-| `FujiNet-Astrocade-Rev0-BOM.csv` | Grouped BOM, with an MPN and LCSC code on every line |
-| `exports/jlcpcb/` | `BOM-JLCPCB.csv`, `CPL-JLCPCB.csv`, `FujiNet-Astrocade-Rev0-gerbers.zip` |
+| `FujiNet-Astrocade-Rev1.kicad_pro/.kicad_sch/.kicad_pcb` | KiCad 10 project: root plus `cart-bus`, `rp-core`, `fujinet`, `usb`, `power` sheets. It uses only the project libraries `FujiNet-Astrocade.kicad_sym`, `FujiNet-Astrocade.pretty/` and `3d/` |
+| `FujiNet-Astrocade-Rev1-BOM.csv` | Grouped BOM, with an MPN and LCSC code on every line |
+| `exports/jlcpcb/` | `BOM-JLCPCB.csv`, `CPL-JLCPCB.csv`, `FujiNet-Astrocade-Rev1-gerbers.zip` |
 | `docs/` | Schematic PDF, design review, layout SVGs, 3D renders |
 | `tools/` | Generators and checks (see *Regenerating*) |
 | `case/` | Dimension dossier, parametric shell (bottom, top, RESET plunger) and its STLs, generated anchors and part boxes |

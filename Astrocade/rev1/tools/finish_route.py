@@ -44,19 +44,41 @@ def drc_unconnected():
     fn = os.path.join(tempfile.gettempdir(), 'fujinet-astrocade-finish.json')
     subprocess.run(['kicad-cli', 'pcb', 'drc', '--refill-zones', '--format', 'json', '-o', fn, PCB], capture_output=True)
     out = []
+    board = parse(open(PCB).read())
     for v in json.load(open(fn)).get('unconnected_items', []):
         ends = []
         for it in v['items']:
             d = it['description']
             net = re.search(r'\[(.*?)\]', d).group(1)
+            pos_x, pos_y = it['pos']['x'], it['pos']['y']
             if 'PTH' in d or d.startswith('Via'):
                 lays = RLAYERS
             else:
                 m = re.search(r' on (\w+\.Cu)', d)
                 lays = (m.group(1),) if m and m.group(1) in RLAYERS else LAYERS
-            ends.append((net, it['pos']['x'], it['pos']['y'], lays, d))
+                via = track_via(board, net, lays[0], pos_x, pos_y) if d.startswith('Track') else None
+                if via:     # a stub that ends on its own via (a locked escape under the QFN): start there,
+                    pos_x, pos_y, lays = via[0], via[1], RLAYERS    # on every layer; a new via would not fit
+            ends.append((net, pos_x, pos_y, lays, d))
         out.append(ends)
     return out
+
+
+def track_via(board, net, layer, pos_x, pos_y):
+    """The same-net via at the far end of the track DRC names by its start (pos), if there is one."""
+    vias = [(float(find(item, 'at')[1]), float(find(item, 'at')[2])) for item in board
+            if isinstance(item, list) and item and item[0] == 'via' and str(find(item, 'net')[1]) == net]
+    for item in board:
+        if not (isinstance(item, list) and item and item[0] == 'segment' and str(find(item, 'net')[1]) == net
+                and str(find(item, 'layer')[1]) == layer):
+            continue
+        ends = [(float(find(item, side)[1]), float(find(item, side)[2])) for side in ('start', 'end')]
+        if any(math.dist(end, (pos_x, pos_y)) < 0.01 for end in ends):
+            for end in ends:
+                for via in vias:
+                    if math.dist(end, via) < 0.01:
+                        return via
+    return None
 
 
 def copper(board):
@@ -137,6 +159,11 @@ def route_one(board, net, a, b, ignore_tracks=False, margin=8, protect=()):
     free = {L: np.ones(X.shape, bool) for L in RLAYERS}
     vfree = np.ones(X.shape, bool)
     edge = np.minimum.reduce([X - G.X0, G.X1 - X, Y - G.Y0, G.TAB_Y - Y])   # the body; the tab is fingers only
+    # the notches in the trailing edge (latch pockets, antenna): distance to each, 0 inside
+    for nx0, _ny0, nx1, ny1 in G.NOTCHES:
+        gap_x = np.maximum.reduce([nx0 - X, np.zeros(X.shape), X - nx1])
+        gap_y = np.maximum(Y - ny1, 0)
+        edge = np.minimum(edge, np.where((gap_x == 0) & (gap_y == 0), 0, np.hypot(gap_x, gap_y)))
     for L in RLAYERS:
         free[L] &= edge > 0.25 + w / 2
     vfree &= edge > 0.5 + VIA_D / 2

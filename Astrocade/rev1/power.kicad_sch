@@ -5,13 +5,13 @@
 	(uuid "113cb323-1aa8-5524-9e7e-76bfe6ec88df")
 	(paper "A3")
 	(title_block
-		(title "FujiNet Astrocade Rev0 - Power: 5V OR, 3.3V buck, RP LDO")
-		(date "2026-10-09")
-		(rev "0")
+		(title "FujiNet Astrocade Rev1 - Power: 5V OR, 3.3V buck, RP LDO")
+		(date "2026-12-16")
+		(rev "1")
 		(company "FujiNet")
 		(comment 1 "Generated from tools/design.py + tools/sch_layout.py - edit those, not this file")
 		(comment 2 "CERN-OHL-W-2.0 (from INTV Rev0 / PiNTY CARD); RP2350 corner: Raspberry Pi, MIT")
-		(comment 3 "Rev0 audit 2026-10-02, redrawn wired 2026-10-09: see docs/design-review-rev0.md")
+		(comment 3 "Rev1 2026-12-16 (antenna inside the cart, DVDD 4.7 uF, VBUS pull-down): see docs/design-review-rev0.md")
 	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
@@ -455,6 +455,146 @@
 					(at 0 -3.81 90)
 					(length 1.27)
 					(name "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2075,7 +2215,7 @@
 			(uuid "786db701-1e15-5516-8d03-2be90f8a49f5")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "D7")
 					(unit 1)
@@ -2162,7 +2302,7 @@
 			(uuid "663313aa-7f64-5bae-be68-831ecb0b45a6")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "C28")
 					(unit 1)
@@ -2228,7 +2368,7 @@
 			(uuid "848b90f5-6239-597c-8bb9-436f6c78c3fe")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "TP8")
 					(unit 1)
@@ -2315,7 +2455,7 @@
 			(uuid "21ff4517-63df-574b-ad1c-223d3e8e4a8d")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "C29")
 					(unit 1)
@@ -2402,7 +2542,7 @@
 			(uuid "94fb4f6b-efb0-5ff2-854b-c31350d6031e")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "C30")
 					(unit 1)
@@ -2489,7 +2629,7 @@
 			(uuid "d9808f9f-9582-5277-a44e-cf7dd9dcf937")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "C31")
 					(unit 1)
@@ -2576,7 +2716,7 @@
 			(uuid "a1ebe4e4-a498-5bf6-b54f-8ed32ec40966")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "C32")
 					(unit 1)
@@ -2672,7 +2812,7 @@
 			(uuid "c04ba964-87dd-5916-8677-b20e6da59939")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "U6")
 					(unit 1)
@@ -2759,7 +2899,7 @@
 			(uuid "caad84e9-4fd8-5326-9f9d-cec7e4e15b0c")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "C36")
 					(unit 1)
@@ -2846,7 +2986,7 @@
 			(uuid "53e2f2f4-c118-56f1-9275-4369d3049546")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "C37")
 					(unit 1)
@@ -2912,7 +3052,7 @@
 			(uuid "e4df561b-4412-5658-b26b-b3e753812d1f")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "TP10")
 					(unit 1)
@@ -3011,7 +3151,7 @@
 			(uuid "c5905673-ccb3-57a6-8cee-e04dea81b418")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "U5")
 					(unit 1)
@@ -3098,7 +3238,7 @@
 			(uuid "0edc582b-4ff4-5363-9180-1062b59c6809")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "C33")
 					(unit 1)
@@ -3183,7 +3323,7 @@
 			(uuid "b09bf29d-e4bc-5548-9020-fc1f6a1ef7c4")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "L2")
 					(unit 1)
@@ -3270,7 +3410,7 @@
 			(uuid "423c16d1-18b1-5e8a-b529-f61dcbfcb220")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "C34")
 					(unit 1)
@@ -3357,7 +3497,7 @@
 			(uuid "15525084-91a4-58a3-9156-ad8a5f84ecdd")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "C35")
 					(unit 1)
@@ -3423,7 +3563,7 @@
 			(uuid "0b181ddb-eea3-5dc5-8856-a3b340cbb1cc")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "TP9")
 					(unit 1)
@@ -3510,9 +3650,96 @@
 			(uuid "5c3ec0ed-1851-5b9f-b227-bc89432b080c")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "D8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 314.96 156.21 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fb059d53-2fcf-59f4-87ac-519f349b0aa5")
+		(property "Reference" "R22"
+			(at 317.246 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "4.7k"
+			(at 317.246 157.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "FujiNet-Astrocade:R_0603_1608Metric"
+			(at 314.96 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "VBUS pull-down (SS34 reverse leakage)"
+			(at 314.96 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "0603WAF4701T5E"
+			(at 314.96 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C23162"
+			(at 314.96 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fa4e3730-9279-5408-bf60-66ec1f1dcc34")
+		)
+		(pin "2"
+			(uuid "576617b5-cb17-506e-bcbf-fd19e2b47379")
+		)
+		(instances
+			(project "FujiNet-Astrocade-Rev1"
+				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
+					(reference "R22")
 					(unit 1)
 				)
 			)
@@ -3575,7 +3802,7 @@
 			(uuid "e9389a07-8370-5bae-87bf-b432312faa50")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR087")
 					(unit 1)
@@ -3640,7 +3867,7 @@
 			(uuid "218ef06d-c13e-599c-b1fb-c97daadd9bbf")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR088")
 					(unit 1)
@@ -3705,7 +3932,7 @@
 			(uuid "cc2d52e6-e174-5df4-96c8-0240e4a3c2ca")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR089")
 					(unit 1)
@@ -3770,7 +3997,7 @@
 			(uuid "2769dae0-ceba-5cc1-ac20-ba0e1b2911e3")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR090")
 					(unit 1)
@@ -3835,7 +4062,7 @@
 			(uuid "3e93d090-7c72-5dd3-8b25-77324f350f6a")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR091")
 					(unit 1)
@@ -3900,7 +4127,7 @@
 			(uuid "738e008e-3914-51f4-96a5-f6ae97479142")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR092")
 					(unit 1)
@@ -3965,7 +4192,7 @@
 			(uuid "f50cf806-f534-5c66-a9fd-5e1164901b86")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR093")
 					(unit 1)
@@ -4030,7 +4257,7 @@
 			(uuid "55352ffd-ad79-522b-9045-9d0dec2d2dc9")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR094")
 					(unit 1)
@@ -4095,7 +4322,7 @@
 			(uuid "5a381529-20d0-5791-a5a9-dfc56497b6fa")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR095")
 					(unit 1)
@@ -4160,7 +4387,7 @@
 			(uuid "d3c019f8-a864-5308-a043-ce95abec631e")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR096")
 					(unit 1)
@@ -4225,7 +4452,7 @@
 			(uuid "328fb722-0a72-5dbb-8794-1c4d8f9fada3")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR097")
 					(unit 1)
@@ -4290,7 +4517,7 @@
 			(uuid "e3b5aa97-3b9c-5eaa-b27f-c1a5870edf3d")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR098")
 					(unit 1)
@@ -4355,7 +4582,7 @@
 			(uuid "a1b085ed-ce9c-5751-939b-fbd884e703eb")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR099")
 					(unit 1)
@@ -4420,7 +4647,7 @@
 			(uuid "61a00245-057c-5f6d-9fa2-bf5fae09445f")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR100")
 					(unit 1)
@@ -4485,7 +4712,7 @@
 			(uuid "f67eea5d-a9fb-5eb6-9882-d3cef5e9a2ca")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR101")
 					(unit 1)
@@ -4550,9 +4777,74 @@
 			(uuid "d1a993f6-f814-56aa-96f0-6162c45a7bd7")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#PWR102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 314.96 160.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(dnp no)
+		(uuid "dec189dc-fc6d-5fdd-9cde-7120bbab9681")
+		(property "Reference" "#PWR103"
+			(at 314.96 166.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 314.96 163.83 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 314.96 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 314.96 160.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "44fafb61-d6e8-5e21-9919-60b439a69324")
+		)
+		(instances
+			(project "FujiNet-Astrocade-Rev1"
+				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
+					(reference "#PWR103")
 					(unit 1)
 				)
 			)
@@ -4567,7 +4859,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "d3637322-48d9-54f1-9c81-2011a5968175")
-		(property "Reference" "#PWR103"
+		(property "Reference" "#PWR104"
 			(at 322.58 143.51 0)
 			(effects
 				(font
@@ -4612,12 +4904,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "44fafb61-d6e8-5e21-9919-60b439a69324")
+			(uuid "f9e0b5bc-8cd6-579f-820e-527d49d91627")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
-					(reference "#PWR103")
+					(reference "#PWR104")
 					(unit 1)
 				)
 			)
@@ -4632,7 +4924,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "c5580919-6d07-5343-a327-30d9c564a6aa")
-		(property "Reference" "#PWR104"
+		(property "Reference" "#PWR105"
 			(at 101.6 209.55 0)
 			(effects
 				(font
@@ -4677,12 +4969,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "f9e0b5bc-8cd6-579f-820e-527d49d91627")
+			(uuid "bfc82ee4-0785-52a4-9fe3-802b4f69722f")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
-					(reference "#PWR104")
+					(reference "#PWR105")
 					(unit 1)
 				)
 			)
@@ -4697,7 +4989,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "ede34700-12d8-57e6-ae03-6cc9920a84a5")
-		(property "Reference" "#PWR105"
+		(property "Reference" "#PWR106"
 			(at 127 196.85 0)
 			(effects
 				(font
@@ -4742,12 +5034,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "bfc82ee4-0785-52a4-9fe3-802b4f69722f")
+			(uuid "70e97110-5e70-5027-9a31-7a1838cf81fc")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
-					(reference "#PWR105")
+					(reference "#PWR106")
 					(unit 1)
 				)
 			)
@@ -4762,7 +5054,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "a9301c10-d58e-596e-ad86-180355d03d28")
-		(property "Reference" "#PWR106"
+		(property "Reference" "#PWR107"
 			(at 152.4 196.85 0)
 			(effects
 				(font
@@ -4807,12 +5099,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "70e97110-5e70-5027-9a31-7a1838cf81fc")
+			(uuid "97dfd9c3-4c7a-5134-8eb2-a542f9473814")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
-					(reference "#PWR106")
+					(reference "#PWR107")
 					(unit 1)
 				)
 			)
@@ -4827,7 +5119,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "937d2ff7-7f1f-5e51-82ca-466b49068650")
-		(property "Reference" "#PWR107"
+		(property "Reference" "#PWR108"
 			(at 177.8 196.85 0)
 			(effects
 				(font
@@ -4872,12 +5164,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "97dfd9c3-4c7a-5134-8eb2-a542f9473814")
+			(uuid "b613b2f5-4784-54e1-a52e-2c0cd5981206")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
-					(reference "#PWR107")
+					(reference "#PWR108")
 					(unit 1)
 				)
 			)
@@ -4892,7 +5184,7 @@
 		(on_board no)
 		(dnp no)
 		(uuid "a0706421-5403-5184-b6f2-459072d23da0")
-		(property "Reference" "#PWR108"
+		(property "Reference" "#PWR109"
 			(at 203.2 196.85 0)
 			(effects
 				(font
@@ -4937,12 +5229,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "b613b2f5-4784-54e1-a52e-2c0cd5981206")
+			(uuid "bd2bbae3-4539-5e9f-8ee0-e2e3a6feeae4")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
-					(reference "#PWR108")
+					(reference "#PWR109")
 					(unit 1)
 				)
 			)
@@ -5005,7 +5297,7 @@
 			(uuid "23c81f57-3731-5773-8a1a-30ad19b7b74e")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#FLG03")
 					(unit 1)
@@ -5070,7 +5362,7 @@
 			(uuid "79e79c12-a549-5f1b-9f25-b3a925be998e")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#FLG04")
 					(unit 1)
@@ -5135,7 +5427,7 @@
 			(uuid "dafca206-0a40-5e83-8f20-b5c8ec4ea2b1")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#FLG05")
 					(unit 1)
@@ -5200,7 +5492,7 @@
 			(uuid "0416c0c7-e0c1-5ef1-b9f8-dc662acbf26e")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#FLG06")
 					(unit 1)
@@ -5265,7 +5557,7 @@
 			(uuid "39908b8a-f8a4-5d06-87a9-d86088d4aa95")
 		)
 		(instances
-			(project "FujiNet-Astrocade-Rev0"
+			(project "FujiNet-Astrocade-Rev1"
 				(path "/16a46450-576a-5590-8e32-77c1aaabfa76/113cb323-1aa8-5524-9e7e-76bfe6ec88df"
 					(reference "#FLG07")
 					(unit 1)
@@ -5837,13 +6129,35 @@
 	(wire
 		(pts
 			(xy 307.34 149.86)
+			(xy 314.96 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31172cd4-25bc-5644-afbb-d88cbc3cf3ef")
+	)
+	(wire
+		(pts
+			(xy 314.96 149.86)
+			(xy 314.96 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db1ee221-d031-50d2-af2c-cc971317233e")
+	)
+	(wire
+		(pts
+			(xy 314.96 149.86)
 			(xy 322.58 149.86)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3e4c90a0-98d4-5a4e-9f8c-c99969cb6aad")
+		(uuid "95fdbf6f-3daf-529b-acd1-5427de8e4b8b")
 	)
 	(wire
 		(pts
@@ -6007,6 +6321,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9c701b43-3486-5493-9c02-4f10423f5574")
+	)
+	(junction
+		(at 314.96 149.86)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "125afa3d-1cae-5c9d-b7b6-6f189f807d8f")
 	)
 	(no_connect
 		(at 160.02 142.24)

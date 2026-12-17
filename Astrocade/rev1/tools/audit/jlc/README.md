@@ -1,4 +1,4 @@
-# JLCPCB CPL rotations and origin offsets (FujiNet-Astrocade Rev0)
+# JLCPCB CPL rotations and origin offsets (FujiNet-Astrocade Rev1)
 
 JLCPCB places each part by the **EasyEDA footprint of its LCSC code**, not by our
 KiCad footprint. When the two libraries draw the same package in different
@@ -11,7 +11,7 @@ FujiNet-ChannelF Rev0 and Fujiversal-Atari2600 Rev1 use.
 | File | What |
 |---|---|
 | `measure_rotations.py` | the measurement (Python 3 stdlib only) |
-| `jlc_rotations.json` | the generated table (36 entries), read by `tools/export.py` |
+| `jlc_rotations.json` | the generated table (38 entries), read by `tools/export.py` |
 | `easyeda_cache/<LCSC>.json` | raw EasyEDA API responses, so reruns are offline and reproducible |
 
 ## Rerun
@@ -29,7 +29,7 @@ It sits behind CloudFront, which refuses non-browser User-Agents and rate-limits
 after about 30 fast requests, so the script sends a browser UA, backs off, and
 sleeps 2 s between fetches. Of the 35 cached codes, 33 were copied from the
 sibling carts' caches; C41378174 (RP2354A) and C22809 (15k) were fetched on
-2026-10-13.
+2026-10-13, and C23162 (4.7k, Rev1's R22) on 2026-12-16.
 
 ## What the table means
 

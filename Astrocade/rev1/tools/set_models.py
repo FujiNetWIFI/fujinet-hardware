@@ -18,7 +18,7 @@ from sexpr import parse, dump, find, Q
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRJ = os.path.dirname(HERE)
 LIB = os.path.join(PRJ, 'FujiNet-Astrocade.pretty')
-PCB = os.path.join(PRJ, 'FujiNet-Astrocade-Rev0.kicad_pcb')
+PCB = os.path.join(PRJ, 'FujiNet-Astrocade-Rev1.kicad_pcb')
 
 # footprint -> (model file in 3d/, offset xyz mm (KiCad 3D: +y is up), rotate xyz deg)
 # KiCad places a model as  footprint * T(offset) * R(rotate) * v : the offset is applied

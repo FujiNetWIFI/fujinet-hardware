@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Measure JLCPCB CPL rotation corrections and origin offsets for FujiNet-Astrocade Rev0.
+"""Measure JLCPCB CPL rotation corrections and origin offsets for FujiNet-Astrocade Rev1.
 
 JLCPCB places every part by the EasyEDA footprint behind its LCSC code, not by
 our KiCad footprint.  For each (footprint, LCSC) pair in tools/design.py this

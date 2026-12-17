@@ -5,7 +5,7 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRJ = os.path.dirname(HERE)
-SCH = os.path.join(PRJ, 'FujiNet-Astrocade-Rev0.kicad_sch')
+SCH = os.path.join(PRJ, 'FujiNet-Astrocade-Rev1.kicad_sch')
 
 
 def canon(n):

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Autoroute FujiNet-Astrocade-Rev0.kicad_pcb with Freerouting.
+"""Autoroute FujiNet-Astrocade-Rev1.kicad_pcb with Freerouting.
 
-  1. pcbnew: export exports/FujiNet-Astrocade-Rev0.dsn (inner layers are
+  1. pcbnew: export exports/FujiNet-Astrocade-Rev1.dsn (inner layers are
      'power' layers -> planes; the locked plane fan-out from gen_pcb.py is
      exported as fixed wiring)
-  2. freerouting (headless) -> exports/FujiNet-Astrocade-Rev0.ses
+  2. freerouting (headless) -> exports/FujiNet-Astrocade-Rev1.ses
   3. pcbnew: import the session, add GND pours on F.Cu and B.Cu (the blade
      rule area keeps B.Cu clear along the contact strip), fill all zones, save
   4. ask KiCad's DRC how many connections are still open; if any, strip the
@@ -20,7 +20,7 @@ sys.path.insert(0, HERE := os.path.dirname(os.path.abspath(__file__)))
 from sexpr import parse, dump, find
 
 PRJ = os.path.dirname(HERE)
-NAME = 'FujiNet-Astrocade-Rev0'
+NAME = 'FujiNet-Astrocade-Rev1'
 PCB = os.path.join(PRJ, NAME + '.kicad_pcb')
 EXP = os.path.join(PRJ, 'exports')
 

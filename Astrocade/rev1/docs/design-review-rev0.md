@@ -1,7 +1,7 @@
 # FujiNet-Astrocade Rev0 Design Review
 
 **Project:** FujiNet-Astrocade-Rev0 (KiCad 10, generated from `tools/design.py` + `tools/sch_layout.py`; since Part 3 a root board map + 5 wired sheets)
-**Date:** 2026-10-02 (Parts 1, 2); 2026-10-09 (Part 3: the wired redraw and a re-audit); 2026-12-03 (Part 4: the pre-pilot audit, at the end)
+**Date:** 2026-10-02 (Parts 1, 2); 2026-10-09 (Part 3: the wired redraw and a re-audit); 2026-12-03 (Part 4: the pre-pilot audit); 2026-12-16 (Part 5: Rev1, at the end)
 **Baseline:** commit `12ffcc1` (the first Rev0: RP2354A + ESP32-S3, 6-layer, autorouted, never audited against datasheets)
 **Analyzers:** kicad-happy 2.2.1:
 - `analyze_schematic.py`
@@ -503,3 +503,76 @@ The ESP32-S3 (U2) showed up off its pads in JLC's placement preview. JLC places 
 ### Verdict (Part 4)
 
 **Ready for the pilot run**: 5 assembled boards (6-layer, ENIG, Standard PCBA, U5 from the parts pre-order) and 5 JLC3DP shells. The README bring-up checklist stands as written. Item 1 (console fit) is now the first real test of the shell's envelope, and items 2-10 of the electronics.
+
+## Part 5 (2026-12-16): Rev1, a cart that fits the console
+
+**Why.** The user seated a pilot-run cart (Part 4) in a real console on 2026-12-16. Two faults showed:
+
+1. **It would not go into the cassette slot.** U2's antenna overhung the trailing edge by 6.45 mm, and the shell's hood over it made the cart 67.85 mm deep. A stock Videocade is 63, like an audio cassette. That is `case/case-spec.md` VERIFY 2 (well length), failed.
+2. **The shell had no EJECT latch pockets.** On a real cart the console's two EJECT fingers drop into two openings in the trailing face, where a cassette's write-protect tabs would be. They hold the cart down against the blade and EJECT springs, and EJECT lifts them out (Bally/Astrocade FAQ). Komb's shell, the reference for every other dimension here, has them. The Rev0 shell left them out.
+
+No shell saves the 5 Rev0 boards: the soldered module reaches 66.05 mm from the leading face, and the left pocket lands on its antenna.
+
+**Revision.** `Astrocade/rev0` was renamed to `rev1` in place, in a rename-only commit. Rev0 as built is master `72d71da` (hw #78).
+
+### The latch pockets, from Komb's STLs
+
+Both halves of Komb's STLs (Thingiverse 173532, the Wayback copy of its zip) were ray-cast, and his `BallyBankCart.scad` read:
+
+| | Komb | Rev1 shell |
+|---|---|---|
+| Position | centres at X ±40, the outer ends of the trailing face | the same |
+| Width | 6.0 (his SCAD declares `latch_opening = 6.3`) | 6.3 |
+| Depth from the trailing face | 6.5, to a 1.0 mm back wall | 6.5, 1.2 mm back wall |
+| Height, assembled | Z 1.29-10.71 (inner floor to inner roof; the halves are identical) | Z 1.3-10.7 |
+| Side walls | 1.0 | 1.2 (JLC3DP's minimum) |
+| Cart depth | 63.0 | 63.0 |
+
+Each pocket and its walls reach 7.7 mm into the cart at a rear corner. The board gets two corner notches, 6.4 mm deep, 0.3 mm clear of the walls. The left notch is where the antenna went.
+
+### What changed
+
+| Item | Rev0 | Rev1 |
+|---|---|---|
+| Outline | 96 x 58.0 (y 30-88); U2 overhangs the trailing edge by 6.45 mm | 96 x 59.8 (y 28.2-88), two 6.4 mm corner notches, nothing past the trailing edge |
+| Shell | 67.85 deep with an antenna hood; no latch pockets | 63.0 deep, no hood, two latch pockets |
+| U2 (ESP32-S3) | (68, 36.35) | (73.7, 41.0). The antenna ends on the trailing edge over the left notch, and the module's edge is 0.35 mm from the pocket wall. |
+| U2 footprint | a 48 x 21 mm keep-out, off the board | narrowed to the module's width (±9.75 mm); on the board the old one covered J2 and H1 |
+| Rear holes (H1, H2) | y 33 | y 39, clear of the pockets: the rear screws are 12.4 mm in front of the trailing face |
+| Moved for U2 and the notches | | the C19-C21 / R14 column (x 62); J2 (microSD) 4.3 mm right; RN1; C11 below U2; the LED group (D3, C23, R16); J3 onto the new edge; SW4 3.5 mm and SW1 2 mm down (SW4's plunger guide clears H2's boss); the U5 buck block 2.5 mm down; SW2 / SW3; R9 / R10; TP8; FID1 |
+| DVDD (Part 3 finding 2) | the nearest cap to pin 23 is 9.1 mm away | C13, 4.7 uF, 3.8 mm from pin 23, fed from the pin's via by a locked B.Cu link (`gen_pcb.dvdd_far_link`) |
+| VBUS (Part 3 finding 3) | | R22, 4.7k VBUS-GND (0603WAF4701T5E, C23162, JLC basic) |
+| Escapes from the RP2354A | routed by Freerouting | Rev0's, locked: each signal pin's copper to its first via when that is within 5 mm, else its first 3 mm (`tools/rp_escapes.sexpr`, 28 pins, 25 vias), with RUN on F.Cu to R3 (`gen_pcb.run_link`) and CD3 down In2 to its land (`gen_pcb.cd3_link`) on Rev0's whole paths. Left to Freerouting, the fan-out under the 0.4 mm QFN walled in one pin per run: RUN (C13's via sits south of pins 23-26), then CD3 with RUN locked, then CA9 / CA8 with both locked. U1 did not move, so Rev0's escapes still fit. |
+| Shell bosses and pinholes | 8 mm bottom bosses; pinholes over their stems | 8.8 mm bottom bosses: at the rear holes' new x (55.5 / 144.5) an 8 mm boss was tangent to the side wall, a non-manifold STL. S3 BOOT's pinhole is 0.3 mm behind its stem: over it, the lip at the chamfer's top edge was 0.7 mm. Both are asserted in the SCAD. |
+
+**Departures from Part 3's fixes:**
+- **C13 is an 0402**, the regulator corner's CL05A475MP5NRNC (C15's part, one BOM line), not the suggested 0603 CL10A475KO8NNNC. It sits south of the crystal escape: XIN and XOUT leave pins 21-22 south, and a cap straight under pin 23 left them no path.
+- **C12 and C14** (100 nF, the DVDD pins 6 and 39) stay in the regulator corner. The QFN's 0.4 mm pitch has no room for a cap beside a pin: one beside pin 23 already walled in RUN. Pin 39 is 3.4 mm from VREG_LX, and pin 6 is 6.1 mm.
+
+### Gates
+
+All run on 2026-12-17 under KiCad 10.0.9 (`tools/build_all.sh` with `LAYOUT=1`, then with `LAYOUT=0` on the routed board):
+
+| Gate | Result |
+|---|---|
+| ERC | 0 violations |
+| `gen_sch.py` | 5 sheets wired, each mirroring the board (tau 1.00); netlist parity 74 / 74 with `design.py`; `nets.lock` 178 names unchanged |
+| `check_nets.py` | 182 / 182 |
+| Routing | Freerouting, 2 rounds: KiCad 2 unconnected after each, CA0 and CA5. Their locked escapes ended 0.1 mm short of Rev0's vias, under the QFN, because the 3 mm reach cut them there. `rp_escapes.py` now keeps an escape to its via when the via is within 5 mm. The new escapes were swapped into the routed board: 82 locked items out and 90 in. RP_LED's cut stub was left as it was, because `tidy_tracks` had merged it into the router's run. CA2's router run passed 0.099 mm from CA0's restored via, so it was ripped up. The finisher then routed CA0 and CA2. CA5's stub ends on its own 0.45 mm via, where the finisher's 0.6 mm via would not fit, so `finish_route.py` now starts a stub from its via, on every layer, and then routed CA5. Then `tidy_tracks`. The GND stitching is the build's own: re-running it would reuse its deterministic UUIDs. A full `LAYOUT=1` run with the fixed tools was not repeated (about 1.5 h). The routed board in git is this one. |
+| DRC (`--refill-zones --schematic-parity`) | **0 errors, 0 unconnected, 0 parity**; 81 warnings, all silkscreen (51 silk clipped by mask, 26 silk overlaps, 4 silk past the edge at the notch and the trailing edge) |
+| `check_vias.py` | 368 vias, 0 inside another net's pad or track |
+| `edge_orientation.py` | land 1 east on B.Cu (x 131.75), Tilton pin 1 |
+| `check_plane_shorts.py` | 0 plated holes in another net's inner pour |
+| `check_fab.py` | all pass: 83 assembled parts in BOM = CPL = board, LCSC codes, measured rotations (R22's C23162: 0 degrees, high confidence), 427 drill hits = 368 vias + 51 plated pads + 8 unplated, 26 lands in B.Mask, empty B.Paste |
+| `audit/dvdd_far_pin.py` | pin 23 (7.2 mm from VREG_LX): C13 4.7 uF at 3.8 mm; pin 39: C15 at 5.5 mm; pin 6: C15 at 6.8 mm |
+| Shell | `check` view empty: the board, 93 part boxes, the plunger, the blade room, and the latch pockets (open, with no board or part in them), against both halves. STLs re-exported: simple, 2-manifold. `shell_walls.py`: 1.14 / 1.14 / 1.0 mm, Rev0's (outer corners, the plunger's flange) |
+| Stock (`stock_check.py`) | every line at JLC except U5 AP63203WU-7 (C780769): 0 at JLC and LCSC, as on 2026-12-03 |
+| kicad-happy | not re-run on Rev1 |
+
+### Verdict (Part 5)
+
+Rev1 passes every CAD gate. The cart is 63.0 mm deep, with nothing past the trailing face, and its shell has Komb's two latch pockets.
+
+Order nothing until the shell has been tried in a console. Print the empty Rev1 shell (bottom, top, plunger) and close it with 4x M3x12 countersunk screws. Seat it label-up and check VERIFY 1-4 in `case/case-spec.md`: the mouth depth, the well length, the rim, and the latch. Press the rear down: both EJECT fingers must snap into the pockets, and EJECT must pop the cart out. Then order. U5 needs a JLC parts pre-order again (stock 0), unless the pilot run's pre-order left spares in My Parts Lib.
+
+At bring-up, check WiFi RSSI with the cart in the console: the antenna now sits inside the shell, over the notch at the trailing edge.

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Fabrication + documentation outputs for FujiNet-Astrocade Rev0.
+"""Fabrication + documentation outputs for FujiNet-Astrocade Rev1.
 
-  FujiNet-Astrocade-Rev0-BOM.csv            full BOM (INTV Rev0 column set)
+  FujiNet-Astrocade-Rev1-BOM.csv            full BOM (INTV Rev0 column set)
   exports/jlcpcb/BOM-JLCPCB.csv             Comment,Designator,Footprint,LCSC Part #
   exports/jlcpcb/CPL-JLCPCB.csv             Designator,Mid X,Mid Y,Layer,Rotation
-  exports/jlcpcb/FujiNet-Astrocade-Rev0-gerbers.zip   gerbers + Excellon drill
-  docs/FujiNet-Astrocade-Rev0-schematic.pdf
+  exports/jlcpcb/FujiNet-Astrocade-Rev1-gerbers.zip   gerbers + Excellon drill
+  docs/FujiNet-Astrocade-Rev1-schematic.pdf
   docs/layout-front.svg, docs/layout-back.svg, docs/board-top.png, docs/board-bottom.png
 
 CPL rotations and origins: JLCPCB places each part by the EasyEDA footprint of

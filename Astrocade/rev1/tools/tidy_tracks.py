@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tidy router artifacts in FujiNet-Astrocade-Rev0.kicad_pcb without changing
+"""Tidy router artifacts in FujiNet-Astrocade-Rev1.kicad_pcb without changing
 the routing topology:
 
   1. tiny segments (< 0.05 mm) collapse onto their pad/via end, neighbours re-joined

@@ -57,7 +57,7 @@ PATCHES = {
         ('seg', 'F.Cu', '/usb/CC2', (126.367, 25.2618, 125.2992, 26.3296),
          [(126.367, 23.4618), (125.7004, 23.4618), (125.2992, 23.8626), (125.2992, 26.3296)]),
     ],
-    'FujiNet-Astrocade-Rev0.kicad_pcb': [
+    'FujiNet-Astrocade-Rev1.kicad_pcb': [
         # the CC1 run west to R17: stretched it meets R17 pad 2; it drops at x 118.15, between R17 and a
         # strip of pour that keeps the rear shield slot's west F.Cu spoke
         ('seg', 'F.Cu', '/usb/CC1', (118.992, 36.7334, 117.4, 38.325),

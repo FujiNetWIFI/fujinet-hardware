@@ -1,4 +1,4 @@
-"""FujiNet-Astrocade Rev0 (RP2354A) -- the single source of truth.
+"""FujiNet-Astrocade Rev1 (RP2354A) -- the single source of truth.
 
 Every part, value, footprint, MPN, LCSC code and pin->net assignment lives
 here.  gen_sch.py, gen_pcb.py, check_nets.py and export.py all import it;
@@ -25,7 +25,7 @@ IOVDD is up while the console bus is (RP2350 datasheet p.1332: the pads tolerate
 """
 
 LIB = 'FujiNet-Astrocade'
-PROJECT = 'FujiNet-Astrocade-Rev0'
+PROJECT = 'FujiNet-Astrocade-Rev1'
 NC = None  # explicit no-connect
 
 SHEETS = [  # (file stem, title, page): one sheet per board region, console side first
@@ -84,7 +84,8 @@ RES = {'27R': ('0603WAF270JT5E', 'C25190'), '33R': ('0603WAF330JT5E', 'C23140'),
        '5.1k': ('0603WAF5101T5E', 'C23186'), '10k': ('0603WAF1002T5E', 'C25804'),
        '22k': ('0603WAF2202T5E', 'C31850'), '47k': ('0603WAF4702T5E', 'C25819'),
        '100k': ('0603WAF1003T5E', 'C25803'), '150k': ('0603WAF1503T5E', 'C22807'),
-       '15k': ('0603WAF1502T5E', 'C22809'), '680R': ('0603WAF6800T5E', 'C23228')}
+       '15k': ('0603WAF1502T5E', 'C22809'), '680R': ('0603WAF6800T5E', 'C23228'),
+       '4.7k': ('0603WAF4701T5E', 'C23162')}
 CAP = {'15pF': (C0603, 'CL10C150JB8NNNC', 'C1644'),
        '100nF': (C0603, 'CC0603KRX7R9BB104', 'C14663'),
        '1uF': (C0603, 'CL10A105KB8NNNC', 'C15849'),
@@ -213,7 +214,10 @@ C('100nF', RP_RAIL, desc='ADC_AVDD decoupling', key='C_ADC')
 C('4.7uF', RP_RAIL, desc='VREG_VIN bulk', size='RPI_C0402_wide', key='C_VREGIN')
 C('10uF', RP_RAIL, desc='RP 3V3 bulk', key='C_IOBULK')
 for pin in RP_DVDD_PINS:
-    C('100nF', 'DVDD', desc='DVDD decoupling', key='C_DV%d' % pin)
+    if pin == 23:   # the DVDD pin furthest from the core regulator: 4.7 uF close to it (RP2350 DS 6.1.3)
+        C('4.7uF', 'DVDD', desc='DVDD far pin (23) decoupling', size='RPI_C0402_wide', key='C_DV%d' % pin)
+    else:
+        C('100nF', 'DVDD', desc='DVDD decoupling', key='C_DV%d' % pin)
 C('4.7uF', 'DVDD', desc='core regulator output', size='RPI_C0402_wide', key='C_DVBULK')
 R('33R', RP_RAIL, 'VREG_AVDD', desc='VREG_AVDD filter', size='0402', key='R_AVDD')
 C('4.7uF', 'VREG_AVDD', desc='VREG_AVDD filter', size='RPI_C0402', key='C_AVDD')
@@ -327,6 +331,10 @@ add('D', 'Diode:SS34', 'SS34', FP('D_SMA'), {1: '+5V', 2: 'CONS_5V'}, mpn='SS34'
     desc='console 5V OR-ing', key='D_CONS')
 add('D', 'Diode:SS34', 'SS34', FP('D_SMA'), {1: '+5V', 2: 'VBUS'}, mpn='SS34', lcsc='C8678',
     desc='USB VBUS OR-ing (no back-feed into the console)', key='D_VBUS')
+# On console power with no cable, D_VBUS's reverse leakage would lift VBUS, held only by the
+# CP2102N's 22k / 47k sense divider, toward its attach threshold: 4.7k holds it down
+# (Rev0 design review Part 3, finding 3; as on the 2600 Rev1, SMS, 7800 and 5200)
+R('4.7k', 'VBUS', 'GND', desc='VBUS pull-down (SS34 reverse leakage)', key='R_VBPD')
 C('100nF', 'CONS_5V', desc='edge 5V HF bypass', key='C_CONSHF')
 C('22uF', '+5V', desc='buck input', key='C_BIN1')
 C('22uF', '+5V', desc='buck input', key='C_BIN2')

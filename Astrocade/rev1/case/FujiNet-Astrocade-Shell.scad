@@ -1,4 +1,4 @@
-// FujiNet-Astrocade Rev0 cartridge shell (parametric, two-piece)
+// FujiNet-Astrocade Rev1 cartridge shell (parametric, two-piece)
 // ---------------------------------------------------------------------------
 // The Bally Astrocade "Videocade" is a closed cassette-style cart. The console's blade (a single-row
 // 26-contact wafer) enters a slot in the cart's leading face, under the board, and its springs press
@@ -9,9 +9,13 @@
 // blade-stop rib and the board plane. All of these are measured from Lance F. Squire's (Komb)
 // printed Astrocade cart shell, Thingiverse thing:173532, CC BY 3.0 ("Working cart shell"; an
 // original measures 12.27 mm thick). No code is taken from it. Behind that section the shell rises
-// to 15.5 mm for the parts. The USB-C and microSD sit flush with the trailing face, and a hood
-// covers the ESP32-S3 antenna that overhangs the board's trailing edge. case/case-spec.md has every
-// number and its source; the ones marked VERIFY there were not measured on a console.
+// to 15.5 mm for the parts. The USB-C and microSD sit flush with the trailing face, and the ESP32-S3
+// antenna ends on the board's trailing edge, inside the cart. (Rev0's antenna overhung that edge
+// under a hood that reached 67.85 mm, and a real console's cassette well would not take it.)
+// The cart is 63.0 mm deep, as Komb's is, and its trailing face has Komb's two latch pockets, where a
+// cassette's write-protect tabs would be: the console's EJECT fingers snap into them and hold the cart
+// down against the blade's springs (Rev0's shell had none). case/case-spec.md has every number and
+// its source; the ones marked VERIFY there were not measured on a console.
 //
 // Frame:  X = across the cart, 0 = the board's centre line (board x 100);
 //         Y = depth, 0 = the LEADING face (the blade enters here), growing toward the trailing face;
@@ -56,16 +60,13 @@ guide_x1  = 38.65;
 pcb_t     = 1.6;
 z_b       = 7.65;   // board underside: Komb's clamp shelf is 9.25 above the bottom, less a 1.6 board
 // screws
-boss_b_d  = 8.0;    // bottom bosses (no parts on B.Cu); they merge into the walls
-boss_t_d  = 6.0;    // top bosses (U2 is 0.95 mm from the rear-left one)
+boss_b_d  = 8.8;    // bottom bosses (no parts on B.Cu); they merge into the side and leading walls
+boss_t_d  = 6.0;    // top bosses (C19-C21 / R14 are 2.8 mm from the rear-left one)
 screw_d   = 3.4;
 pilot_d   = 2.6;    // self-tapping M3
 csk_d     = 6.4;    // 90-degree countersink at the bottom face (M3 flat head: dk 5.5-6.0)
 screw_l   = 12;     // M3 x 12 countersunk, head included
 lead_in   = 1.0;    // 45-degree chamfer on the leading face's top edge (the floor under the slot is too thin for one)
-// ESP32-S3 antenna hood
-hood_wall = 1.4;
-hood_clr  = 0.4;
 // port openings
 usb_w = 12.8;  usb_zc = 1.63;  usb_h2 = 3.25;   // HRO TYPE-C-31-M-12 centre above F.Cu; the opening takes a plug's
                                                  // overmold (12.8 wide, from the parting plane to centre + 3.25)
@@ -93,14 +94,18 @@ back_in  = cy(pcb_y0) + clr;                    // trailing wall, inside
 back_out = back_in + back_t;                    // trailing face
 chamf    = body_h - lead_h;                     // outer chamfer run (45 degrees)
 function part_of(ref) = [for (p = board_parts) if (p[5] == ref) p][0];
-u2 = part_of("U2");
-hood_x0 = cx(u2[0]) - hood_clr;  hood_x1 = cx(u2[2]) + hood_clr;    // hood inside
-hood_y1 = cy(u2[1]) + hood_clr;
-hood_out_y = hood_y1 + hood_wall;
 guide_h = z_fin - (z_f + sw_h + 0.3);           // the guide stops 0.3 above the switch
-cart_d  = hood_out_y;                           // overall depth (at the hood)
+cart_d  = back_out;                             // overall depth: nothing stands past the trailing face
+// the latch pockets (latch_* from board-anchors.scad, Komb's): open in the trailing face, latch_d deep,
+// from latch_z[0] to latch_z[1] above the bottom, inside latch_wall walls that stand floor to roof
+latch_X  = [for (x = latch_x) cx(x)];
+latch_y0 = back_out - latch_d;                  // the pocket's inner end
+latch_b0 = latch_y0 - latch_wall;               // the wall block's inner end
 
 function P(p) = [cx(p[0]), cy(p[1])];           // board point -> cart XY
+// a pinhole over its switch, moved back just enough to leave a 1.0 mm lip at the chamfer's top edge
+// (Rev1's SW3 is 0.3 mm nearer the face than Rev0's: its hole left a 0.7 mm lip)
+function pin_at(p) = [P(p)[0], max(P(p)[1], lead_d + chamf + 1.0 + pin_d / 2)];
 
 assert(cart_w / 2 - wall - (pcb_x1 - pcb_x0) / 2 >= 0.4, "board wider than the cavity");
 assert(z_b - floor_t >= 4.0, "no room for the blade under the board");
@@ -111,8 +116,27 @@ assert(cy(pcb_y1) < stop_y, "the board starts behind the blade stop");
 assert((csk_d - screw_d) / 2 < floor_t + 0.5, "the countersink is deeper than the floor plate");
 assert(screw_l <= lead_h && screw_l <= body_h - 2.0, "a screw tip pokes out of the label face");
 assert(screw_l - z_f >= 2.5, "too little thread in the top half");
+assert(abs(cart_d - 63.0) < 0.01, "a stock Videocade is 63.0 deep (Komb): the latch fingers reach for that face");
+assert(latch_z[1] < z_fin && latch_z[0] >= floor_t, "the latch pocket breaks the floor or the roof");
+// a boss that just touches a wall leaves a non-manifold edge in the STL (Rev1's rear holes at x 55.5
+// put 8.0 bosses tangent to the side walls): each one merges 0.1+ into a wall or clears it by 0.3+
+for (p = [sw_bootsel, sw_s3_en, sw_s3_boot])
+    assert(pin_at(p)[1] - P(p)[1] <= pin_d / 2 - 0.5, str("pinhole over ", p, " is too far off its switch's stem"));
+for (h = pcb_holes) {
+    side = abs(cx(h[0])) + boss_b_d / 2 - (cart_w / 2 - wall);
+    lead = lead_wall - (cy(h[1]) - boss_b_d / 2);
+    latch = latch_b0 - (cy(h[1]) + boss_b_d / 2);
+    assert((side >= 0.1 || side <= -0.3 + 1e-6) && (lead >= 0.1 || lead <= -0.3 + 1e-6) && latch >= 0.3 - 1e-6,
+           str("bottom boss at ", h, " touches a wall: into the side wall ", side, ", into the leading wall ", lead,
+               ", clear of the latch block ", latch));
+}
+for (n = pcb_notches, x = latch_x)
+    if (n[0] <= x && x <= n[2])
+        assert(n[0] <= x - latch_w / 2 - latch_wall - 0.3 + 1e-6 && x + latch_w / 2 + latch_wall + 0.3 <= n[2] + 1e-6
+               && cy(n[3]) <= latch_b0 - 0.3 + 1e-6, "the board notch does not clear the latch wall by 0.3");
 echo(str("screws: 4x M3 x ", screw_l, " countersunk, ", screw_l - z_f, " mm of thread in the top half"));
-echo(str("shell: ", cart_w, " x ", back_out, " (", cart_d, " at the antenna hood) x ", body_h,
+echo(str("latch pockets: X ", latch_X, ", ", latch_w, " wide, ", latch_d, " deep, Z ", latch_z[0], " .. ", latch_z[1]));
+echo(str("shell: ", cart_w, " x ", cart_d, " x ", body_h,
          " mm; leading section ", lead_h, " mm for ", lead_d, " mm; board underside ", z_b,
          " mm above the bottom, leading edge ", setback, " mm in; blade channel ", stop_y, " mm deep"));
 
@@ -129,17 +153,12 @@ module outer() {
                      [lead_in, lead_h], [0, lead_h - lead_in]]);
         linear_extrude(body_h) rrect(-cart_w / 2, 0, cart_w / 2, back_out, r_out);
     }
-    // the antenna hood behind the trailing face
-    linear_extrude(body_h)   // corner radius = wall, so the corners keep the full wall
-        rrect(hood_x0 - hood_wall, back_out - 2 * r_out, hood_x1 + hood_wall, hood_out_y, hood_wall);
 }
 // the cavity: open under the board everywhere; above it, only behind the solid front section
 module cavity() {
     across(-cart_w / 2 + wall, cart_w / 2 - wall)
         polygon([[lead_wall, floor_t], [back_in, floor_t], [back_in, z_fin],
                  [lead_d + (z_fin - z_f), z_fin], [lead_d, z_f], [lead_wall, z_f]]);
-    // the hood's ceiling is 0.3 under the roof's (a step, not a coplanar seam)
-    translate([hood_x0, back_in - 1, floor_t]) cube([hood_x1 - hood_x0, hood_y1 - back_in + 1, z_fin - 0.3 - floor_t]);
 }
 module blade_slot() {
     translate([-slot_w / 2, -eps, floor_t - eps]) cube([slot_w, lead_wall + 2 * eps, slot_z1 - floor_t + eps]);
@@ -151,6 +170,15 @@ module blade_frame() {
     translate([-cart_w / 2 + wall - eps, stop_y, 0]) cube([cart_w - 2 * wall + 2 * eps, stop_t, z_b]);
 }
 module at_holes() { for (h = pcb_holes) translate([cx(h[0]), cy(h[1])]) children(); }
+// the latch pockets' walls, floor to roof (each half keeps its own part), and the pockets they hold
+module latch_blocks() {
+    for (x = latch_X) translate([x - latch_w / 2 - latch_wall, latch_b0, 0])
+        cube([latch_w + 2 * latch_wall, back_out - latch_b0, body_h]);
+}
+module latch_pockets(shrink = 0) {
+    for (x = latch_X) translate([x - latch_w / 2 + shrink, latch_y0 + shrink, latch_z[0] + shrink])
+        cube([latch_w - 2 * shrink, latch_d + 1, latch_z[1] - latch_z[0] - 2 * shrink]);
+}
 
 // ---------------------------------------------------------------- openings --
 module port_openings() {
@@ -166,7 +194,7 @@ module port_openings() {
 }
 module face_holes() {
     translate([P(sw_reset)[0], P(sw_reset)[1], z_fin - 1]) cylinder(d = cap_hole, h = roof_t + 2);
-    for (p = [sw_bootsel, sw_s3_en, sw_s3_boot]) translate([P(p)[0], P(p)[1], z_fin - 1]) cylinder(d = pin_d, h = roof_t + 2);
+    for (p = [sw_bootsel, sw_s3_en, sw_s3_boot]) translate([pin_at(p)[0], pin_at(p)[1], z_fin - 1]) cylinder(d = pin_d, h = roof_t + 2);
     translate([P(led_ws)[0], P(led_ws)[1], z_fin - 1]) cylinder(d = led_ws_d, h = roof_t + 2);
     translate([P(led_rp)[0], P(led_rp)[1], z_fin - 1]) cylinder(d = led_rp_d, h = roof_t + 2);
     translate([label_c[0] - label[0] / 2, label_c[1] - label[1] / 2, body_h - label_t]) cube([label[0], label[1], label_t + eps]);
@@ -180,6 +208,7 @@ module shell(which = "both") {
         intersection() {
             union() {
                 difference() { outer(); cavity(); }
+                latch_blocks();
                 if (which != "top") {
                     blade_frame();
                     at_holes() cylinder(d = boss_b_d, h = z_b);
@@ -201,6 +230,7 @@ module shell(which = "both") {
         translate([P(sw_reset)[0], P(sw_reset)[1], z_fin - guide_h - eps]) cylinder(d = guide_id, h = guide_h + eps);
         port_openings();
         face_holes();
+        latch_pockets();
     }
 }
 module bottom_half() { intersection() { shell("bottom"); translate([-200, -200, -1]) cube([400, 400, z_b + 1]); } }
@@ -224,8 +254,11 @@ module plunger_fitted(drop = 0) {   // drop > 0 lowers it off the hole's edge
 
 // the board and its top-side parts, for the "assembled" / "check" views
 module board(shrink = 0) {
-    translate([0, 0, z_b + shrink]) linear_extrude(pcb_t - 2 * shrink)
+    translate([0, 0, z_b + shrink]) linear_extrude(pcb_t - 2 * shrink) difference() {
         rrect(cx(pcb_x0) + shrink, cy(pcb_y1) + shrink, cx(pcb_x1) - shrink, cy(pcb_y0) - shrink, pcb_r);
+        for (n = pcb_notches) translate([cx(n[0]) - shrink, cy(n[3]) - shrink])
+            square([n[2] - n[0] + 2 * shrink, n[3] - n[1] + 1 + 2 * shrink]);
+    }
 }
 module parts(shrink = 0, skip = "") {
     for (p = board_parts) if (p[5] != skip)
@@ -253,4 +286,6 @@ else if (part == "check") {          // every intersection must be empty
     intersection() { plunger_fitted(0.05); top_half(); }           // the plunger only rests on the hole's edge
     intersection() { plunger_fitted(0); parts(0); }                // and every part (its switch by press_gap)
     intersection() { blade(); shell(); }                           // the blade's way in is clear to the stop
+    intersection() { latch_pockets(0.05); shell(); }               // the eject fingers' pockets are open
+    intersection() { latch_pockets(0); union() { board(0); parts(0); } }   // ... with no board or part in them
 }

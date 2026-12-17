@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Generate FujiNet-Astrocade-Rev0.kicad_pcb (placed, unrouted) from design.py.
+"""Generate FujiNet-Astrocade-Rev1.kicad_pcb (placed, unrouted) from design.py.
 
-Board: 96 x 58 mm Astrocade cassette PCB (x 52..148, y 30..88).  STACKUP picks
+Board: 96 x 59.8 mm Astrocade cassette PCB (x 52..148, y 28.2..88).  STACKUP picks
   4 layers: F.Cu signal / In1.Cu GND plane / In2.Cu power plane / B.Cu signal
   6 layers: F.Cu / In1.Cu GND / In2.Cu + In3.Cu signal / In4.Cu power plane / B.Cu
 The power plane is +3V3 (buck: S3, CP2102N, microSD) with a +3V3_RP island
 under the RP2354A region (its own LDO) and a DVDD island under the core.  y=88 is the insertion
 edge; the 26 contact lands are on B.Cu along it and the console blade wipes
 the south 16.5 mm of the underside, so that strip is a B.Cu rule area.
-y=30 is the trailing edge: USB-C and the microSD slot exit there, the
-ESP32-S3 antenna overhangs it.
+The trailing edge, at y 28.2: USB-C and the microSD slot exit there, and the
+ESP32-S3 antenna ends on it, over a notch cut under the antenna.  Rev0's
+antenna overhung the edge by 6.45 mm, and its shell's hood made the cart too
+long for the console's cassette well.  Both trailing corners are notched for the
+shell's latch pockets, which take the console's two eject fingers (NOTCHES).
 
 The footprints are written as S-expressions (the SWIG pcbnew bindings are
 not reliable under Python 3.14); route.py does the DSN/SES round trip and
@@ -26,13 +29,34 @@ import gen_sch
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRJ = os.path.dirname(HERE)
 PCB = os.path.join(PRJ, D.PROJECT + '.kicad_pcb')
-X0, Y0, X1, Y1 = 52.0, 30.0, 148.0, 88.0
+# Y0 makes the cart 63.0 mm deep, a stock Videocade's (Komb's shell; Rev0's 61.2 was short of where
+# the console's eject fingers reach): the shell's trailing face is SHELL_BACK behind the edge.
+X0, Y0, X1, Y1 = 52.0, 28.2, 148.0, 88.0
 TAB_Y = Y1                # no connector tab: the routable body reaches the insertion edge
-BODY = [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]
-OUTLINE = BODY            # (the 2 mm corner radii are cut by outline(); routers keep 0.25+ off the edge)
+SHELL_BACK = 1.6          # board trailing edge -> the shell's trailing face (0.3 clearance + 1.3 wall)
+# The console's two eject fingers hold the cart down by two pockets in its trailing face, where a
+# cassette's write-protect tabs would be.  Komb's working shell (case/case-spec.md): centred 40 mm
+# either side of the centre line, 6.3 wide (Komb's latch_opening), 6.5 deep, from 1.3 to 10.7 above
+# the bottom, inside 1.2 mm walls.  They reach through the board plane, so the board is notched.
+LATCH_X = (60.0, 140.0)   # board x of the pockets' centres (cart centre line = x 100)
+LATCH_W, LATCH_D, LATCH_WALL = 6.3, 6.5, 1.2
+LATCH_Z = (1.3, 10.7)     # above the cart's bottom face
+NOTCH_D = round(LATCH_D + LATCH_WALL + 0.3 - SHELL_BACK, 3)   # board notch depth from Y0
+U2_X = 73.7               # placement.py's U2: its module edge clears the left latch wall
+# Notches: the left one takes the left latch pocket and runs on under the ESP32-S3 antenna
+# (Espressif: hollow the base board out under it; the module's antenna is its first 6 mm, its
+# pads start 7.1 mm in); the right one takes the right latch pocket.  Both are open at the corner.
+NOTCHES = [(X0, Y0, U2_X + 9.5, Y0 + NOTCH_D),
+           (LATCH_X[1] - LATCH_W / 2 - LATCH_WALL - 0.3, Y0, X1, Y0 + NOTCH_D)]
+assert LATCH_X[0] + LATCH_W / 2 + LATCH_WALL + 0.3 <= U2_X - 9.0, 'U2 sits on the left latch wall'
+NOTCH_R = 0.5             # inside-corner radius (JLC's 1 mm router bit)
+BODY = [(X0, NOTCHES[0][3]), (NOTCHES[0][2], NOTCHES[0][3]), (NOTCHES[0][2], Y0),
+        (NOTCHES[1][0], Y0), (NOTCHES[1][0], NOTCHES[1][3]), (X1, NOTCHES[1][3]), (X1, Y1), (X0, Y1)]
+OUTLINE = BODY            # (the corner radii are cut by outline(); routers keep 0.25+ off the edge)
 BLADE_Y = 71.5            # B.Cu rule area: y >= BLADE_Y
-HOLES = [(55, 33, 3.2), (145, 33, 3.2), (55, 84, 3.2), (145, 84, 3.2)]   # (x, y, diameter) M3 NPTH, shell posts
-FIDUCIALS = [('FID1', 139.0, 32.2), ('FID2', 60.5, 75.0), ('FID3', 139.5, 75.0)]   # board-only, not in the BOM/CPL
+# (x, y, diameter) M3 NPTH, shell posts; the rear two sit in front of the corner notches
+HOLES = [(55.5, 39.0, 3.2), (144.5, 39.0, 3.2), (55, 84, 3.2), (145, 84, 3.2)]
+FIDUCIALS = [('FID1', 133.0, 32.0), ('FID2', 60.5, 75.0), ('FID3', 139.5, 75.0)]   # board-only, not in the BOM/CPL
 
 STACKUP = 6               # 4 or 6 copper layers: 4 was tried first and did not close (docs/design-review-rev0.md)
 SIGNAL_LAYERS = ('F.Cu', 'B.Cu') if STACKUP == 4 else ('F.Cu', 'In2.Cu', 'In3.Cu', 'B.Cu')
@@ -369,6 +393,91 @@ def rp_ring(board, ux, uy):
     return out
 
 
+def dvdd_far_link(board):
+    """Locked copper from RP2354A DVDD pin 23 (the pin furthest from the core regulator) to its
+    4.7 uF, C_DV23 (RP2350 datasheet: 4.7 uF close to that pin; Rev0 design review Part 3,
+    finding 2).  The cap sits just south of the crystal escape: XIN / XOUT leave pins 21-22 south,
+    and a cap straight under pin 23 left them no path.  The link drops from pin 23's own via
+    (rp_ring, under the package) on B.Cu to a via beside the cap's pad 1, then up onto the pad."""
+    pads, _crt = board_pads(board)
+    pin = [pad for pad in pads if pad.ref == 'U1' and pad.num == '23'][0]
+    cap = [pad for pad in pads if pad.ref == D.KEY['C_DV23'] and pad.num == '1'][0]
+    assert pin.net == cap.net == 'DVDD' and cap.cy > pin.cy, 'C_DV23 must sit south of pin 23'
+    rp_y = PLACE['U1'][1]
+    src = (round(pin.cx, 4), round(rp_y + 2.35, 4))               # rp_ring's via for pin 23
+    via = (round(cap.cx, 4), round(cap.cy - cap.hh - 0.6, 4))      # beside pad 1, north of it
+    bend = (src[0], round(via[1] - (via[0] - src[0]), 4))          # south, then 45 degrees onto the via
+    out = []
+    for idx, (beg, fin, layer) in enumerate(((src, bend, 'B.Cu'), (bend, via, 'B.Cu'), (via, (cap.cx, cap.cy), 'F.Cu'))):
+        out.append(['segment', ['start', *beg], ['end', round(fin[0], 4), round(fin[1], 4)], ['width', 0.25],
+                    ['layer', Q(layer)], ['locked', 'yes'], ['net', Q('DVDD')], ['uuid', uid('dvddfar', idx)]])
+    out.append(['via', ['at', *via], ['size', 0.6], ['drill', 0.3], ['layers', Q('F.Cu'), Q('B.Cu')],
+                ['locked', 'yes'], ['net', Q('DVDD')], ['uuid', uid('dvddfarv')]])
+    return out
+
+
+ESCAPES = parse(open(os.path.join(HERE, 'rp_escapes.sexpr')).read())
+
+
+def rp_escapes(rp_x, rp_y):
+    """Rev0's routed escapes from the RP2354A's signal pins (tools/rp_escapes.py), locked, so
+    Freerouting starts from a fan-out under the QFN that is known to close."""
+    out = []
+    for idx, item in enumerate(ESCAPES[2:]):
+        net = Q(str(find(item, 'net')[1]))
+        if item[0] == 'segment':
+            beg, fin = find(item, 'start'), find(item, 'end')
+            out.append(['segment', ['start', round(rp_x + float(beg[1]), 4), round(rp_y + float(beg[2]), 4)],
+                        ['end', round(rp_x + float(fin[1]), 4), round(rp_y + float(fin[2]), 4)],
+                        ['width', float(find(item, 'width')[1])], ['layer', Q('F.Cu')], ['locked', 'yes'],
+                        ['net', net], ['uuid', uid('rpesc', idx)]])
+        else:
+            pos = find(item, 'at')
+            out.append(['via', ['at', round(rp_x + float(pos[1]), 4), round(rp_y + float(pos[2]), 4)],
+                        ['size', float(find(item, 'size')[1])], ['drill', float(find(item, 'drill')[1])],
+                        ['layers', Q('F.Cu'), Q('B.Cu')], ['locked', 'yes'], ['net', net], ['uuid', uid('rpesc', idx)]])
+    return out
+
+
+def run_link(board):
+    """Locked F.Cu from RP2354A RUN (pin 26) to its pull-up, R_RUN: Rev0's routed path, south
+    under CD2-CD4's escapes, then east.  With C_DV23 and its via south of pins 23-26, Freerouting
+    walled pin 26 in (CD2 looped round it: KiCad 1 unconnected, both rounds)."""
+    pads, _crt = board_pads(board)
+    pin = [pad for pad in pads if pad.ref == 'U1' and pad.num == '26'][0]
+    res = [pad for pad in pads if pad.ref == D.KEY['R_RUN'] and pad.net == pin.net]
+    assert len(res) == 1 and res[0].cy < pin.cy + 1.5, 'R_RUN must sit east of pin 26, level with it'
+    pin_x, pin_y, res_x, res_y = pin.cx, pin.cy, res[0].cx, res[0].cy
+    lane = pin_y + 2.5                                             # Rev0: 60.95
+    pts = [(pin_x, pin_y), (pin_x, pin_y + 0.82), (pin_x + 0.48, pin_y + 1.3), (pin_x + 0.48, pin_y + 1.58),
+           (pin_x + 0.48 + lane - pin_y - 1.58, lane), (res_x - (lane - res_y), lane), (res_x, res_y)]
+    return [['segment', ['start', *(round(val, 4) for val in beg)], ['end', *(round(val, 4) for val in fin)],
+             ['width', 0.2], ['layer', Q('F.Cu')], ['locked', 'yes'], ['net', Q(pin.net)], ['uuid', uid('runlink', idx)]]
+            for idx, (beg, fin) in enumerate(zip(pts, pts[1:]))]
+
+
+def cd3_link(board):
+    """Locked copper from RP2354A pin 28 (CD3) to its land's escape via, Rev0's routed path: a via
+    just south of the pin, between RUN's link and the +3V3_RP stub, then In2 straight down and
+    45 degrees onto the land.  With RUN locked, Freerouting gave this In2 lane to CD4 and walled
+    pin 28 in (KiCad 1 unconnected, both rounds; the finisher found no path)."""
+    pads, _crt = board_pads(board)
+    pin = [pad for pad in pads if pad.ref == 'U1' and pad.num == '28'][0]
+    land = min((pad for pad in pads if pad.ref == 'J1' and pad.net == pin.net and pad.th), key=lambda pad: pad.cy)
+    pin_x, pin_y = pin.cx, pin.cy
+    via = (pin_x, round(pin_y + 0.81, 4))                          # Rev0: 59.26
+    bend = (pin_x, round(land.cy - (pin_x - land.cx), 4))          # 45 degrees onto the land's via
+    assert bend[1] > via[1] + 5, 'CD3 land must sit well south-west of pin 28'
+    out = []
+    legs = (((pin_x, pin_y), via, 'F.Cu'), (via, bend, 'In2.Cu'), (bend, (land.cx, land.cy), 'In2.Cu'))
+    for idx, (beg, fin, layer) in enumerate(legs):
+        out.append(['segment', ['start', *(round(val, 4) for val in beg)], ['end', *(round(val, 4) for val in fin)],
+                    ['width', 0.2], ['layer', Q(layer)], ['locked', 'yes'], ['net', Q(pin.net)], ['uuid', uid('cd3link', idx)]])
+    out.append(['via', ['at', *via], ['size', 0.6], ['drill', 0.3], ['layers', Q('F.Cu'), Q('B.Cu')],
+                ['locked', 'yes'], ['net', Q(pin.net)], ['uuid', uid('cd3linkv')]])
+    return out
+
+
 def usb_c_ties():
     """Locked copper joining the USB-C receptacle's two D+ and two D- pads.  On this
     footprint the pairs interleave (B6 A7 A6 B7, 0.5 mm pitch), which the routers handle
@@ -440,11 +549,13 @@ def add_fanout(board, graft):
         if p.net in ('+3V3', RP_RAIL, 'DVDD') and plane_net_at(*via_spot(p)) != p.net:
             skip.add(id(p))
     keep = [crt[r] for r in ('U2', 'J2', 'J3', 'SW1', 'SW2', 'SW3', 'SW4') if r in crt]
+    keep += [(notch[0] - 0.5, Y0, notch[2] + 0.5, notch[3] + 0.5) for notch in NOTCHES]   # no vias at the notches
     ux_, uy_, _ = PLACE['U1']
     keep.append((ux_ - 3.0, uy_ - 3.0, ux_ + 3.0, uy_ + 3.0))   # no fan-out vias under the RP2354A
     holes = [(x, y, d / 2) for x, y, d in HOLES]
     vias, segs, failed = fanout.plan(pads, keep, (X0, Y0, X1, Y1), BLADE_Y, holes, skip_refs=('J1', 'graft'),
-                                     extra_segs=extra_segs, extra_vias=extra_vias, skip_pads=skip)
+                                     extra_segs=extra_segs, extra_vias=extra_vias, skip_pads=skip,
+                                     no_cross=[(notch[0] - 0.5, Y0 - 1, notch[2] + 0.5, notch[3] + 0.5) for notch in NOTCHES])
     for i, (x, y, n) in enumerate(vias):
         board.append(['via', ['at', x, y], ['size', fanout.VIA_D], ['drill', fanout.VIA_DRILL],
                       ['layers', Q('F.Cu'), Q('B.Cu')], ['locked', 'yes'], ['net', Q(n)], ['uuid', uid('fv', i)]])
@@ -457,18 +568,38 @@ def add_fanout(board, graft):
 
 
 def outline():
-    r = 2.0
+    """Edge.Cuts: BODY with 2 mm outer corners, NOTCH_R inside corners at the notches' ends, and the
+    notches' corners on the trailing edge square."""
+    count = len(BODY)
+    def radius(idx):
+        (prev_x, prev_y), (cur_x, cur_y), (next_x, next_y) = BODY[idx - 1], BODY[idx], BODY[(idx + 1) % count]
+        turn = (cur_x - prev_x) * (next_y - cur_y) - (cur_y - prev_y) * (next_x - cur_x)   # y down: > 0 turns right
+        if turn < 0:
+            return NOTCH_R                                    # inside corner
+        return 0.0 if abs(cur_y - Y0) < 1e-6 else 2.0         # a notch's edge corner stays square
+    def unit(src, dst):
+        length = math.hypot(dst[0] - src[0], dst[1] - src[1])
+        return ((dst[0] - src[0]) / length, (dst[1] - src[1]) / length)
+    ends = []                                                 # (point where the corner's arc starts, ends)
+    arcs = []
+    for idx in range(count):
+        vtx, rad = BODY[idx], radius(idx)
+        din, dout = unit(BODY[idx - 1], vtx), unit(vtx, BODY[(idx + 1) % count])
+        arc_in = (vtx[0] - din[0] * rad, vtx[1] - din[1] * rad)
+        arc_out = (vtx[0] + dout[0] * rad, vtx[1] + dout[1] * rad)
+        ends.append((arc_in, arc_out))
+        if rad:
+            ctr = (arc_in[0] + dout[0] * rad, arc_in[1] + dout[1] * rad)
+            mid = (ctr[0] + rad * (din[0] - dout[0]) / math.sqrt(2), ctr[1] + rad * (din[1] - dout[1]) / math.sqrt(2))
+            arcs.append((arc_in, mid, arc_out))
     g = []
-    lines = [((X0 + r, Y0), (X1 - r, Y0)), ((X1, Y0 + r), (X1, Y1 - r)),
-             ((X1 - r, Y1), (X0 + r, Y1)), ((X0, Y1 - r), (X0, Y0 + r))]
-    for i, (a, b) in enumerate(lines):
-        g.append(['gr_line', ['start', *a], ['end', *b], ['stroke', ['width', 0.1], ['type', 'default']],
-                  ['layer', Q('Edge.Cuts')], ['uuid', uid('edge', i)]])
-    k = r * (1 - math.sqrt(0.5))
-    arcs = [((X0, Y0 + r), (X0 + k, Y0 + k), (X0 + r, Y0)), ((X1 - r, Y0), (X1 - k, Y0 + k), (X1, Y0 + r)),
-            ((X1, Y1 - r), (X1 - k, Y1 - k), (X1 - r, Y1)), ((X0 + r, Y1), (X0 + k, Y1 - k), (X0, Y1 - r))]
+    for idx in range(count):
+        beg, fin = ends[idx][1], ends[(idx + 1) % count][0]
+        g.append(['gr_line', ['start', round(beg[0], 4), round(beg[1], 4)], ['end', round(fin[0], 4), round(fin[1], 4)],
+                  ['stroke', ['width', 0.1], ['type', 'default']], ['layer', Q('Edge.Cuts')], ['uuid', uid('edge', idx)]])
     for i, (a, m, b) in enumerate(arcs):
-        g.append(['gr_arc', ['start', *a], ['mid', round(m[0], 4), round(m[1], 4)], ['end', *b],
+        g.append(['gr_arc', ['start', round(a[0], 4), round(a[1], 4)], ['mid', round(m[0], 4), round(m[1], 4)],
+                  ['end', round(b[0], 4), round(b[1], 4)],
                   ['stroke', ['width', 0.1], ['type', 'default']], ['layer', Q('Edge.Cuts')], ['uuid', uid('arc', i)]])
     return g
 
@@ -635,7 +766,11 @@ def write_case_anchors():
              'led_rp     = %s;   // D1 RP activity LED' % at('D1'),
              'usb_c      = [%g, %g];   // J3 USB-C: x, leaves the trailing edge' % (PLACE['J3'][0], Y0),
              'microsd    = [%g, %g];   // J2 microSD: x, leaves the trailing edge' % (PLACE['J2'][0], Y0),
-             'esp32      = %s;   // U2 centre: its antenna overhangs the trailing edge' % at('U2'), '']
+             'esp32      = %s;   // U2 centre: its antenna ends on the trailing edge, over a notch' % at('U2'),
+             'pcb_notches = [%s];   // board notches: x0, y0, x1, y1' % ', '.join('[%g, %g, %g, %g]' % notch for notch in NOTCHES),
+             '// the console eject fingers\' pockets in the trailing face (gen_pcb.LATCH_*: Komb\'s working shell)',
+             'latch_x = [%g, %g];  latch_w = %g;  latch_d = %g;  latch_wall = %g;  latch_z = [%g, %g];'
+             % (LATCH_X + (LATCH_W, LATCH_D, LATCH_WALL) + LATCH_Z), '']
     open(os.path.join(PRJ, 'case', 'board-anchors.scad'), 'w').write('\n'.join(lines))
 
 
@@ -648,6 +783,8 @@ def case_anchors():
 def main():
     configure_project()
     do_placement(place)
+    # U2's antenna end (footprint y -12.75) 0.05 inside the trailing edge, its x where NOTCHES expects it
+    assert PLACE['U2'][0] == U2_X and abs(PLACE['U2'][1] - (Y0 + 12.8)) < 1e-6, 'U2 is off its notch'
     ux, uy, _ = PLACE['U1']
     for e in GRAFT[1:]:        # the regulator corner sits where Raspberry Pi put it
         if e[0] == 'part':
@@ -695,21 +832,24 @@ def main():
     board += ring
     ties = usb_c_ties()
     board += ties
-    graft = graft + ring + ties
+    far = dvdd_far_link(board)
+    board += far
+    run = run_link(board) + cd3_link(board) + rp_escapes(ux, uy)
+    board += run
+    graft = graft + ring + ties + far + run
     add_fanout(board, graft)
     board += outline()
-    box = [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]
     board.append(zone('blade_strip_no_copper_B', None, 'B.Cu',
                       [(X0, BLADE_Y), (X1, BLADE_Y), (X1, Y1), (X0, Y1)], keepout=True))
-    board.append(zone('GND_plane', 'GND', 'In1.Cu', box))
-    board.append(zone('3V3_plane', '+3V3', PWR_LAYER, box))
+    board.append(zone('GND_plane', 'GND', 'In1.Cu', BODY))
+    board.append(zone('3V3_plane', '+3V3', PWR_LAYER, BODY))
     board.append(zone('rp_io_island', RP_RAIL, PWR_LAYER, RP_ISLAND, priority=3))
     board += fiducials()
     for ref, x, y in FIDUCIALS:   # bare copper + 2 mm mask opening: keep pours and tracks 1.6 mm away
         ring = [(round(x + 1.6 * math.cos(a * math.pi / 8), 3), round(y + 1.6 * math.sin(a * math.pi / 8), 3)) for a in range(16)]
         for L in ('F.Cu', 'B.Cu'):
             board.append(zone('fid_keepout_%s_%s' % (ref, L[0]), None, L, ring, keepout=True))
-    board.append(text('FujiNet Astrocade Rev0', 100, 84.0, 'F.SilkS', 1.5))
+    board.append(text('FujiNet Astrocade Rev1', 100, 84.0, 'F.SilkS', 1.5))
     board.append(text('RP2354A + ESP32-S3', 100, 86.2, 'F.SilkS', 1.0))
     board.append(text('insert this edge into console', 100, 81.8, 'F.SilkS', 1.0))
     board.append(['embedded_fonts', 'no'])

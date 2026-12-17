@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the FujiNet-Astrocade Rev0 schematic (root + 5 region sheets) from design.py.
+"""Generate the FujiNet-Astrocade Rev1 schematic (root + 5 region sheets) from design.py.
 
 design.py says what connects to what; sch_layout.py says how each sheet is
 drawn: parts placed where they sit on the board (the board turned so the edge
@@ -26,8 +26,8 @@ import sch_draw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRJ = os.path.dirname(HERE)
-DATE = '2026-10-09'
-COMMENT3 = 'Rev0 audit 2026-10-02, redrawn wired 2026-10-09: see docs/design-review-rev0.md'
+DATE = '2026-12-16'
+COMMENT3 = 'Rev1 2026-12-16 (antenna inside the cart, DVDD 4.7 uF, VBUS pull-down): see docs/design-review-rev0.md'
 NS = uuid.UUID('6f1c9a1e-3a52-4d7e-9b7d-0a57a0cade00')   # the Rev0 namespace: the board's footprint uuids
 
 
@@ -499,13 +499,13 @@ def serialize(sh, title, root_uuid, sheet_uuid, pwr):
         items.append(['text', Q(s.replace('\n', '\\n')), ['exclude_from_sim', 'no'], ['at', x, y, 0],
                       ['effects', ['font', ['size', size, size]], ['justify', j, 'top']], ['uuid', uid(stem, 'text', x, y)]])
     lib_symbols = ['lib_symbols'] + [used[k] for k in sorted(used)]
-    tb = ['title_block', ['title', Q('FujiNet Astrocade Rev0 - ' + title)], ['date', Q(DATE)],
-          ['rev', Q('0')], ['company', Q('FujiNet')],
+    title_blk = ['title_block', ['title', Q('FujiNet Astrocade Rev1 - ' + title)], ['date', Q(DATE)],
+          ['rev', Q('1')], ['company', Q('FujiNet')],
           ['comment', 1, Q('Generated from tools/design.py + tools/sch_layout.py - edit those, not this file')],
           ['comment', 2, Q('CERN-OHL-W-2.0 (from INTV Rev0 / PiNTY CARD); RP2350 corner: Raspberry Pi, MIT')],
           ['comment', 3, Q(COMMENT3)]]
     return ['kicad_sch', ['version', 20250114], ['generator', Q('eeschema')],
-            ['generator_version', Q('9.0')], ['uuid', Q(sheet_uuid)], ['paper', Q(sh.paper)], tb,
+            ['generator_version', Q('9.0')], ['uuid', Q(sheet_uuid)], ['paper', Q(sh.paper)], title_blk,
             lib_symbols] + items + [['embedded_fonts', 'no']]
 
 
@@ -553,13 +553,13 @@ def serialize_root(sh, root_uuid, sheet_uuids):
         items.append(['polyline', ['pts'] + [['xy', x, y] for x, y in pts],
                       ['stroke', ['width', 0.254], ['type', 'dash' if dash else 'solid']], ['fill', ['type', 'none']],
                       ['uuid', uid('root', 'poly', k)]])
-    tb = ['title_block', ['title', Q('FujiNet Astrocade Rev0')], ['date', Q(DATE)], ['rev', Q('0')],
+    title_blk = ['title_block', ['title', Q('FujiNet Astrocade Rev1')], ['date', Q(DATE)], ['rev', Q('1')],
           ['company', Q('FujiNet')],
           ['comment', 1, Q('Generated from tools/design.py + tools/sch_layout.py - edit those, not this file')],
           ['comment', 2, Q('CERN-OHL-W-2.0 (from INTV Rev0 / PiNTY CARD); RP2350 corner: Raspberry Pi, MIT')],
           ['comment', 3, Q(COMMENT3)]]
     return ['kicad_sch', ['version', 20250114], ['generator', Q('eeschema')],
-            ['generator_version', Q('9.0')], ['uuid', Q(root_uuid)], ['paper', Q(sh.paper)], tb,
+            ['generator_version', Q('9.0')], ['uuid', Q(root_uuid)], ['paper', Q(sh.paper)], title_blk,
             ['lib_symbols']] + items + [['sheet_instances', ['path', Q('/'), ['page', Q('1')]]],
                                         ['embedded_fonts', 'no']]
 

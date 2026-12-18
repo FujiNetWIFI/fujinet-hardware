@@ -13,7 +13,7 @@ ordering* first.
 | Edge | 22 hard-gold fingers on the bottom face (B.Cu), 2.54 mm, key slot between pins 11 and 12 |
 | Parts | 99 in the schematic: 86 placed by JLCPCB on the top face, 12 bare-copper test pads, and the edge itself |
 | Fab package | `exports/jlcpcb/`: gerbers + drill, BOM, CPL with measured rotations, `ORDER-JLCPCB.md` |
-| Shell | `case/board-anchors.scad`: everything a printed shell needs from the board |
+| Shell | `case/FujiNet-ChannelF-Shell.scad`: a printed Videocart with its spring-loaded door, on Startracer's (Frederic's) working case; STLs and `case/case-spec.md` beside it |
 
 See `docs/floorplan-study.md` for how the board was laid out, and `docs/design-review-rev0.md`
 for the kicad-happy design review.
@@ -113,8 +113,9 @@ Sources, transcribed and checked by `tools/audit/edge_orientation.py`:
 
 Numbers only: no file from these sources is in this repository. The board is CERN-OHL-W-2.0.
 
-The original thickness, the console key's width and the console connector's reach are documented
-nowhere. That is why the tab carries no parts, and why `docs/tab-overlay-1to1.pdf` exists.
+The console key's width and the console connector's reach are documented nowhere. That is why the
+tab carries no parts, and why `docs/tab-overlay-1to1.pdf` exists. An original board is 1.6 mm thick
+(Frederic measured one, 2026-12-18).
 
 ## The board
 
@@ -250,6 +251,6 @@ drawn:
    so, the firmware's DIR = 1 idle still keeps U8 from driving the bus.
 6. Getting back to CONFIG after booting a Videocart: press RESET (SW1, which resets the RP and
    the S3), then the console's reset. The cart edge has no reset line.
-7. **The shell.** `case/board-anchors.scad` has the outline, slot, bosses, buttons, LEDs, USB-C,
-   microSD and antenna positions. The board's height inside the shell has to match the console's
-   slot; that is unmeasured.
+7. **The shell.** `case/FujiNet-ChannelF-Shell.scad` (2026-12-18) puts the board where Startracer's
+   working case does: its underside 7.3 mm above the outside bottom. `case/case-spec.md` lists what
+   still needs a console: the fit, the door and its springs, the contacts' reach and a USB-C plug.

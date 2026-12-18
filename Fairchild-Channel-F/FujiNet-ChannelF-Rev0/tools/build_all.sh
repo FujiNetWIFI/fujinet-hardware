@@ -38,3 +38,17 @@ if [ -f exports/jlcpcb/FujiNet-ChannelF-Rev0-gerbers.zip ]; then
     python3 tools/tab_overlay.py              # docs/tab-overlay-1to1.pdf
     python3 tools/audit/check_fab.py          # the package: BOM / CPL vs design.py, drills, the order-number spot
 fi
+# the printed shell: anchors from the placement, part boxes from the routed board, then the "check"
+# view (board, parts, plunger, closed door, springs against both halves) and the "check_open" view
+# (the door and its springs swinging open) must both render empty
+python3 -c 'import sys; sys.path.insert(0, "tools"); import gen_pcb; gen_pcb.case_anchors()'
+python3 tools/case_parts.py
+if command -v openscad >/dev/null; then
+    t=$(mktemp -d)
+    for view in check check_open; do
+        out=$(openscad -D "part=\"$view\"" -o "$t/$view.stl" case/FujiNet-ChannelF-Shell.scad 2>&1 || true)
+        case "$out" in *'top level object is empty'*) ;; *) echo "shell $view: something touches"; rm -rf "$t"; exit 1 ;; esac
+        echo "shell $view: empty"
+    done
+    rm -rf "$t"
+fi

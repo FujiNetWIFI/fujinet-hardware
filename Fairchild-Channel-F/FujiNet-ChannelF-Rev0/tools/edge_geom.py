@@ -67,7 +67,8 @@ HOLE_D = 5.6
 HOLE_DX = 33.5                    # 67.0 apart
 HOLE_Y = (37.525, 116.1)
 
-THICKNESS = 1.6                   # the console slot is "slightly greater than the thickness" (patent); aotta 1.6
+THICKNESS = 1.6                   # the console slot is "slightly greater than the thickness" (patent); aotta 1.6;
+                                  # an original board measures 1.6 (Frederic, 2026-12-18)
 FINGER_EDGE_CLEAR = 0.4           # DRU: finger copper to Edge.Cuts (the lead-in passes 1.1 mm from pins 11/12)
 
 # routing on the tab: nothing but the finger stubs below FIELD_TOP (the mask window, the slot),

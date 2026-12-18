@@ -880,6 +880,12 @@ def stackup():
                                 ['edge_connector', 'bevelled']]
 
 
+def case_anchors():
+    """Rewrite case/board-anchors.scad alone (no board generation)."""
+    do_placement(place, [])
+    write_case_anchors()
+
+
 def main():
     configure_project()
     do_placement(place, FIDUCIALS)

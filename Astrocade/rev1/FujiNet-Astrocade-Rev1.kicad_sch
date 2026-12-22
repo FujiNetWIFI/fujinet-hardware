@@ -1,0 +1,724 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "16a46450-576a-5590-8e32-77c1aaabfa76")
+	(paper "A3")
+	(title_block
+		(title "FujiNet Astrocade Rev1")
+		(date "2026-12-16")
+		(rev "1")
+		(company "FujiNet")
+		(comment 1 "Generated from tools/design.py + tools/sch_layout.py - edit those, not this file")
+		(comment 2 "CERN-OHL-W-2.0 (from INTV Rev0 / PiNTY CARD); RP2350 corner: Raspberry Pi, MIT")
+		(comment 3 "Rev1 2026-12-16 (antenna inside the cart, DVDD 4.7 uF, VBUS pull-down): see docs/design-review-rev0.md")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30.48 45.72)
+		(size 30.48 152.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "aa14256c-ee19-5269-b6e0-758569b58ec2")
+		(property "Sheetname" "cart-bus"
+			(at 30.48 45.02 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "cart-bus.kicad_sch"
+			(at 30.48 198.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "FujiNet-Astrocade-Rev1"
+				(path "/16a46450-576a-5590-8e32-77c1aaabfa76"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 68.58 33.02)
+		(size 27.94 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "113cb323-1aa8-5524-9e7e-76bfe6ec88df")
+		(property "Sheetname" "power"
+			(at 68.58 32.32 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 68.58 59.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "FujiNet-Astrocade-Rev1"
+				(path "/16a46450-576a-5590-8e32-77c1aaabfa76"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 68.58 76.2)
+		(size 27.94 81.28)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "9efc14d3-3d8a-5814-bda2-8d7eee164ebe")
+		(property "Sheetname" "rp-core"
+			(at 68.58 75.5 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rp-core.kicad_sch"
+			(at 68.58 158.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "USB_DP" bidirectional
+			(at 96.52 81.28 0)
+			(uuid "98ddd7ba-f5bc-593f-8c85-dae34d6dedeb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "USB_DM" bidirectional
+			(at 96.52 83.82 0)
+			(uuid "00188afd-e6da-544b-b47e-309679e112dc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RUN_CTL" input
+			(at 96.52 86.36 0)
+			(uuid "d9a7230e-b93d-5f88-828c-683c7fabf875")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "BOOTSEL_CTL" input
+			(at 96.52 88.9 0)
+			(uuid "d58178a8-a5fc-529b-97f8-d4f971e8793e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "S3_EN" bidirectional
+			(at 96.52 127 0)
+			(uuid "7b111eb7-891a-5c14-a5b3-3eccf64bb77a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(instances
+			(project "FujiNet-Astrocade-Rev1"
+				(path "/16a46450-576a-5590-8e32-77c1aaabfa76"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 111.76 33.02)
+		(size 25.4 99.06)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "2207b269-8324-51c2-a1a7-e8a9e05bcdff")
+		(property "Sheetname" "fujinet"
+			(at 111.76 32.32 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "fujinet.kicad_sch"
+			(at 111.76 132.68 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "USB_DP" bidirectional
+			(at 111.76 81.28 180)
+			(uuid "076e20ef-e04b-5fad-a643-b59e3ebf1044")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "USB_DM" bidirectional
+			(at 111.76 83.82 180)
+			(uuid "c61e6339-4edc-5f4c-83d2-d626f18c9d3e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RUN_CTL" output
+			(at 111.76 86.36 180)
+			(uuid "c1e04e52-1d24-5831-9eff-8a9d197389ba")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "BOOTSEL_CTL" output
+			(at 111.76 88.9 180)
+			(uuid "f0e0e0f9-f62d-5ddc-82ec-5a4b4688b286")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_EN" bidirectional
+			(at 111.76 116.84 180)
+			(uuid "3f75dc16-cf96-51d4-b0a0-fb5a2ad34f5f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_IO0" bidirectional
+			(at 111.76 119.38 180)
+			(uuid "bbab2af5-229a-5b14-8a98-ea293f9dd1b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_TXD" output
+			(at 111.76 121.92 180)
+			(uuid "1954e519-58eb-550d-8419-196019771598")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_RXD" input
+			(at 111.76 124.46 180)
+			(uuid "65d6d8a4-b25c-592f-a043-9d2088a769ea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "FujiNet-Astrocade-Rev1"
+				(path "/16a46450-576a-5590-8e32-77c1aaabfa76"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 111.76 152.4)
+		(size 25.4 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 255 255 225 1)
+		)
+		(uuid "b8ef4323-d442-5390-989d-d78dfe73ee91")
+		(property "Sheetname" "usb"
+			(at 111.76 151.7 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+					bold
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb.kicad_sch"
+			(at 111.76 188.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "S3_RXD" output
+			(at 111.76 157.48 180)
+			(uuid "c3758f86-6739-5db8-867a-3afc9f84196a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_TXD" input
+			(at 111.76 160.02 180)
+			(uuid "87beac13-b7d4-53fa-a1f1-5f23ab1c8319")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_IO0" bidirectional
+			(at 111.76 162.56 180)
+			(uuid "cc7f5285-46a2-56bf-9f42-08bd9c1b616a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "S3_EN" bidirectional
+			(at 111.76 165.1 180)
+			(uuid "6ce71fd5-7c2d-51e2-897d-5dc8ac9554d8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "FujiNet-Astrocade-Rev1"
+				(path "/16a46450-576a-5590-8e32-77c1aaabfa76"
+					(page "5")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 96.52 81.28)
+			(xy 111.76 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29b7ffd4-dbec-5a01-964b-200db220fdb7")
+	)
+	(wire
+		(pts
+			(xy 96.52 83.82)
+			(xy 111.76 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3657c69f-c084-5e78-a5d6-14d1bd55d0f7")
+	)
+	(wire
+		(pts
+			(xy 96.52 86.36)
+			(xy 111.76 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a1f2dd8-ba78-58f2-afe6-ff23377e72f9")
+	)
+	(wire
+		(pts
+			(xy 96.52 88.9)
+			(xy 111.76 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3bf8fb64-b70a-5ffe-85c9-130139e06710")
+	)
+	(wire
+		(pts
+			(xy 111.76 116.84)
+			(xy 101.6 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa1d4931-8e20-5778-844f-6928052a1098")
+	)
+	(wire
+		(pts
+			(xy 101.6 116.84)
+			(xy 101.6 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "efee9b7a-f623-578d-a139-e7b508f95e5f")
+	)
+	(wire
+		(pts
+			(xy 101.6 165.1)
+			(xy 111.76 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbbf51f2-10da-5464-9dc5-0d6b21d9b52a")
+	)
+	(wire
+		(pts
+			(xy 111.76 119.38)
+			(xy 104.14 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c708e22-dee4-50a5-b793-12d9a17967bb")
+	)
+	(wire
+		(pts
+			(xy 104.14 119.38)
+			(xy 104.14 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca9b36d0-f0f9-54ae-a716-f40abdc4a1e7")
+	)
+	(wire
+		(pts
+			(xy 104.14 162.56)
+			(xy 111.76 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01c4ec20-29f8-5978-9c09-2736ff445e6b")
+	)
+	(wire
+		(pts
+			(xy 111.76 121.92)
+			(xy 106.68 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb29ea09-4948-5739-b544-efa77f8da723")
+	)
+	(wire
+		(pts
+			(xy 106.68 121.92)
+			(xy 106.68 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9506678-4c79-564c-8548-fb1a2fec90e2")
+	)
+	(wire
+		(pts
+			(xy 106.68 160.02)
+			(xy 111.76 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87820365-0734-5104-97a8-4ad23952d289")
+	)
+	(wire
+		(pts
+			(xy 111.76 124.46)
+			(xy 109.22 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3bf2a4d-22ee-562c-97e1-d2cc00313b25")
+	)
+	(wire
+		(pts
+			(xy 109.22 124.46)
+			(xy 109.22 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd1a4893-5c50-5765-bde8-e6d306bdfe59")
+	)
+	(wire
+		(pts
+			(xy 109.22 157.48)
+			(xy 111.76 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d66e5bbb-5120-52b7-b425-9ea17d8447a4")
+	)
+	(wire
+		(pts
+			(xy 96.52 127)
+			(xy 101.6 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e9f0f43-fd74-59c5-9ae3-f338959cd913")
+	)
+	(junction
+		(at 101.6 127)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cb65ffe3-e435-570a-9c81-e69a8b522e2a")
+	)
+	(label "USB_DP"
+		(at 97.79 81.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a1194395-313d-5c94-83d7-4c80516f7931")
+	)
+	(label "USB_DM"
+		(at 97.79 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "30ba534e-69f6-592c-86ca-ca9457f78e1f")
+	)
+	(label "RUN_CTL"
+		(at 97.79 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9f2ede42-ea0a-5191-a18c-87bf282ee0fc")
+	)
+	(label "BOOTSEL_CTL"
+		(at 97.79 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d00960d0-80e4-5c82-9436-93da40006e6b")
+	)
+	(label "S3_EN"
+		(at 101.6 163.83 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e898438b-91a1-571d-bb0e-4140abdba00c")
+	)
+	(label "S3_IO0"
+		(at 104.14 161.29 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3e26e6b0-57d9-5867-993b-ef6b85448f22")
+	)
+	(label "S3_TXD"
+		(at 106.68 158.75 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a24ab4df-d1ca-5e78-9909-9355dd94d05e")
+	)
+	(label "S3_RXD"
+		(at 109.22 156.21 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e4328aa6-4c80-5c9f-b982-f871814bcdf2")
+	)
+	(text "edge\nlands:\nthe\nconsole\nslot"
+		(exclude_from_sim no)
+		(at 26.67 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "636380d3-dcc9-51e6-bdb8-9972476e07d1")
+	)
+	(text "FujiNet for the Bally Astrocade, Rev1: RP2354A on the cart bus + ESP32-S3.\n\nThis page is the board seen from its component side, turned so that the edge (the 26\ncontact lands) faces left (board south -> page left, north -> right, west -> top, east ->\nbottom), 2:1, each sheet's block where its circuit sits.  Every sheet is drawn the same\nway: its parts where they are on the board, every connection on it a wire, signals\nflowing left to right from the console to the USB-C.\n\n  cart-bus   the 26-land edge straight into the RP2354A's GPIOs (no buffers: its\n             5 V-tolerant pads), /CCS pull-up, the VSENSE divider, the activity LED,\n             the self-test and debug pads\n  rp-core    the RP2354A's supplies and decoupling ring, core regulator, crystal, SWD,\n             RUN / BOOTSEL / RESET, USB to the S3\n  fujinet    the ESP32-S3 (FujiNet), microSD, WS2812 status LED, S3 EN / BOOT\n  usb        USB-C, the CP2102N bridge and esptool's auto-program pair\n  power      +5V = console 5V OR USB VBUS (SS34s), the 3.3 V buck (+3V3), the RP's\n             LDO (+3V3_RP)\n\nBetween sheets: the nine signals wired here; the rails (GND, CONS_5V, VBUS, +5V, +3V3,\n+3V3_RP, DVDD) by their power symbols.\n\nStack-up: 1.6 mm, 6 layers.  F.Cu every part | In1 GND plane | In2, In3 signals | In4\npower: +3V3, a +3V3_RP island under the RP2354A, DVDD under its core | B.Cu the contact\nlands (the console blade wipes the south 16.5 mm of the underside).\n\nFirmware contract (tools/check_nets.py checks this netlist against it): fujinet-firmware\npico/astrocade astrocade_cart.h (A0-A12 GPIO0-12, /CCS GPIO13, D0-D7 GPIO14-21) and\nfujicade_rp2354.h (VSENSE GPIO26); ESP32-S3 pin map fujiversal-astrocade.h.\n\nNot verifiable in CAD (bring-up checklist, README): the console cold start (+3V3_RP vs\nCA* / CCS_N rise), /CCS-to-data timing against the Z80 read cycle, console 5 V headroom\nunder WiFi bursts, blade reach vs the land escape holes."
+		(exclude_from_sim no)
+		(at 172.72 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "b84a3bd3-63ea-5d43-9519-c3e222670bed")
+	)
+	(polyline
+		(pts
+			(xy 132.2 25.4)
+			(xy 132.2 87.8)
+			(xy 145 87.8)
+			(xy 145 192.1)
+			(xy 132.2 192.1)
+			(xy 132.2 217.4)
+			(xy 25.4 217.4)
+			(xy 25.4 25.4)
+			(xy 132.2 25.4)
+		)
+		(stroke
+			(width 0.254)
+			(type dash)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "3cd64b1b-ec34-5239-8586-3544cf3e173a")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

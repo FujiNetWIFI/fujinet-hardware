@@ -21,7 +21,8 @@ checks the netlist against it.
 | Bus side | 74LVC245A (A0-A7 in), 74LVC245A (D0-D7 both ways, 33R series), 74LVC1G14 (1MHzE, inverted), 3 x 74LVC2G17 (R/W, NPGFC, NPGFD, NRST, and E_N's delayed copy), 74LVC1G08 (the data buffer's OE*), 74LVC2G07 (NIRQ / NNMI pulls, behind open solder jumpers), Analogue In from a PWM (behind an open jumper) |
 | FujiNet | ESP32-S3-WROOM-1-N16R8, microSD, USB-C (CP2102N to the S3), WiFi / bus LEDs (NIO's), buttons A (BOOT) and B, WS2812B status LED |
 | Power | the bus carries none: USB-C or a lead from the BBC's auxiliary power output into a TPS2116 power mux (the BBC's lead first), neither feeding the other; TLV62569 buck (+3V3, the S3), AP2112K LDO (+3V3_RP, the RP2354B and the bus side) |
-| Board | 84 x 100 mm, 4 layers, 1.6 mm, ENIG; four M3 holes for stand-offs (no case in Rev0) |
+| Board | 84 x 100 mm, 4 layers, 1.6 mm, ENIG |
+| Shell | two printed halves (JLC3DP), 89 x 105 x 18.3 mm: J1, J2 and the aux header through roof windows, USB-C and the microSD out of the east wall, plungers for buttons A and B (`case/`) |
 
 ## The bus
 
@@ -117,6 +118,7 @@ varies run to run). The pipeline is FujiNet-ZX Rev0's, cut down to four layers.
 | `tools/audit/layout_checks.py` | 77 checks, 0 failed |
 | `tools/audit/check_gerbers.py` | 0 failures |
 | `tools/audit/check_fab.py` | all checks pass (JLC + PCBWay packages, 128 placed parts) |
+| Shell (`part = "check"`, `tools/audit/shell_walls.py`) | nothing touches it; walls 1.41 / 1.20 / 1.21 mm (JLC3DP: 1.2) |
 | Stock (`tools/audit/sourcing.py`, 2026-12-23) | nothing short at JLCPCB for 5 boards; about USD 13.45 of parts a board |
 
 Routing (`tools/route_board.sh`): Freerouting (10 passes) left 7 links open by KiCad's count, and the grid finisher
@@ -127,5 +129,5 @@ closed all 7; then GND stitching (275 vias) and the zone fills. The RP2354B's es
 
 - No firmware: the RP bridge (and a MAME 1MHz bus device to develop it on), NIO's pin map and profile, fn-rom's 1MHZ
   channel and a classic fujinet-firmware port are separate work.
-- No case: stand-offs on the four M3 holes.
+- The shell is not test-printed or test-fitted.
 - Not built, not tried on a BBC.

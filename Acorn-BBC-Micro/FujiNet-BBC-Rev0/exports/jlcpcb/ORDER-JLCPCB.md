@@ -39,7 +39,8 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
 |---|---|---|
 | Bus cable | a 34-way ribbon, up to 600 mm (Acorn AN003), an IDC socket at each end crimped the same way round | the BBC's 1MHz bus header to J1; a straight cable joins pin 1 to pin 1 |
 | Aux power lead (optional) | an AMP 6-way plug (housing 1-350234-9, pins 350664-1, as the BBC Service Manual's Fig. 10 names them) to a JST XH 2-pin housing (XHP-2 + SXH-001T-P0.6) | the BBC's auxiliary power output to J_AUX: +5V to pin 1, 0V to pin 2 (README, Power); USB-C alone is enough |
-| Stand-offs | 4 x M3, 3.2 mm holes at the corners and the east edge | no case in Rev0 |
+| Shell | `case/FujiNet-BBC-Shell-bottom.stl`, `-top.stl`, 2 x `-plunger.stl` | JLC3DP (resin, e.g. 9600 / 8001), or any FDM printer; `case/case-spec.md` |
+| Screws | 4 x M3 x 16 countersunk (ISO 7046 / DIN 965), self-tapping into the top half | from the bottom |
 
 ## Assembly
 

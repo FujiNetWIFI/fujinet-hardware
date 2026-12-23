@@ -1,0 +1,97 @@
+Acorn Application Note 003 "1MHz Bus", Issue 1, 16 Jan 1992 (BBC B, B+, Master 128): section 2, the signals by pin.
+Source: https://chrisacorns.computinghistory.org.uk/docs/Acorn/AN/003.pdf (pdftotext -layout, lines 104-166 and the timing table).
+
+2 SIGNAL DEFINITIONS
+
+The following lines are available on the 1MHz Expansion Connector:
+
+A0 - A7 (pins 27-34)                        The low eight address lines from the 6502, buffered by a
+                                            74LS244 (IC 71) permanently enabled.
+
+D0 - D7 (pins 18-25)                        A bi-directional data bus connected to the CPU through IC 72,
+                                            a 74LS245 buffer. The direction of data is determined by the
+                                            system Read-not-write (R/W) line. The buffer is only enabled
+                                            if NPGFC or NPGFD is low (see below).
+
+Analogue In (pin 16)                        An input to the BBC Microcomputer audio circuitry. Input
+                                            impedance is 9K ohms. A siganl of +/-3 volts RMS will
+                                            produce a saturated siganl at the loudspeaker (full volume),
+                                            though signals this large will cause distortion if the on-board
+                                            sound or speech is used at the same time.
+
+NRST (pin 14)                               Not Reset. This is an OUTPUT ONLY for the system reset
+                                            line (active low). It may be used to initialise peripherals on
+                                            power-up and when the "BREAK" key is pressed.
+
+NPGFC & NPGFD (pins 10 & 12)              "Not page FC" and "Not page FD". Page select signals
+                                          decoded from the top eight address bits of the system data bus.
+                                          These signals are active low. Pages FC and FD (ie FC00 to
+                                          FCFF and FD00 to FDFF hex) are the only pages available
+                                          for general expansion. However, the paging register
+                                          described in Section 5 allows a much larger address space to
+                                          be accessed.
+Support Group Application Note No. 003, Issue 1                                                           3
+Support Group Application Note No. 003, Issue 1                                            19th June 1992
+
+NIRQ (pin 8)                              Not Interrupt Request (active low). The system IRQ line which
+                                          is open collector (ie "wired-or") and may be asserted by devices
+                                          attached to the extension bus. The pull-up resistor on this line
+                                          is 3K3.
+                                          IRQ is level triggered and it is absolutely essential for correct
+                                          operation of the machine that interrupts do not occur until the
+                                          software is capable of dealing with them. Interrupts on the
+                                          1MHz bux should therefore be disabled on power-up and reset
+                                          conditions.
+                                          Significant use of interrupt service time may affect other
+                                          machine functions. In particular, masking interrupts for more
+                                          than 10mS will affect the real time clock.
+
+NNMI (pin 6)                              Not Non-Maskable Interrupt (active low). The system NMI
+                                          line which is open collector (ie wired-or) and may be
+                                          asserted by devices attached to the extension bus. The pull-up
+                                          resistor on this line is also 3K3.
+                                          It should be remembered that NMI is nagative edge triggered
+                                          and that both the disc and net chips on the main board use this
+                                          line. Caution must be exercised to avoid masking other
+                                          interrupts by holding the line low.
+                                          Use of NMI facilities on the BBC machine requires an
+                                          advanced knowledge of 6502 programming techniques and the
+                                          Operating System protocols.
+
+IMHzE (pin 4)                             A system clock timing signal which is a 1MHz 50% duty-cycle
+                                          square wave. During access to 1MHz peripherals and to the
+                                          extension bux the processor clock (normally 2MHz) is streched
+                                          so that the trailing edges of 1MHzE and processor clock are
+                                          coincident.
+
+R/W (pin 2)                               The system Read Not Write signal which is derived from the
+                                          CPU R/W siganl through two 74LS04 inverters.
+
+0V (pins 1,3,5,7,9,11,13,15,17,26)        System 0V, ie GND wires, dispersed so as to interleave with]
+                                          asynchronous groups of signals in a flat ribbon cable.
+
+
+3 HARDWARE REQUIREMENTS FOR 1MHZ EXPANSION BUS PERIPHERALS
+
+Timing (Figure 1 table):
+
+
+Timing requirements
+
+Parameter                                  Symbol          Min       Max
+
+Address Set-up Time                        t as            300       1000
+(&R/W Set-up Time)
+Address Hold Time                          t ah             30             -
+(&R/W Hold Time)
+NPGFC & NPGFD Set-up Time                  t cs            250       1000
+NPGFC & NPGFD Hold Time                    t ch             30         -
+Write Data Set-up Time                     t dsw             -        150
+Write Data Hold Time                       t dhw            50         -
+Read Data Set-up Time                      t dsr           200         -
+Read Data Hold Time                        t dhr            30         -
+
+Note: The above timings are based on only one peripheral attached to the Expansion Bus. Heavy loading
+may slow the rise and fall times of 1MHzE with possible adverse effects on timings.
+
+

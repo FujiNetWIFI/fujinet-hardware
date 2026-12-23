@@ -1,0 +1,15 @@
+(version 1)
+(rule "default_clearance"
+	(constraint clearance (min 0.12mm)))
+(rule "gnd_solid_under_ics"
+	(condition "A.NetName == 'GND' && (A.memberOfFootprint('U1') || A.memberOfFootprint('U13') || A.memberOfFootprint('U16') || A.memberOfFootprint('U17'))")
+	(constraint zone_connection solid))
+(rule "la_gnd_spokes"
+	(condition "A.memberOfFootprint('J3') && A.NetName == 'GND'")
+	(constraint min_resolved_spokes 1))
+(rule "buffer_gnd_spokes"
+	(condition "(A.memberOfFootprint('U2') || A.memberOfFootprint('U3')) && A.NetName == 'GND'")
+	(constraint min_resolved_spokes 1))
+(rule "header_gnd_spokes"
+	(condition "(A.memberOfFootprint('J1') || A.memberOfFootprint('J2')) && A.NetName == 'GND'")
+	(constraint min_resolved_spokes 1))

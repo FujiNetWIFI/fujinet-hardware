@@ -29,9 +29,9 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
 | Thickness | 1.6 mm |
 | Surface finish | ENIG (the RP2354B's 0.4 mm-pitch QFN and the TPS2116's 0.5 mm SOT-583 want a flat finish) |
 | Minimum track / clearance | 0.15 mm / 0.12 mm (the RP2354B's 0.4 mm pitch); smallest via 0.30 mm drill / 0.60 mm pad |
-| Via in pad | epoxy filled and capped where a via sits in a pad: the exposed pads of U1, U13, and 0 vias in small pads of their own net |
+| Via in pad | vias sit in the exposed pads of U1, U13, and 0 vias in small pads of their own net: epoxy filled and capped if offered. JLCPCB had epoxy filling unavailable on 4-layer boards in December 2026 and copper-paste filling cost about $340 for 5, so its 2026-12-23 quote used Plugged, the default |
 | Solder mask / silkscreen | any color; white silk on green or black |
-| Edge rails | none needed: the board is a plain rectangle with no part closer than ~1 mm to the west and south edges; if the fab adds rails, mouse bites on the west and south edges only |
+| Edge rails | none needed: the board is a plain rectangle. JLCPCB's Standard PCBA adds two 5 mm rails on the 100 mm sides (94 x 100 on its 2026-12-23 quote), and the east one would meet the USB-C and the microSD, which overhang that edge: ask in the PCB remark for rails on the north and south edges instead, and check the DFM report |
 
 ## Not on the board: order or make these with it
 

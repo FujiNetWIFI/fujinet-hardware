@@ -120,6 +120,7 @@ varies run to run). The pipeline is FujiNet-ZX Rev0's, cut down to four layers.
 | `tools/audit/check_fab.py` | all checks pass (JLC + PCBWay packages, 128 placed parts) |
 | Shell (`part = "check"`, `tools/audit/shell_walls.py`) | nothing touches it; walls 1.41 / 1.20 / 1.21 mm (JLC3DP: 1.2) |
 | Stock (`tools/audit/sourcing.py`, 2026-12-23) | nothing short at JLCPCB for 5 boards; about USD 13.45 of parts a board |
+| JLCPCB quote (2026-12-23, signed in: 5 boards + 5 shells) | USD 302.47 in one cart (PCB 25.70, Standard PCBA 214.72, JLC3DP shells 20.35, shipping 41.70) + 7.94 to bake the WS2812B; about USD 437 landed in the US with duty and tax, 87 a board |
 
 Routing (`tools/route_board.sh`): Freerouting (10 passes) left 7 links open by KiCad's count, and the grid finisher
 closed all 7; then GND stitching (275 vias) and the zone fills. The RP2354B's escapes are drawn first

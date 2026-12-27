@@ -1,0 +1,102 @@
+MITS Altair 8800b Documentation (May 1977), Table 4-2 "Mother Board Static Levels", pp. 4-11 to 4-13, OCR text as scanned.
+The OCR errs in places (S for 5, O for 0); tools/audit/edge_pinout.py carries the table as read by eye.
+
+ l        +8v          +8 volts
+ 2        +18v         +18 volts
+ 3        XRDY          EXTERNAL READY.                       HIGH
+ 4        VIO          VECTORED INTERRUPT LINE #0             LOW
+ 5        VIl          VECTORED INTERRUPT LINE #1             LOW
+ 6        VI2          VECTORED INTERRUPT LINE #2             LOW
+ 7        VI3          VECTORED INTERRUPT LINE #3             LOW
+ 8        VI4          VECTORED INTERRUPT LINE #4             LOW
+ 9        VIS          VECTORED INTERRUPT LINE #5             LOW
+ 10       VI6          VECTORED INTERRUPT LINE #6             LOW
+ 11       VI?          VECTORED INTERRUPT LINE #7             LOW
+ 12*      XRDY2         Extra READY Line                      HIGH
+ 13-17 Not Used
+ 18       STA DSB       STATUS DISABLE                        HIGH
+ 19       CIC DSB       COMMAND/CONTROL DISABLE               HIGH
+ 20**     UNPROT        UNPROTECT                             LOW
+ 21**     SS            SINGLE STEP                           LOW
+ 22       Jl:DD DSB     ADDRESS DISABLE                       HIGH
+ 23       DO DSB       DATA OUT DISABLE                       HIGH
+ 24       132           PHASE 2 CLOCK                         See waveforms 2 and
+                                                              3, page 4-26
+ 25       ~1            PHASE l CLOCK                         See waveforms 2 and
+                                                              3, page 4-26
+8800b
+May, 1977                                                                      4-11
+Bus #   Sl!!JbOl                    Name              Static Level
+26      PHLDA           HOLD ACKNOWLEDGE              LOW
+27      PWAIT          WAIT                           HIGH
+28      PINTE           INTERRUPT ENABLE              LOW
+29      AS             ADDRESS LINE #S
+30      A4             ADDRESS LINE #4
+31      A3          .. ~DpRE~S LINE #3
+32      AlS         '.:ADDRESS LI NE #1 S
+33      Al2         .;ADDRESS LINE #12
+34      A9          _;_AD.DRESS LINE #9
+3S      DOl          · DATA OUT LINE #1
+36      DOO         .. DATA OUT LINE #0
+37      AlO            ADDRESS LINE #10
+38      D04            DATA OUT LINE #4
+39      DOS            DATA OUT LINE #S
+40      D06            DATA OUT LINE #6
+41      DI2        : ·DATA IN LINE #2
+42      DI3            DATA IN LINE #3
+43      DI7            DATA IN LINE #7
+44      SMl            Ml (Instruction Fetch Cycle)   HIGH
+4S      SOUT           OUT (Output Write)             LOW
+46      SINP           INP (Input Read)               LOW
+47      SMEMR          MEMR (Memory Read)             HIGH
+48      SHLTA          HLTA (Halt Acknowledge)        LOW
+49      CLOCK          CLOCK                          See Waveforms 2
+                                                      and 3, page 4-28
+so      GND          GROUND
+Sl      +av          +8 volts
+S2      -18v         -18 volts
+S3**    SSW DSB      SENSE SWITCH DISABLE             HIGH
+54      EXT CLR      EXTERNAL CLEAR                   HIGH
+S5      RTC          REAL TIME CLOCK
+56*     STSTB        STATUS STROBE                    HIGH
+S7**    DIGl         DIGITAL #1                       HIGH
+SS**    FRDY         Front Panel READY                LOW
+S9-67   Not Used
+68      MWRT         MEMORY WRITE                     LOW
+69      'PS          PROTECT STATUS                   HIGH           BBOOb
+                                                                     May, 1977
+4-12
+Bus #     Slmbol                    Name                     Static Level
+70**      PROT         PROTECT                               LOW
+71**      RUN          RUN                                   LOW
+72        PROV         READY                                 HIGH
+73        PINT         INTERRUPT REQUEST                     HIGH
+74        PHOLD        HOLD                                  HIGH
+75        PRESET       RESET                                 HIGH
+76        PSYNC        SYNC                                  LOW
+ 77       PWR          WRITE                                 HIGH
+ 78       PDBIN        DATA BUS IN                           HIGH
+ 79      AO        '·'ADDREs·s LINE #0
+ 80      Al           ADDRESS LINE #1
+ 81      A2           ADDRESS LINE #2
+ 82      A6           ADDRESS LINE #6
+ 83      A7           ADDRESS LINE #7
+ 84      A8           ADDRESS LINE #8
+ 85      Al3          ADDRESS LINE #13
+ 86      Al4          ADDRESS LINE #14
+ 87      All          ADDRESS LINE #11
+ 88      002           DATA OUT LINE #2
+ 89       003.         DATA OUT LINE #3
+ 90       007          DATA OUT LINE #7
+ 91       DI4          DATA IN LINE #4
+ 92       DIS          DATA IN LINE #.5
+ 93       DI6          DATA IN LINE #6
+ 94       Dil          DATA IN LINE #1 >
+                                        -
+ 95       DIO          DATA IN LINE.. .#0.
+ 96       SINTA        INTA (Interrupt Request Acknowledge) LOW
+ 97      SW            WO (Write Operation)                  HIGH
+ 98       SSTACK       STACK                                 LOW
+ 99       POC          POWER ON CLEAR                      - HIGH
+ 100      GND          GROUND
+ * = Not used in 8800a system.

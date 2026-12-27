@@ -1,0 +1,85 @@
+IMSAI 8080 bus pins, read by eye from two published redraws of the IMSAI schematics: "MPU" (March 16, 2012) and
+"Front Control Panel" (January 11, 2013).  Redraws, not IMSAI's own sheets; both say so.  pin signal.
+
+MPU
+72 pRDY
+3 xRDY
+75 RESET*
+25 phi1
+49 CLOCK*
+24 phi2
+99 POC*
+73 pINT*
+74 pHOLD*
+76 pSYNC
+27 pWAIT
+77 pWR*
+28 pINTE
+26 pHLDA
+78 pDBIN
+19 CC DSBL*
+71 RUN
+21 SS
+53 SSW DSB*
+2 +16V
+1 +8V
+51 +8V
+50 GND
+100 GND
+52 -16V
+96 sINTA
+97 sWO
+98 sSTACK
+48 sHLTA
+45 sOUT
+44 sM1
+46 sINP
+47 sMEMR
+18 STAT DSBL*
+95 DI0
+36 DO0
+94 DI1
+35 DO1
+41 DI2
+88 DO2
+42 DI3
+89 DO3
+91 DI4
+38 DO4
+92 DI5
+39 DO5
+93 DI6
+40 DO6
+43 DI7
+90 DO7
+23 DO DSBL*
+32 A15
+86 A14
+85 A13
+33 A12
+87 A11
+37 A10
+34 A9
+84 A8
+83 A7
+82 A6
+29 A5
+30 A4
+31 A3
+81 A2
+80 A1
+79 A0
+22 ADDR DSBL*
+
+FRONT PANEL ONLY
+20 UNPROTECT
+70 PROTECT
+68 MWRITE
+54 EXT CLR*
+
+What they say about this card:
+- PRDY (72) goes to a 74LS00 input with a pull-up on the MPU; the front panel holds XRDY (3), not PRDY.
+- SSW DSB* (53) low makes the MPU ignore the S-100 bus: grounding it stops the machine.
+- UNPROTECT (20) is pulled up by 1k and enables the panel's STEP / DEPOSIT / EXAMINE flip-flops: grounding it kills them.
+- PROTECT (70) is grounded at the panel.
+- A0-A15, the eight status lines and pINTE each light a panel LED through 220 ohm from an 8T97.

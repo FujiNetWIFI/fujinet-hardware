@@ -21,12 +21,12 @@ than one shell.
 | Outside | 82.0 x 97.0 x 19.0 mm (W x H x D), PiCOLECO's |
 | Board | centred in the width; B.Cu 6.1 mm off the back (PiCOLECO's rib tops), F.Cu at 7.7; its top edge 1.5 mm from the top wall's inner face; its fingers 11.1 mm inside the open bottom (PiCOLECO ~12; VERIFY: how far the console's connector reaches) |
 | Front half | Over F.Cu: every part, and the even pins (the component face faces a ColecoVision cart's label, sparkletron's manual). It has:<br>• RESET through a 4.8 mm hole, with a printed plunger (FujiNet-O2 Rev0's);<br>• S3 BOOT and BOOTSEL as 2.2 mm pin-holes, BOOTSEL's in a guide tube (S3 BOOT's would meet RESET's guide);<br>• the WS2812 window (3.0 mm) in a shroud, the RP LED's window (2.0 mm) without one (a shroud would reach the ESP32-S3 module);<br>• a 74 x 22 mm label recess, 0.4 mm deep, over the module. |
-| Back half | Over B.Cu (the odd pins, no parts). It has:<br>• a 56 x 70 mm label recess, 0.4 mm deep, between the screw heads;<br>• the 1 mm alignment lip, rising into the front half. |
+| Back half | Over B.Cu (the odd pins, no parts). It has:<br>• a 56 x 70 mm label recess, 0.4 mm deep, between the screw heads;<br>• the 1.2 mm alignment lip, rising into the front half. It stops at board y 120.5: below that it would cross the open mouth, in the connector's way. |
 | Top wall | • USB-C opening 13 x 7.2 mm, sized for a plug's overmold.<br>• microSD slot 14 x 2.4 mm on the card's centreline; in the front half the slot is open up to the face, so a thumb reaches the latched card. |
 | West wall | Plastic only beside the ESP32-S3's antenna (the module's antenna end is flush with the board's west edge). |
 | Bottom | Open: the skirt takes the console's cartridge connector. Nothing inside the shell below board y 120.5 (9.5 mm above the contact edge) but the side walls (VERIFY: the connector body's height). |
 | Holding the board | • On B.Cu: a ledge round the board's edge (1.2 mm onto it) above the connector's space.<br>• Rectangular keys from the back half, through the four side notches, into sockets in the front half.<br>• 1.2 mm ribs on F.Cu along the sides' lower part (left from y 84, below the module; right from y 87.4, below the buttons and the WS2812).<br>The board has no holes. |
-| Fasteners | 4x M2.5x12 pan head from the back half, through bosses beside the board (x 64 / 136, y 50 / 122), into the front half's 2.1 mm self-tap pilots. |
+| Fasteners | 4x M2.5x12 countersunk from the back half, flush, through bosses beside the board (x 64 / 136, y 50 / 122), into the front half's 2.1 mm self-tap pilots. |
 | Parting plane | The board's B.Cu face, 6.1 mm from the back face. |
 
 Export:
@@ -35,6 +35,7 @@ Export:
 openscad -D 'part="front"'   -o front.stl   case/FujiNet-ColecoVision-Shell.scad
 openscad -D 'part="back"'    -o back.stl    case/FujiNet-ColecoVision-Shell.scad
 openscad -D 'part="plunger"' -o plunger.stl case/FujiNet-ColecoVision-Shell.scad
+openscad -D 'part="gauge"'   -o gauge.stl   case/FujiNet-ColecoVision-Shell.scad
 openscad -D 'part="both"'    -o both.stl    case/FujiNet-ColecoVision-Shell.scad   # all three (FujiNet-ColecoVision-Shell.stl)
 openscad -D 'part="check"'         -o check.stl case/FujiNet-ColecoVision-Shell.scad   # must report an empty object
 openscad -D 'part="parts_check"'   -o pc.stl    case/FujiNet-ColecoVision-Shell.scad   # must report an empty object
@@ -63,15 +64,21 @@ openscad -D 'part="parts_control"' -o ctl.stl   case/FujiNet-ColecoVision-Shell.
 - the labels clear the face holes and the screw heads;
 - the side ribs clear every part's courtyard.
 
-**Checks run on 2026-11-05 (the routed board):**
+**Checks run on 2027-01-01 (the routed board):**
 - `part="check"`: empty. The board and the plunger only touch the shell.
 - `part="parts_check"`: empty. Every F.Cu courtyard (from `board-anchors.scad`), extruded to its part's height,
   clears both halves.
 - `part="parts_control"`: not empty. The same boxes raised to the front plate meet it, so the check can fail.
 
-## Before printing more than one
+## The fit gauge
 
-Fit a printed shell in a console and check:
+`part="gauge"` (`FujiNet-ColecoVision-Shell-gauge.stl`) is the bottom 40 mm of both halves and a dummy of the board's lower end. It
+needs no electronics. Put the dummy in the back half with its notches over the keys, close the front half (two
+M2.5x12 screws, or tape clear of the faces), and try it in a console that is switched off.
+
+## Before ordering, or printing more than one
+
+Fit the gauge in a console and check:
 1. **The insertion depth.** The fingers must seat in the connector before the shell's skirt bottoms out. If they
    don't, shorten `shell_h` (the skirt), keeping `skirt >= 10`.
 2. **The connector's body** must fit the skirt's cavity (78 x 14.5 mm inside) and stay below board y 120.5.

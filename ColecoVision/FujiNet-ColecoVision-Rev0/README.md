@@ -5,18 +5,18 @@ FujiNet for the ColecoVision (and the ADAM's cartridge slot), on one cartridge.
 - **ESP32-S3:** the FujiNet (`fujiversal-coleco`) and the RP's USB host, on the same board.
 - **Also on the board:** a microSD, a WS2812 status light, and a USB-C with a CP2102N bridge for flashing and powering it.
 
-**Status (2026-11-05): board routed on 4 layers, JLCPCB and PCBWay packages generated, every gate passing. Nothing has been built yet.**
+**Status (2027-01-01): board routed on 4 layers, JLCPCB and PCBWay packages generated, every gate passing. Nothing has been built yet. Print the fit gauge and try it in a console before ordering (*Printed shell*).**
 - **Board:** 4 layers, 40.2 x 82.4 mm, the ColecoVision cart outline (the whole bottom edge carries 2 x 15 gold fingers), four side notches for the shell's ribs. Assembled by JLCPCB or PCBWay, top side only.
-- **Firmware:** the schematic implements `pico/coleco/firmware/include/coleco_cart.h` as it stands on fujinet-firmware master. The board file and S3 pin map it still needs are under *Firmware changes this board needs*.
+- **Firmware:** the schematic implements `pico/coleco/firmware/include/coleco_cart.h` as it stands on fujinet-firmware master. The RP2350A board file is merged; the S3 build for this cart is under *Firmware*.
 - **Edge:** checked against MAME's slot table and two built, open carts (`tools/audit/edge_orientation.py`); not provisional.
 - **Shell:** fits a printed shell (`case/`). An original Coleco shell is unverified: see *Original shell*.
 
-| Check (2026-11-05) | Result |
+| Check (2027-01-01; the SPICE, EMC and review rows 2026-11-05) | Result |
 |---|---|
 | Drawing checks (`gen_sch.py`) | every sheet wired; 0 crossings on `cart-bus`, `rp-core`, `fujinet`, `power`; 1 on `usb` (esptool's auto-program pair, as on Studio II and the O2) |
 | Netlist parity: kicad-cli netlist vs `design.py`, names included | 112 / 112 nets |
 | KiCad ERC, all severities | 0 errors, 0 warnings |
-| `tools/check_nets.py`: the netlist vs `coleco_cart.h`, `fujiversal-coleco.h` (fujinet-firmware `origin/master`) | 390 checks, 0 failed; 3 NOTE lines (the firmware changes below) |
+| `tools/check_nets.py`: the netlist vs `coleco_cart.h`, `fujiversal-coleco.h` (fujinet-firmware `origin/master`) | 390 checks, 0 failed |
 | `tools/audit/edge_orientation.py`: footprint and netlist vs MAME's slot table, ThatOldNerd's and Commodore-Bench's boards | all pass (`VERIFIED = True`) |
 | `tools/audit/margins.py`: Z80 / LS138 levels against the 330R, the LVC parts and the RP, the select-to-buffer timing, VSENSE, the mux threshold, the cart's draw | 0 negative margins (tightest: +0.11 V, the mux's VBUS threshold under a 4.75 V USB source) |
 | Routing | 100 % on 4 layers (see *Layout*); 390 vias, 1136 tracks |
@@ -24,10 +24,10 @@ FujiNet for the ColecoVision (and the ADAM's cartridge slot), on one cartridge.
 | `tools/check_vias.py`: no via in a foreign SMD pad | 378 vias, 0 failures |
 | `tools/audit/layout_checks.py`: the layout's claims measured on the copper | 56 / 56 (regulator corner, decoupling, USB pairs and skew, crystal, QSPI, exposed pads, every finger to its part in at most 4 vias, the CONS_5V island, the S3 antenna strip, the buck loop) |
 | `tools/audit/check_gerbers.py`: the zip itself | 0 failures: outline and notches, both finger rows, masks, inner layers, no plated hole inside an In1 / In2 pour of another net (403 holes) |
-| `tools/audit/check_fab.py`: JLC and PCBWay BOM / CPL / centroid / drills / order-number text / gerbers / the edge gate | all pass |
+| `tools/audit/check_fab.py`: JLC and PCBWay BOM / CPL / centroid / drills / matching gerber zips / gerbers / the edge gate | all pass |
 | JLCPCB CPL rotations (`tools/audit/jlc/`), measured against each LCSC part's EasyEDA footprint | 43 (footprint, LCSC) pairs, the RP2350A's QFN-60 high-confidence; 6 medium (the two AND gates, AOTA inductor, TS-1187A, BAT54C, USB-C): check them in JLC's preview |
 | kicad-happy 2.2.1 (`tools/audit/run_sch_audit.sh`, `run_pcb_audit.sh`), triaged in `docs/design-review-rev0.md` | SPICE 14 / 14; 8 high-rule groups: 3 false positives or by design (keep-out boxes, the fiducial and connectors at the edge, UMH3N decoupling), 1 not a split (+3V3_RP fills as one piece), 3 accepted or minor (bus over In2 island edges, USB layer changes, the USB pair across islands), 1 minor (the USBLC6's VBUS cap 9 mm away) |
-| Printed shell (`case/`, OpenSCAD) | `check` and `parts_check` empty, `parts_control` 86 volumes |
+| Printed shell (`case/`, OpenSCAD) | `check` and `parts_check` empty, `parts_control` not; each half one closed solid; walls 1.1 mm or more, but for 0.84 mm at two corners of the front half's lip seat |
 
 ## Sheets
 
@@ -58,7 +58,7 @@ Drawn with the FujiNet-StudioII / Arcadia / O2 toolkit:
 | 19 | A13 | 330R -> GP13 | 20 | A14 | 330R -> GP14 |
 | 21-25 | A5, A6, A7 | 330R -> GP5-7 | 22 | /A000 | 10k up; 74LVC1G11 |
 | 27 | /E000 | 10k up; 74LVC1G08 | 24, 26, 28 | A12, A9, A8 | 330R -> GP12, GP9, GP8 |
-| 29 | GND | GND | 30 | +5V | CONS_5V -> TPS2116 VIN2 (this finger starts 1.5 mm in: it mates last) |
+| 29 | GND | GND | 30 | +5V | CONS_5V -> TPS2116 VIN2 (this finger starts 2.1 mm in: it mates last) |
 
 No /RD, /WR, A15, clock or reset reach the cart. The selects come from the console's '138, enabled by /MREQ and RFSH: a write selects as a read does, refresh never.
 
@@ -68,7 +68,7 @@ No /RD, /WR, A15, clock or reset reach the cart. The selects come from the conso
 - `tools/audit/edge_orientation.py` checks the footprint and the netlist against all of them (and a local MAME tree when there is one). It passes, so `tools/edge_geom.VERIFIED` is True.
 
 **Geometry (`tools/edge_geom.py`):**
-- 15 fingers per face at 2.54 mm, 1.6 mm wide, from 0.5 mm in (the bevel) to 8.5 mm; the +5V finger from 1.5 mm (Commodore-Bench's practice: GND mates first); 1.6 mm board (the slot takes 1.57 +- 0.2 mm);
+- 15 fingers per face at 2.54 mm, 1.6 mm wide, from 1.1 mm in to 8.5 mm (a 30-degree bevel cuts 0.95 mm in); the +5V finger from 2.1 mm (Commodore-Bench's practice: GND mates first); 1.6 mm board (the slot takes 1.57 +- 0.2 mm);
 - the 40.2 x 82.4 mm outline: built carts are 40.0-40.64 wide; Commodore-Bench's / PiCOLECO's length, so the USB-C and the microSD reach the shell's top wall;
 - four 2.0 mm side notches at the widest published spans (ThatOldNerd's): 19.6-26.0 mm up on both sides, 34.0-40.5 (pin-1 side) and 36.5-43.0 (pin-30 side);
 - no part closer than 15 mm to the edge (ThatOldNerd's lowest pads sit at 15, Commodore-Bench's lowest parts at 17).
@@ -149,10 +149,7 @@ There is no separate S3 EN button (the sister carts have one): RESET pulls EN lo
 
 Every part is JLCPCB-assemblable. `FujiNet-ColecoVision-Rev0-BOM.csv` has every line with its MPN, manufacturer and LCSC code. Run `python3 tools/audit/sourcing.py` on order day.
 
-**Stock (2026-11-05, `docs/sourcing.md`; triage in `docs/design-review-rev0.md`):** 45 lines, about USD 15.38 of parts per board; two lines are short at JLCPCB.
-- **U11 AP63203WU-7 (C780769), the S3's 3.3 V buck:** JLCPCB 0, LCSC 0 (79 a day earlier). Consign it, use JLC Global Sourcing, or order from PCBWay, which sources by MPN.
-- **L1 AOTA-B201610S3R3-101-T (C42411119), the RP2350's core inductor:** JLCPCB 1, LCSC 0. The TDK VLS201610HBX-3R3M-1 (C695624, JLCPCB 343) fits the footprint, but Raspberry Pi specifies the polarity-marked AOTA: a deliberate decision.
-- The RP2350A (C42411118, JLCPCB 3481) and the W25Q16JVUXIQ (C2843335, 2877) were in stock.
+**Stock (2027-01-01, `docs/sourcing.md`):** 45 lines, about USD 14.72 of parts per board, none short at JLCPCB for 5 boards. Two have run out before: U11 AP63203WU-7 (C780769) has 210 and L1 AOTA-B201610S3R3-101-T (C42411119) 3766. L1's alternate, the TDK VLS201610HBX-3R3M-1 (C695624), fits the footprint, but Raspberry Pi specifies the polarity-marked AOTA: a deliberate decision.
 
 ## Ordering
 
@@ -161,12 +158,12 @@ Every part is JLCPCB-assemblable. `FujiNet-ColecoVision-Rev0-BOM.csv` has every 
 
 ## Printed shell
 
-`case/FujiNet-ColecoVision-Shell.scad`, with `case/FujiNet-ColecoVision-Shell.stl` (both halves and the RESET plunger, laid out for printing) and the dimension dossier `case/case-spec.md`.
+`case/FujiNet-ColecoVision-Shell.scad`, with its STLs (`-front`, `-back`, `-plunger`; `FujiNet-ColecoVision-Shell.stl` has all three laid out for printing; `-gauge` is the fit gauge) and the dimension dossier `case/case-spec.md`.
 - **Size:** 82 x 97 x 19 mm, a reproduction shell's outside (PiCOLECO's, measured only). The skirt below the fingers is open for the console's connector.
-- **Holding the board:** a ledge under B.Cu, keys through the four side notches, ribs on F.Cu; four M2.5 screws through bosses beside the board.
+- **Holding the board:** a ledge under B.Cu, keys through the four side notches, ribs on F.Cu; four M2.5x12 countersunk screws, flush with the back, through bosses beside the board.
 - **Openings:** the USB-C and the microSD in the top wall; a RESET plunger, pin-holes for BOOTSEL and S3 BOOT, LED windows; label recesses on both faces.
 - **Checked in OpenSCAD:** the board, the plunger and every part's courtyard (to its height) clear both halves; a raised control does not.
-- **Estimated, not measured:** how far the console's connector reaches into the skirt, and its body's size. Fit one print before printing more.
+- **Estimated, not measured:** how far the console's connector reaches into the skirt, and its body's size. **Print `-gauge` and try it in a console first** (`case/case-spec.md`, *The fit gauge*).
 
 ## Original shell
 
@@ -176,15 +173,11 @@ The outline (width, notches) is the built carts', so an original Coleco shell's 
 - **The label face** (the component face, by sparkletron's manual).
 - **The openings:** an original's top wall is closed; cut it for the USB-C and the microSD (`case/case-spec.md`, *An original shell*).
 
-## Firmware changes this board needs (not made here)
+## Firmware
 
-A fujinet-firmware PR off master:
-1. **A board file:** `pico/coleco/firmware/boards/fujicoleco_rp2350a.{cmake,h}` (`PICO_PLATFORM rp2350`, the RP2350A with a 2 MB W25Q16 on QSPI (W25Q080-compatible boot2, as a Pico 2), `PICO_DEFAULT_LED_PIN 25`, an RP2350 clock), beside the stock-Pico `fujicoleco`. The pin map is unchanged.
-2. **A bigger image store** on the RP2350 (`FUJI_STORE_RAM_SIZE`: 520 KB of SRAM lifts the 128K cap), with `checksram` still passing.
-3. **RP2350-E9:** the bus pins' pulls off.
-4. **`include/pinmap/fujiversal-coleco.h`:** `PIN_RP2040_RUN` 4, `PIN_RP2040_BOOTSEL` 5, `PIN_CARD_DETECT` 42, and the `pico_*` keys in `platformio-fujiversal-coleco.ini`, so the S3 embeds the RP image and flashes it over PICOBOOT.
-
-`tools/check_nets.py` prints a NOTE line for 1 and 4 until they are done.
+- **RP2350A:** `pico/coleco/firmware/boards/fujicoleco_rp2350a` (fujinet-firmware PR #2303): 250 MHz, a 256K image store, the bus pins' pulls off (RP2350-E9).
+- **ESP32-S3:** `fujiversal-coleco-rev0` embeds that firmware and flashes the RP over PICOBOOT through IO4 / IO5 (fujinet-firmware issue #2305). `fujiversal-coleco` is for a separate stock-Pico cart.
+- **Card detect** (IO42) is wired but not declared in the pin map until it has been tested on a board.
 
 ## Known limits
 
@@ -195,7 +188,7 @@ A fujinet-firmware PR off master:
 ## Bring-up checklist
 
 1. **Rails, with no console:** USB-C only. Check +5V, +3V3 and +3V3_RP at the test pads. The RP enumerates to the S3, and the WS2812 lights.
-2. **First flash of the RP:** SWD pads (SWCLK, SWDIO, GND) with a Raspberry Pi Debug Probe. After that the S3 re-flashes it over PICOBOOT (firmware change 4).
+2. **First flash:** `fujiversal-coleco-rev0` into the S3 over USB-C; the S3 then flashes the RP over PICOBOOT. If it doesn't, use the SWD pads (SWCLK, SWDIO, GND) with a Raspberry Pi Debug Probe.
 3. **The console's supply:** the cart in a console, no USB. Measure CONS_5V under WiFi load and feel the console's regulator; then add USB and check the mux hands over (TP_5V).
 4. **The bus:** CONFIG on the TV (the `pico/coleco` milestones). Probe /CE (the GP26 test point is the '245's /OE) against a select finger.
 5. **Console off with USB on:** confirm the '245 stays facing the RP (DIR high) and nothing drives the data fingers.

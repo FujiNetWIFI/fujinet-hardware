@@ -200,7 +200,5 @@ PRE_ROUTE = ['/usb/UBRG_DP', '/usb/UBRG_DM'] + ['/cart-bus/' + n for n in (
 # the RP the full run otherwise crosses with B.Cu through-traffic (one line walled out in most runs)
 FR_FIRST = ['/rp-core/QSPI_%s' % n for n in ('SS', 'SCLK', 'SD0', 'SD1', 'SD2', 'SD3')]
 
-# centre, text height (mm), side: JLCPCB's order number -- on the back, under the module (the parts face
-# has no 12 x 1.6 mm spot clear of pads and courtyards; the back has no parts)
-JLC_ORDER = ((100.0, 80.0), 1.0, 'B')
+JLC_ORDER = None       # JLCPCB prints no order numbers since May 2026
 FIDUCIALS = [('FID1', 81.6, 113.4), ('FID2', 118.4, 113.6), ('FID3', 82.0, 57.2)]

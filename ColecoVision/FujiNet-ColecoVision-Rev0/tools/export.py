@@ -179,7 +179,7 @@ def order_docs():
    the README ("Original shell"); the printed shell (`case/`) is made for this board.
 3. **Stock** (`python3 tools/audit/sourcing.py` re-reads it; `docs/sourcing.md`, %(stock)s). The RP2350
    core inductor %(l)s, AOTA-B201610S3R3-101-T (C42411119), swings between in stock and none (1 at
-   JLCPCB on 2026-11-04). For a short line, buy it into your JLCPCB parts inventory first (Parts
+   JLCPCB on 2026-11-04, 3766 on 2027-01-01). For a short line, buy it into your JLCPCB parts inventory first (Parts
    Manager, "Order parts", from LCSC) or consign it. Its alternate is TDK VLS201610HBX-3R3M-1 (C695624,
    same 2016 size; Raspberry Pi specifies the polarity-marked AOTA). The RP2354A / RP2354B were out of
    stock everywhere on 2026-11-04: this board uses the RP2350A (C42411118) + W25Q16JVUXIQ (C2843335).
@@ -193,7 +193,7 @@ def order_docs():
 | Size | %(w).2f x %(h).2f mm (the whole 40.2 mm bottom edge is the insertion edge) |
 | Thickness | %(thick).1f mm |
 | Surface finish | ENIG |
-| Gold fingers | **Yes**, hard gold on the 30 fingers (15 on each face, %(pitch).2f mm pitch), **30 degree bevel** on the insertion edge |
+| Gold fingers | **Yes**, hard gold on the 30 fingers (15 on each face, %(pitch).2f mm pitch), **30 degree bevel** on the insertion edge. JLCPCB refuses it on the bare board (under 50 x 50 mm) and offers it once PCB Assembly is on with its rails |
 | Minimum track / clearance | %(track).2f mm / %(clear).2f mm (the RP2350A's 0.4 mm pitch); smallest via %(vd).2f mm drill / %(vp).2f mm pad (Raspberry Pi's QFN-60 land pattern) |
 | Via in pad | the 3 x 3 vias in the RP2350A's exposed pad (Raspberry Pi's footprint) and the CP2102N's: plain, tented from B.Cu (no filling needed) |
 | Solder mask / silkscreen | any colour; white silk on green or black |
@@ -214,8 +214,8 @@ def order_docs():
 Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_fab.py` and
 `tools/audit/check_gerbers.py`:
 
-- `%(prj)s-gerbers.zip`: gerbers + Excellon drill. Its bottom silkscreen carries the order-number text
-  `JLCJLCJLCJLC` in a clear spot: choose **"Specify a location"** for the order number.
+- `%(prj)s-gerbers.zip`: gerbers + Excellon drill, the same files as PCBWay's. There is no order-number
+  text: JLCPCB stopped printing order numbers in May 2026 (choose "Remove Mark").
 - `BOM-JLCPCB.csv`: Comment, Designator, Footprint, LCSC Part #.
 - `CPL-JLCPCB.csv`: positions and rotations corrected to each LCSC part's EasyEDA footprint
   (`tools/audit/jlc/`, measured pad by pad).
@@ -229,10 +229,14 @@ Top side only (B.Cu carries only the odd fingers and copper). %(n)d parts per bo
 2. **PCB Assembly: Standard** (Economic PCBA stops at 0.5 mm pitch; the RP2350A is 0.4 mm, and gold
    fingers need Standard). Assemble **top side**; 2 or 5 of the 5 boards.
 3. Upload `BOM-JLCPCB.csv` and `CPL-JLCPCB.csv`. Every line should match its LCSC part; the extended
-   parts add JLC's per-part loading fee.
+   parts add JLC's per-part loading fee. Six rows arrive unticked (C23733 twice, C318884 three times,
+   C52917434): tick them, or those parts are left off.
 4. **Placement preview, before paying:**
 """ % v + look + """
-5. DFM: JLCPCB's DFM viewer flags the bevel and the gold fingers. The fingers start %(land0).2f mm from
+5. **Rails:** ask in the PCB remark for rails on the left and right (long) edges, giving 70.2 x 82.4 mm, and
+   ask for the production file. Check in it that the rails are on those edges and that the bevel stops short of
+   the fingers (a 0.5 mm tip puts it 0.95 mm in).
+6. DFM: JLCPCB's DFM viewer flags the bevel and the gold fingers. The fingers start %(land0).2f mm from
    the edge (the +5V finger, 30, at %(land30).2f mm: it mates last) and run to %(land1).2f mm, %(finger).2f mm
    wide, on both faces, on purpose; no part sits closer than %(parts).1f mm to that edge.
 """ % v
@@ -326,9 +330,12 @@ JLC_TEXT = 'JLCJLCJLCJLC'      # JLCPCB prints its order number here ("specify a
 
 def jlc_board():
     """A copy of the board with the order-number text on the silkscreen of placement.JLC_ORDER's side
-    (a clear spot: tools/audit/check_fab.py checks it), for the JLCPCB zip."""
+    (a clear spot), for the JLCPCB zip; the board itself while placement.JLC_ORDER is None (JLCPCB
+    prints no order numbers since May 2026)."""
     import placement as PL
     from sexpr import parse, dump, Q
+    if PL.JLC_ORDER is None:
+        return PCB
     (x, y), h, side = PL.JLC_ORDER
     t = parse(open(PCB).read())
     eff = ['effects', ['font', ['size', h, h], ['thickness', 0.15]]] + ([['justify', 'mirror']] if side == 'B' else [])
@@ -371,7 +378,8 @@ def gerbers():
         for fn in sorted(os.listdir(g)):
             z.writestr(fn, open(os.path.join(g, fn), 'rb').read())
     shutil.rmtree(g)
-    shutil.rmtree(os.path.dirname(jb))
+    if jb != PCB:                             # never the board's own directory
+        shutil.rmtree(os.path.dirname(jb))
     return zf
 
 

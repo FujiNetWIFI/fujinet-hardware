@@ -18,9 +18,9 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
 2. **The shell.** The outline is the open carts' (40.0-40.6 mm wide, their notch positions); the 82.4 mm
    length is proven only in printed shells. Fit an original Coleco shell only after the checks in
    the README ("Original shell"); the printed shell (`case/`) is made for this board.
-3. **Stock** (`python3 tools/audit/sourcing.py` re-reads it; `docs/sourcing.md`, 2026-11-05). The RP2350
+3. **Stock** (`python3 tools/audit/sourcing.py` re-reads it; `docs/sourcing.md`, 2027-01-01). The RP2350
    core inductor L1, AOTA-B201610S3R3-101-T (C42411119), swings between in stock and none (1 at
-   JLCPCB on 2026-11-04). For a short line, buy it into your JLCPCB parts inventory first (Parts
+   JLCPCB on 2026-11-04, 3766 on 2027-01-01). For a short line, buy it into your JLCPCB parts inventory first (Parts
    Manager, "Order parts", from LCSC) or consign it. Its alternate is TDK VLS201610HBX-3R3M-1 (C695624,
    same 2016 size; Raspberry Pi specifies the polarity-marked AOTA). The RP2354A / RP2354B were out of
    stock everywhere on 2026-11-04: this board uses the RP2350A (C42411118) + W25Q16JVUXIQ (C2843335).
@@ -34,7 +34,7 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
 | Size | 40.20 x 82.40 mm (the whole 40.2 mm bottom edge is the insertion edge) |
 | Thickness | 1.6 mm |
 | Surface finish | ENIG |
-| Gold fingers | **Yes**, hard gold on the 30 fingers (15 on each face, 2.54 mm pitch), **30 degree bevel** on the insertion edge |
+| Gold fingers | **Yes**, hard gold on the 30 fingers (15 on each face, 2.54 mm pitch), **30 degree bevel** on the insertion edge. JLCPCB refuses it on the bare board (under 50 x 50 mm) and offers it once PCB Assembly is on with its rails |
 | Minimum track / clearance | 0.15 mm / 0.12 mm (the RP2350A's 0.4 mm pitch); smallest via 0.25 mm drill / 0.50 mm pad (Raspberry Pi's QFN-60 land pattern) |
 | Via in pad | the 3 x 3 vias in the RP2350A's exposed pad (Raspberry Pi's footprint) and the CP2102N's: plain, tented from B.Cu (no filling needed) |
 | Solder mask / silkscreen | any colour; white silk on green or black |
@@ -57,5 +57,5 @@ Files in this folder, all from `tools/export.py`, checked by `tools/audit/check_
    - D1 (red LED), D3 (WS2812B-2020): polarity / pin 1.
    - The regulator corner beside the RP2350A: L1 (AOTA 2016), C12, C14, C15, C16, R5, R12, R13 (0402, Raspberry Pi's
      minimal-design land pattern)."
-5. Approve PCBWay's engineering questions on the fingers (they start 0.50 mm from the edge, pin
-   30 at 1.50 mm, on purpose) and the bevel.
+5. Approve PCBWay's engineering questions on the fingers (they start 1.10 mm from the edge, pin
+   30 at 2.10 mm, on purpose) and the bevel.

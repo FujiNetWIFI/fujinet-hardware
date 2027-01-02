@@ -40,8 +40,9 @@ PITCH = 2.54
 # Seen from the parts side (F.Cu) with the edge at the bottom, pin 2 (and pin 1 behind it) is at the left
 PIN1_LEFT = True
 LAND_W = 1.6               # finger width (built carts 1.27 .. 1.75)
-LAND_Y0 = 0.5              # finger starts this far from the insertion edge (room for the bevel)
-LAND_Y0_LATE = {'30': 1.5}  # ... the +5V finger further in, so it mates last (Commodore-Bench's 1.3)
+LAND_Y0 = 1.1              # finger starts this far from the insertion edge: a 30 degree bevel that leaves a
+                           # 0.5 mm tip on a 1.6 mm board cuts 0.95 mm in ((1.6 - 0.5) / 2 / tan 30)
+LAND_Y0_LATE = {'30': 2.1}  # ... the +5V finger 1 mm further in, so it mates last
 LAND_Y1 = 8.5              # ... and ends here (built carts 7.0 .. 9.3)
 NECK_W = 0.5               # each finger continues as a masked neck ...
 NECK_Y1 = 11.0             # ... to here, above the finger field, where the routers pick it up
